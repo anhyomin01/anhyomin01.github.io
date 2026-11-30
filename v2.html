@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f2f4f6" />
+  <title>하삼이 비서실</title>
+  <style>
+    :root {
+      --bg: #f2f4f6;
+      --card: #ffffff;
+      --text: #191f28;
+      --sub: #4e5968;
+      --muted: #8b95a1;
+      --blue: #3182f6;
+      --blue-bg: #e8f3ff;
+      --green: #00b06b;
+      --green-bg: #e5f8f0;
+      --amber: #f59f00;
+      --amber-bg: #fff4e0;
+      --line: #f2f4f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 16px 44px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding: 0 2px;
+    }
+    .header-title { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
+    .date-chip {
+      font-size: 12px; font-weight: 700; color: var(--sub);
+      background: #e5e8eb; padding: 5px 10px; border-radius: 999px;
+    }
+
+    /* Profile Widget */
+    .hero-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 16px;
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .hero-thumb {
+      width: 72px; height: 72px; border-radius: 20px;
+      object-fit: cover; object-position: center 28%;
+      flex-shrink: 0;
+    }
+    .hero-tag {
+      font-size: 11.5px; font-weight: 700; color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .hero-msg {
+      font-size: 15.5px; font-weight: 700; line-height: 1.4;
+      letter-spacing: -0.3px;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: #e5e8eb;
+      padding: 4px; border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--sub);
+      padding: 9px 4px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--card); color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Big Number Widgets */
+    .widget-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .widget {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .w-top { font-size: 13px; font-weight: 700; color: var(--sub); margin-bottom: 8px; }
+    .w-num { font-size: 26px; font-weight: 800; letter-spacing: -0.7px; }
+    .w-num.blue { color: var(--blue); }
+    .w-num.green { color: var(--green); }
+    .w-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* List Card */
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 18px 18px 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .badge {
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    }
+    .b-blue { background: var(--blue-bg); color: var(--blue); }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-amber { background: var(--amber-bg); color: var(--amber); }
+
+    .item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .item-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .item-val { font-size: 13px; font-weight: 700; white-space: nowrap; margin-left: 10px; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-title">하삼이 비서실</div>
+    <div class="date-chip">12.1 화요일</div>
+  </header>
+
+  <section class="hero-card">
+    <img class="hero-thumb" src="hero.png" alt="야경 하삼이" />
+    <div>
+      <div class="hero-tag">오늘 할 일 핵심</div>
+      <div class="hero-msg">5번 블로그 15건 임시저장 대기 중이에요. 10시 30분 공모전도 볼게요!</div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('all', this)">전체</button>
+    <button class="tab-btn" onclick="switchTab('blog', this)">블로그</button>
+    <button class="tab-btn" onclick="switchTab('sns', this)">스레드</button>
+    <button class="tab-btn" onclick="switchTab('schedule', this)">일정</button>
+  </nav>
+
+  <div id="view-all" class="widget-grid">
+    <div class="widget">
+      <div class="w-top">📝 임시저장</div>
+      <div class="w-num blue">15건</div>
+      <div class="w-sub">5번 블로그 발행 대기</div>
+    </div>
+    <div class="widget">
+      <div class="w-top">🧵 스레드</div>
+      <div class="w-num green">28건/일</div>
+      <div class="w-sub">4계정 자동 가동</div>
+    </div>
+  </div>
+
+  <section class="card" data-section="blog">
+    <div class="card-head">
+      <div class="card-title">네이버 블로그</div>
+      <span class="badge b-blue">5개 운영</span>
+    </div>
+    <div class="item">
+      <div><div class="item-name">5번 구매판단</div><div class="item-sub">멀티밤·베이직북·프라엘·드리미 등</div></div>
+      <div class="item-val" style="color:var(--blue)">15건 대기</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">3번 튀긴두부</div><div class="item-sub">크리스마스 토마호크 스테이크</div></div>
+      <div class="item-val" style="color:var(--green)">발행완료</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">1 · 2 · 4번 블로그</div><div class="item-sub">생활경제 · 할인지원금 · 자동차</div></div>
+      <div class="item-val" style="color:var(--sub)">정상</div>
+    </div>
+  </section>
+
+  <section class="card" data-section="sns">
+    <div class="card-head">
+      <div class="card-title">스레드 · 유튜브 · 클립</div>
+      <span class="badge b-green">가동 중</span>
+    </div>
+    <div class="item">
+      <div><div class="item-name">스레드 4계정</div><div class="item-sub">매일 11시 · 23시 성과 학습</div></div>
+      <div class="item-val" style="color:var(--green)">28건/일</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">유튜브 2채널</div><div class="item-sub">살림저장소 · 사기전 1분컷</div></div>
+      <div class="item-val" style="color:var(--amber)">세팅 중</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">네이버 클립 1번</div><div class="item-sub">모바일 숏폼 채널</div></div>
+      <div class="item-val" style="color:var(--amber)">연동 중</div>
+    </div>
+  </section>
+
+  <section class="card" data-section="schedule">
+    <div class="card-head">
+      <div class="card-title">오늘 일정 · 공모전</div>
+      <span class="badge b-amber">발표 대기</span>
+    </div>
+    <div class="item">
+      <div><div class="item-name">07:30 아침 브리핑</div><div class="item-sub">오송 초미세먼지 나쁨 · 드라이브 확인</div></div>
+      <div class="item-val" style="color:var(--green)">완료</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">10:30 공모전·상금 체크</div><div class="item-sub">12/4 신월곡·도서관, 12/7 한전 발표</div></div>
+      <div class="item-val" style="color:var(--blue)">예정</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">18:00 쇼핑커넥트 추천</div><div class="item-sub">고수수료 시즌템 선별</div></div>
+      <div class="item-val" style="color:var(--sub)">예정</div>
+    </div>
+    <div class="item">
+      <div><div class="item-name">20:45 추천 능력 브리핑</div><div class="item-sub">생활 자동화 아이디어</div></div>
+      <div class="item-val" style="color:var(--sub)">예정</div>
+    </div>
+  </section>
+
+  <script>
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const allView = document.getElementById("view-all");
+      const cards = document.querySelectorAll("[data-section]");
+      if (tab === "all") {
+        allView.classList.remove("hidden");
+        cards.forEach(c => c.classList.remove("hidden"));
+      } else {
+        allView.classList.add("hidden");
+        cards.forEach(c => c.classList.toggle("hidden", c.dataset.section !== tab));
+      }
+    }
+  </script>
+</body>
+</html>
