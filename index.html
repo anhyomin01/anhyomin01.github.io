@@ -3,29 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0b0f19" />
-  <title>HASAM COMMAND · 하삼 비서실</title>
+  <title>하삼이 퀘스트 보드</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #131a2a;
-      --surface2: #192236;
-      --border: rgba(130, 180, 255, 0.14);
-      --text: #f0f4fc;
-      --muted: #8b98b2;
-      --cyan: #58b8ff;
-      --cyan-glow: rgba(88, 184, 255, 0.28);
-      --mint: #2de39b;
-      --amber: #ffb84d;
-      --pink: #ff6e96;
-      --purple: #9d7bff;
+      --bg: #181326;
+      --panel: #241d38;
+      --border: #433769;
+      --gold: #ffd447;
+      --mint: #43f0a0;
+      --sky: #5cc8ff;
+      --pink: #ff6b9d;
+      --text: #fff9ec;
+      --muted: #b4a7d6;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top right, #16223d 0%, var(--bg) 52%);
+      background: linear-gradient(180deg, #1b1430 0%, #120d21 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 16px 14px 40px;
@@ -33,265 +27,170 @@
       margin: 0 auto;
     }
 
-    /* Top Bar */
-    .topbar {
+    /* Guild Header */
+    .guild-bar {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .h-orb {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, #6ec3ff, #2d7be8);
-      display: grid; place-items: center;
-      font-weight: 900; font-size: 17px; color: #fff;
-      box-shadow: 0 0 16px var(--cyan-glow);
-    }
-    .brand-txt { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 10.5px; color: var(--cyan); font-weight: 700; letter-spacing: 1px; }
-    .live-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(45, 227, 155, 0.1);
-      border: 1px solid rgba(45, 227, 155, 0.3);
-      color: var(--mint);
-      font-size: 11.5px; font-weight: 700;
-      padding: 5px 10px; border-radius: 999px;
-    }
-    .pulse {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
-      box-shadow: 0 0 8px var(--mint);
-    }
-
-    /* Hero Night Command Banner */
-    .hero-wrap {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(88, 184, 255, 0.26);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      margin-bottom: 14px;
-    }
-    .hero-wrap img {
-      width: 100%;
-      display: block;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: center 30%;
-    }
-    .hero-overlay {
-      position: absolute; inset: auto 0 0 0;
-      background: linear-gradient(180deg, rgba(11,15,25,0) 0%, rgba(11,15,25,0.92) 70%);
-      padding: 28px 14px 13px;
-    }
-    .hero-tag {
-      display: inline-block;
-      font-size: 10.5px; font-weight: 800; color: var(--cyan);
-      letter-spacing: 0.8px; margin-bottom: 4px;
-    }
-    .hero-msg { font-size: 14px; font-weight: 700; line-height: 1.4; }
-    .hero-msg span { color: var(--cyan); }
-
-    /* Tabs */
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px; border-radius: 14px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      border: none; background: transparent; color: var(--muted);
-      padding: 8px 4px; border-radius: 10px;
-      font-size: 12px; font-weight: 700; cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
-    }
-
-    /* Key KPI Row */
-    .kpi-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 0 #0e0a1a;
     }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .lv-badge {
+      background: linear-gradient(135deg, #ff9f1c, #ffd447);
+      color: #241500;
+      font-size: 12px; font-weight: 900;
+      padding: 4px 9px; border-radius: 8px;
+    }
+    .guild-name { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+    .gold-chip {
+      font-size: 12.5px; font-weight: 800; color: var(--gold);
+    }
+
+    /* Character Card */
+    .char-box {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex; gap: 13px; align-items: center;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 0 #0e0a1a;
+    }
+    .char-img {
+      width: 78px; height: 78px; border-radius: 16px;
+      border: 2px solid var(--gold);
+      object-fit: cover; object-position: center 28%;
+      flex-shrink: 0;
+    }
+    .char-title { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .char-line { font-size: 13.5px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+    .xp-label {
+      display: flex; justify-content: space-between;
+      font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px;
+    }
+    .xp-bar {
+      height: 10px; background: #120d21; border-radius: 999px;
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .xp-fill {
+      height: 100%; width: 78%;
+      background: linear-gradient(90deg, #43f0a0, #5cc8ff);
+      border-radius: 999px;
+    }
+
+    /* Quest Section */
+    .sec-title {
+      font-size: 13px; font-weight: 900; color: var(--gold);
+      letter-spacing: 0.5px; margin: 14px 2px 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .quest-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
       border-radius: 18px;
       padding: 13px 14px;
-    }
-    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
-    .kpi-val.c-cyan { color: var(--cyan); }
-    .kpi-val.c-mint { color: var(--mint); }
-    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
-    .bar-bg {
-      height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08);
-      margin-top: 8px; overflow: hidden;
-    }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    /* Panel List */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .panel-head {
-      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 10px;
+      box-shadow: 0 4px 0 #0e0a1a;
     }
-    .panel-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
-    .pill {
-      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-    }
-    .p-cyan { background: rgba(88,184,255,0.14); color: var(--cyan); }
-    .p-mint { background: rgba(45,227,155,0.14); color: var(--mint); }
-    .p-amber { background: rgba(255,184,77,0.14); color: var(--amber); }
-    .p-purple { background: rgba(157,123,255,0.16); color: var(--purple); }
-
-    .list-row {
+    .q-top {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      font-size: 12.5px;
+      margin-bottom: 6px;
     }
-    .list-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .row-main { font-weight: 600; color: var(--text); }
-    .row-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .row-right { font-size: 11.5px; font-weight: 700; white-space: nowrap; margin-left: 8px; }
+    .q-name { font-size: 14.5px; font-weight: 800; }
+    .q-tag {
+      font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 8px;
+    }
+    .t-clear { background: rgba(67,240,160,0.18); color: var(--mint); border: 1px solid rgba(67,240,160,0.4); }
+    .t-wait { background: rgba(255,212,71,0.18); color: var(--gold); border: 1px solid rgba(255,212,71,0.4); }
+    .t-run { background: rgba(92,200,255,0.18); color: var(--sky); border: 1px solid rgba(92,200,255,0.4); }
+    .q-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .q-gauge {
+      margin-top: 8px; height: 8px; background: #120d21; border-radius: 999px; overflow: hidden;
+    }
+    .q-fill { height: 100%; border-radius: 999px; }
 
-    .hidden { display: none; }
+    /* Daily Boss / Schedule */
+    .mission-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+    .m-left { display: flex; align-items: center; gap: 10px; }
+    .m-time { font-size: 11.5px; font-weight: 900; color: var(--sky); width: 42px; }
+    .m-txt { font-size: 13px; font-weight: 700; }
+    .m-reward { font-size: 11.5px; font-weight: 800; color: var(--gold); }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="h-orb">ㅎ</div>
-      <div>
-        <div class="brand-txt">HASAM OFFICE</div>
-        <div class="brand-sub">24H COMMAND CENTER</div>
-      </div>
+  <header class="guild-bar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="lv-badge">LV.33</span>
+      <span class="guild-name">하삼이 길드 보드</span>
     </div>
-    <div class="live-badge"><span class="pulse"></span>12.01 LIVE</div>
+    <span class="gold-chip">⚡ 12.01</span>
   </header>
 
-  <section class="hero-wrap">
-    <img src="hero.png" alt="야경 하삼이 비서실" />
-    <div class="hero-overlay">
-      <div class="hero-tag">● STATUS REPORT</div>
-      <div class="hero-msg">5번 블로그 <span>임시저장 15건</span> 대기 중 · 오늘 <span>10:30 공모전</span> 체크 예정!</div>
+  <section class="char-box">
+    <img class="char-img" src="hero.png" alt="야경 하삼이" />
+    <div style="flex:1">
+      <div class="char-title">★ 오늘의 메인 퀘스트</div>
+      <div class="char-line">5번 블로그 임시저장 15개 클리어! 발행 버튼만 남았어요.</div>
+      <div class="xp-label"><span>TODAY EXP</span><span>78%</span></div>
+      <div class="xp-bar"><div class="xp-fill"></div></div>
     </div>
   </section>
 
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('all', this)">전체</button>
-    <button class="tab-btn" onclick="switchTab('blog', this)">블로그</button>
-    <button class="tab-btn" onclick="switchTab('sns', this)">스레드·영상</button>
-    <button class="tab-btn" onclick="switchTab('schedule', this)">공모·일정</button>
-  </nav>
+  <div class="sec-title"><span>⚔️ 진행 중인 퀘스트</span><span>4 ACTIVE</span></div>
 
-  <!-- ALL / OVERVIEW -->
-  <div id="view-all">
-    <div class="kpi-row">
-      <div class="kpi-card">
-        <div class="kpi-label">📝 블로그 임시저장</div>
-        <div class="kpi-val c-cyan">15건</div>
-        <div class="kpi-sub">5번 블로그 발행 대기</div>
-        <div class="bar-bg"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg,#38bdf8,#818cf8)"></div></div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">🧵 스레드 자동화</div>
-        <div class="kpi-val c-mint">28건/일</div>
-        <div class="kpi-sub">4계정 24시간 가동</div>
-        <div class="bar-bg"><div class="bar-fill" style="width:82%; background:linear-gradient(90deg,#2de39b,#38bdf8)"></div></div>
-      </div>
+  <article class="quest-card">
+    <div class="q-top">
+      <div class="q-name">📝 블로그 5개 운영 작전</div>
+      <span class="q-tag t-wait">15/15 대기</span>
     </div>
+    <div class="q-desc">5번 블로그 15편 임시저장 완료 · 3번 토마호크 발행 CLEAR</div>
+    <div class="q-gauge"><div class="q-fill" style="width:100%;background:var(--gold)"></div></div>
+  </article>
+
+  <article class="quest-card">
+    <div class="q-top">
+      <div class="q-name">🧵 스레드 4계정 자동 사냥</div>
+      <span class="q-tag t-run">28건/일</span>
+    </div>
+    <div class="q-desc">24시간 풀가동 · 매일 11시/23시 성과 분석 자동 실행</div>
+    <div class="q-gauge"><div class="q-fill" style="width:85%;background:var(--sky)"></div></div>
+  </article>
+
+  <article class="quest-card">
+    <div class="q-top">
+      <div class="q-name">🎬 유튜브 · 클립 던전 개척</div>
+      <span class="q-tag t-run">세팅 중</span>
+    </div>
+    <div class="q-desc">살림저장소(3번) · 사기전 1분컷(5번) · 네이버 클립 1번</div>
+    <div class="q-gauge"><div class="q-fill" style="width:45%;background:var(--pink)"></div></div>
+  </article>
+
+  <div class="sec-title"><span>⏰ 일일 타임어택 미션</span><span>12.01</span></div>
+
+  <div class="mission-row">
+    <div class="m-left"><span class="m-time">07:30</span><span class="m-txt">☀️ 아침 브리핑 · 오송 날씨</span></div>
+    <span class="m-reward" style="color:var(--mint)">CLEAR!</span>
   </div>
-
-  <!-- BLOG PANEL -->
-  <section class="panel" data-section="blog">
-    <div class="panel-head">
-      <div class="panel-title">📝 네이버 블로그 5개</div>
-      <span class="pill p-cyan">임시저장 15편</span>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">5번 구매판단</div><div class="row-desc">멀티밤·베이직북·프라엘·드리미·쿠팡 2건 등</div></div>
-      <div class="row-right" style="color:var(--cyan)">15편 대기</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">3번 튀긴두부</div><div class="row-desc">크리스마스 토마호크 스테이크</div></div>
-      <div class="row-right" style="color:var(--mint)">발행완료</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">1 · 2 · 4번 블로그</div><div class="row-desc">생활경제 · 할인지원금 · 자동차</div></div>
-      <div class="row-right" style="color:var(--muted)">정상 운영</div>
-    </div>
-  </section>
-
-  <!-- SNS & VIDEO PANEL -->
-  <section class="panel" data-section="sns">
-    <div class="panel-head">
-      <div class="panel-title">🎬 스레드 · 유튜브 · 클립</div>
-      <span class="pill p-purple">자동화 + 세팅</span>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">스레드 4계정</div><div class="row-desc">매일 11시 · 23시 성과 학습</div></div>
-      <div class="row-right" style="color:var(--mint)">28건/일</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">유튜브 (살림저장소 · 사기전 1분컷)</div><div class="row-desc">3번·5번 블로그 연계 숏폼</div></div>
-      <div class="row-right" style="color:var(--amber)">세팅 중</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">네이버 클립 1번</div><div class="row-desc">모바일 숏폼 채널</div></div>
-      <div class="row-right" style="color:var(--amber)">연동 중</div>
-    </div>
-  </section>
-
-  <!-- CONTEST & SCHEDULE PANEL -->
-  <section class="panel" data-section="schedule">
-    <div class="panel-head">
-      <div class="panel-title">⏰ 오늘 일정 · 공모전</div>
-      <span class="pill p-amber">발표 대기</span>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">07:30 아침 브리핑 · 오송 날씨</div><div class="row-desc">초미세먼지 나쁨 · 드라이브 확인</div></div>
-      <div class="row-right" style="color:var(--mint)">완료</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">10:30 일일 공모전 · 상금 체크</div><div class="row-desc">12/4 신월곡·도서관, 12/7 한전 발표</div></div>
-      <div class="row-right" style="color:var(--cyan)">예정</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">18:00 쇼핑커넥트 히트 추천</div><div class="row-desc">고수수료 시즌템 선별</div></div>
-      <div class="row-right" style="color:var(--muted)">예정</div>
-    </div>
-    <div class="list-row">
-      <div><div class="row-main">20:45 피클 추천 능력 브리핑</div><div class="row-desc">생활 자동화 아이디어</div></div>
-      <div class="row-right" style="color:var(--muted)">예정</div>
-    </div>
-  </section>
-
-  <script>
-    function switchTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const allView = document.getElementById("view-all");
-      const panels = document.querySelectorAll("[data-section]");
-      if (tab === "all") {
-        allView.classList.remove("hidden");
-        panels.forEach(p => p.classList.remove("hidden"));
-      } else {
-        allView.classList.add("hidden");
-        panels.forEach(p => {
-          p.classList.toggle("hidden", p.dataset.section !== tab);
-        });
-      }
-    }
-  </script>
+  <div class="mission-row">
+    <div class="m-left"><span class="m-time">10:30</span><span class="m-txt">🎁 공모전·상금 보물찾기</span></div>
+    <span class="m-reward">대기 중</span>
+  </div>
+  <div class="mission-row">
+    <div class="m-left"><span class="m-time">18:00</span><span class="m-txt">🛍️ 쇼핑커넥트 히트템</span></div>
+    <span class="m-reward">대기 중</span>
+  </div>
+  <div class="mission-row">
+    <div class="m-left"><span class="m-time">20:45</span><span class="m-txt">💡 추천 능력 브리핑</span></div>
+    <span class="m-reward">대기 중</span>
+  </div>
 </body>
 </html>
