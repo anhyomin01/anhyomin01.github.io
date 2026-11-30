@@ -4,616 +4,293 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="theme-color" content="#f5f3ee" />
-  <title>Hasam Office · 하삼 비서실</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>HASAM COMMAND · 하삼 비서실</title>
   <style>
     :root {
-      --bg: #f5f2eb;
-      --card: #ffffff;
-      --text: #1f242d;
-      --muted: #6f7785;
-      --border: #ebe6dc;
-      --sky: #78b9f7;
-      --sky-deep: #3f8ce0;
-      --sky-soft: #eaf4ff;
-      --mint-soft: #e8f8f0;
-      --mint: #1d9a61;
-      --peach-soft: #fff2ea;
-      --peach: #e06d3b;
-      --lav-soft: #f2efff;
-      --lav: #6a52d1;
-      --amber-soft: #fff7e2;
-      --amber: #c98212;
-      --shadow: 0 8px 24px rgba(31, 36, 45, 0.06);
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface2: #192236;
+      --border: rgba(130, 180, 255, 0.14);
+      --text: #f0f4fc;
+      --muted: #8b98b2;
+      --cyan: #58b8ff;
+      --cyan-glow: rgba(88, 184, 255, 0.28);
+      --mint: #2de39b;
+      --amber: #ffb84d;
+      --pink: #ff6e96;
+      --purple: #9d7bff;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top right, #16223d 0%, var(--bg) 52%);
       color: var(--text);
-      line-height: 1.45;
-      padding: 16px 14px 36px;
+      min-height: 100vh;
+      padding: 16px 14px 40px;
       max-width: 460px;
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Top Bar */
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 14px;
-      padding: 2px 2px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .h-orb {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #6ec3ff, #2d7be8);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 17px; color: #fff;
+      box-shadow: 0 0 16px var(--cyan-glow);
     }
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #9ed0ff, #65aef7);
-      color: #fff;
-      font-weight: 800;
-      font-size: 18px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(63, 140, 224, 0.25);
+    .brand-txt { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 10.5px; color: var(--cyan); font-weight: 700; letter-spacing: 1px; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(45, 227, 155, 0.1);
+      border: 1px solid rgba(45, 227, 155, 0.3);
+      color: var(--mint);
+      font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px;
     }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #3a4250;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #23b26d;
-      box-shadow: 0 0 0 3px rgba(35, 178, 109, 0.18);
+    .pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
     }
 
-    /* Hero Office Illustration Card */
-    .hero-card {
-      background: linear-gradient(180deg, #f9f5eb 0%, #efe6d5 100%);
-      border: 1px solid #e6dcc9;
-      border-radius: 22px;
-      padding: 12px 12px 0;
+    /* Hero Night Command Banner */
+    .hero-wrap {
       position: relative;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      border: 1px solid rgba(88, 184, 255, 0.26);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       margin-bottom: 14px;
     }
-    .speech-bubble {
-      position: relative;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 16px;
-      padding: 10px 13px;
-      box-shadow: 0 6px 18px rgba(45, 38, 25, 0.08);
-      max-width: 82%;
-      margin-bottom: 4px;
-      z-index: 2;
-    }
-    .speech-bubble::after {
-      content: "";
-      position: absolute;
-      bottom: -7px;
-      left: 38px;
-      width: 14px;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.96);
-      transform: rotate(45deg);
-      border-radius: 2px;
-    }
-    .speech-who {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .speech-who .mini-h {
-      width: 16px; height: 16px; border-radius: 5px;
-      background: var(--sky); color: #fff; font-size: 10px;
-      display: grid; place-items: center; font-weight: 800;
-    }
-    .speech-text {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.2px;
-    }
-    .speech-text strong { color: var(--sky-deep); }
-    .office-svg-wrap {
+    .hero-wrap img {
       width: 100%;
-      margin-top: -8px;
       display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 30%;
     }
+    .hero-overlay {
+      position: absolute; inset: auto 0 0 0;
+      background: linear-gradient(180deg, rgba(11,15,25,0) 0%, rgba(11,15,25,0.92) 70%);
+      padding: 28px 14px 13px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 10.5px; font-weight: 800; color: var(--cyan);
+      letter-spacing: 0.8px; margin-bottom: 4px;
+    }
+    .hero-msg { font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .hero-msg span { color: var(--cyan); }
 
-    /* 4 Summary Metrics */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px; border-radius: 14px;
       margin-bottom: 14px;
     }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 6px;
-      text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 4px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
     }
-    .stat-num { font-size: 19px; font-weight: 800; letter-spacing: -0.5px; }
-    .stat-num.accent { color: var(--sky-deep); }
-    .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
 
-    /* Channel Cards */
-    .channels-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .channel-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 158px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.14s ease;
-    }
-    .channel-card:active { transform: scale(0.98); }
-    .channel-card.blog { background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%); }
-    .channel-card.threads { background: linear-gradient(180deg, #ffffff 0%, #fff6f2 100%); }
-    .channel-card.clip { background: linear-gradient(180deg, #ffffff 0%, #f6f4ff 100%); }
-    .channel-card.contest { background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%); }
-
-    .ch-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-    .ch-name {
-      font-size: 13.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      letter-spacing: -0.2px;
-    }
-    .ch-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .badge-sky { background: var(--sky-soft); color: var(--sky-deep); }
-    .badge-peach { background: var(--peach-soft); color: var(--peach); }
-    .badge-lav { background: var(--lav-soft); color: var(--lav); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); }
-
-    .ch-body {
-      font-size: 12px;
-      color: #464e5b;
-      margin-bottom: 10px;
-    }
-    .ch-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
-      padding: 3px 0;
-      border-bottom: 1px dashed rgba(0,0,0,0.06);
-    }
-    .ch-item:last-child { border-bottom: none; }
-    .ch-item span:last-child { font-weight: 700; color: var(--text); white-space: nowrap; }
-
-    .ch-btn {
-      width: 100%;
-      border: none;
-      border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .btn-sky { background: #3f8ce0; color: #fff; }
-    .btn-peach { background: #d95f43; color: #fff; }
-    .btn-lav { background: #6a52d1; color: #fff; }
-    .btn-amber { background: #c98212; color: #fff; }
-
-    /* Routine Timeline */
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 15px;
-      box-shadow: var(--shadow);
-    }
-    .section-title {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .section-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .timeline-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #f2efe8;
-      font-size: 12.5px;
-    }
-    .timeline-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .tl-left { display: flex; align-items: center; gap: 9px; }
-    .tl-time {
-      font-weight: 800;
-      font-size: 12px;
-      color: var(--sky-deep);
-      background: var(--sky-soft);
-      padding: 3px 7px;
-      border-radius: 7px;
-      min-width: 48px;
-      text-align: center;
-    }
-    .tl-status { font-size: 11.5px; font-weight: 700; }
-    .st-done { color: var(--mint); }
-    .st-wait { color: var(--muted); }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(20, 24, 31, 0.45);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-      padding: 12px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 22px;
-      padding: 18px 16px 22px;
-      max-height: 75vh;
-      overflow-y: auto;
-      box-shadow: 0 -8px 30px rgba(0,0,0,0.18);
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
+    /* Key KPI Row */
+    .kpi-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
       margin-bottom: 12px;
     }
-    .modal-title { font-size: 16px; font-weight: 800; }
-    .modal-close {
-      border: none; background: #f2f4f7; color: #333;
-      width: 28px; height: 28px; border-radius: 50%;
-      font-size: 15px; font-weight: 700; cursor: pointer;
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
     }
-    .modal-list { list-style: none; font-size: 13px; }
-    .modal-list li {
-      padding: 8px 0;
-      border-bottom: 1px solid #f0ede6;
-      display: flex; justify-content: space-between; gap: 8px;
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .kpi-val.c-cyan { color: var(--cyan); }
+    .kpi-val.c-mint { color: var(--mint); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .bar-bg {
+      height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      margin-top: 8px; overflow: hidden;
     }
-    .modal-list li:last-child { border-bottom: none; }
-    .tag-pill {
-      font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
-      background: #f0f4fa; color: #3f8ce0; white-space: nowrap; height: fit-content;
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Panel List */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .panel-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+    .pill {
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
+    .p-cyan { background: rgba(88,184,255,0.14); color: var(--cyan); }
+    .p-mint { background: rgba(45,227,155,0.14); color: var(--mint); }
+    .p-amber { background: rgba(255,184,77,0.14); color: var(--amber); }
+    .p-purple { background: rgba(157,123,255,0.16); color: var(--purple); }
+
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 12.5px;
+    }
+    .list-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row-main { font-weight: 600; color: var(--text); }
+    .row-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .row-right { font-size: 11.5px; font-weight: 700; white-space: nowrap; margin-left: 8px; }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="logo-badge">ㅎ</div>
-      <div class="brand-title">Hasam Office</div>
+      <div class="h-orb">ㅎ</div>
+      <div>
+        <div class="brand-txt">HASAM OFFICE</div>
+        <div class="brand-sub">24H COMMAND CENTER</div>
+      </div>
     </div>
-    <div class="live-pill">
-      <span class="live-dot"></span>
-      <span>LIVE · 12.01</span>
-    </div>
+    <div class="live-badge"><span class="pulse"></span>12.01 LIVE</div>
   </header>
 
-  <section class="hero-card">
-    <div class="speech-bubble">
-      <div class="speech-who"><span class="mini-h">ㅎ</span> 하삼이</div>
-      <div class="speech-text">5번 블로그 <strong>임시저장 15건</strong> 대기 중! 오늘 10:30 공모전도 체크할게요.</div>
-    </div>
-
-    <svg class="office-svg-wrap" viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f7f1e3"/>
-          <stop offset="100%" stop-color="#ebd9bd"/>
-        </linearGradient>
-        <linearGradient id="deskGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d8a878"/>
-          <stop offset="100%" stop-color="#b98350"/>
-        </linearGradient>
-        <radialGradient id="hasamBody" cx="38%" cy="32%" r="65%">
-          <stop offset="0%" stop-color="#bde1ff"/>
-          <stop offset="65%" stop-color="#7ec0fa"/>
-          <stop offset="100%" stop-color="#4e9ae6"/>
-        </radialGradient>
-        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="rgba(255,222,140,0.65)"/>
-          <stop offset="100%" stop-color="rgba(255,222,140,0)"/>
-        </radialGradient>
-      </defs>
-
-      <!-- Wall & Window sunlight -->
-      <rect width="400" height="175" fill="url(#wallGrad)" opacity="0.35"/>
-      <polygon points="0,0 130,0 210,130 0,130" fill="#fffaf0" opacity="0.35"/>
-
-      <!-- Bookshelf right -->
-      <rect x="305" y="18" width="80" height="105" rx="8" fill="#c79767" opacity="0.85"/>
-      <rect x="313" y="26" width="64" height="36" rx="4" fill="#a8774b" opacity="0.5"/>
-      <rect x="313" y="70" width="64" height="38" rx="4" fill="#a8774b" opacity="0.5"/>
-      <!-- Books -->
-      <rect x="318" y="34" width="8" height="28" rx="2" fill="#e67e66"/>
-      <rect x="328" y="38" width="7" height="24" rx="2" fill="#70a9e6"/>
-      <rect x="337" y="33" width="9" height="29" rx="2" fill="#f0c365"/>
-      <!-- Plant on shelf -->
-      <rect x="352" y="92" width="18" height="16" rx="3" fill="#d9896c"/>
-      <ellipse cx="361" cy="87" rx="11" ry="8" fill="#5da66b"/>
-      <ellipse cx="354" cy="83" rx="6" ry="9" fill="#74be82"/>
-      <ellipse cx="368" cy="84" rx="6" ry="8" fill="#4f945d"/>
-
-      <!-- Lamp glow -->
-      <circle cx="95" cy="92" r="55" fill="url(#lampGlow)"/>
-
-      <!-- Chair back -->
-      <rect x="195" y="55" width="76" height="68" rx="24" fill="#e8dfd1" stroke="#d5c9b6" stroke-width="2"/>
-
-      <!-- Hasam Character (ㅎ) -->
-      <!-- Top horizontal bar -->
-      <rect x="218" y="22" width="24" height="10" rx="5" fill="url(#hasamBody)"/>
-      <!-- Second wider horizontal bar -->
-      <rect x="200" y="36" width="60" height="12" rx="6" fill="url(#hasamBody)"/>
-      <!-- Round body (ㅇ) -->
-      <circle cx="230" cy="88" r="38" fill="url(#hasamBody)"/>
-      <!-- Highlight -->
-      <ellipse cx="215" cy="70" rx="11" ry="6" fill="#ffffff" opacity="0.35" transform="rotate(-25 215 70)"/>
-      <!-- Cute Eyes & Blush & Smile -->
-      <circle cx="214" cy="84" r="4.2" fill="#1e2a38"/>
-      <circle cx="238" cy="84" r="4.2" fill="#1e2a38"/>
-      <circle cx="212.8" cy="82.5" r="1.4" fill="#fff"/>
-      <circle cx="236.8" cy="82.5" r="1.4" fill="#fff"/>
-      <ellipse cx="206" cy="92" rx="5" ry="3" fill="#ff9ca8" opacity="0.65"/>
-      <ellipse cx="246" cy="92" rx="5" ry="3" fill="#ff9ca8" opacity="0.65"/>
-      <path d="M 221 91 Q 226 97 231 91" stroke="#1e2a38" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <!-- Little hands typing -->
-      <ellipse cx="195" cy="112" rx="10" ry="7" fill="#7ec0fa"/>
-      <ellipse cx="255" cy="112" rx="10" ry="7" fill="#7ec0fa"/>
-
-      <!-- Wooden Desk -->
-      <rect x="12" y="120" width="376" height="18" rx="6" fill="url(#deskGrad)"/>
-      <rect x="12" y="135" width="376" height="40" fill="#a87344" opacity="0.9"/>
-
-      <!-- Desk Lamp left -->
-      <ellipse cx="64" cy="120" rx="15" ry="4" fill="#c78353"/>
-      <path d="M 64 118 L 72 82 L 94 78" stroke="#c78353" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 85 73 L 107 79 L 99 91 L 82 84 Z" fill="#d99a6c"/>
-
-      <!-- Monitor -->
-      <rect x="148" y="108" width="24" height="12" fill="#bfc7d1"/>
-      <rect x="138" y="117" width="44" height="4" rx="2" fill="#9ea7b3"/>
-      <rect x="116" y="64" width="84" height="48" rx="8" fill="#ffffff" stroke="#d0d7e0" stroke-width="2.5"/>
-      <rect x="122" y="70" width="72" height="36" rx="4" fill="#eaf3ff"/>
-      <rect x="127" y="75" width="34" height="6" rx="2" fill="#78b9f7"/>
-      <rect x="127" y="85" width="58" height="4" rx="2" fill="#c4dcf7"/>
-      <rect x="127" y="93" width="44" height="4" rx="2" fill="#c4dcf7"/>
-
-      <!-- Coffee Mug -->
-      <rect x="275" y="102" width="16" height="18" rx="4" fill="#fff"/>
-      <path d="M 291 106 Q 297 106 297 111 Q 297 116 291 116" stroke="#fff" stroke-width="2.5" fill="none"/>
-    </svg>
-  </section>
-
-  <!-- 4 Summary Boxes -->
-  <section class="stats-grid">
-    <div class="stat-box">
-      <div class="stat-num">5개</div>
-      <div class="stat-label">블로그 가동</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num accent">15건</div>
-      <div class="stat-label">임시저장</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num">4계정</div>
-      <div class="stat-label">스레드</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num">10건+</div>
-      <div class="stat-label">공모전 대기</div>
+  <section class="hero-wrap">
+    <img src="hero.png" alt="야경 하삼이 비서실" />
+    <div class="hero-overlay">
+      <div class="hero-tag">● STATUS REPORT</div>
+      <div class="hero-msg">5번 블로그 <span>임시저장 15건</span> 대기 중 · 오늘 <span>10:30 공모전</span> 체크 예정!</div>
     </div>
   </section>
 
-  <!-- 4 Channel Cards -->
-  <section class="channels-grid">
-    <article class="channel-card blog" onclick="openDetail('blog')">
-      <div>
-        <div class="ch-head">
-          <div class="ch-name">📝 네이버 블로그</div>
-          <span class="ch-badge badge-sky">대기 15건</span>
-        </div>
-        <div class="ch-body">
-          <div class="ch-item"><span>5번 임시저장</span><span>15편</span></div>
-          <div class="ch-item"><span>3번 토마호크</span><span>발행완료</span></div>
-          <div class="ch-item"><span>애드포스트</span><span>12월 목표</span></div>
-        </div>
-      </div>
-      <button class="ch-btn btn-sky"><span>상세 보기</span><span>→</span></button>
-    </article>
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('all', this)">전체</button>
+    <button class="tab-btn" onclick="switchTab('blog', this)">블로그</button>
+    <button class="tab-btn" onclick="switchTab('sns', this)">스레드·영상</button>
+    <button class="tab-btn" onclick="switchTab('schedule', this)">공모·일정</button>
+  </nav>
 
-    <article class="channel-card threads" onclick="openDetail('threads')">
-      <div>
-        <div class="ch-head">
-          <div class="ch-name">🧵 스레드</div>
-          <span class="ch-badge badge-peach">자동 가동</span>
-        </div>
-        <div class="ch-body">
-          <div class="ch-item"><span>가동 계정</span><span>4개</span></div>
-          <div class="ch-item"><span>일일 발행</span><span>28건/일</span></div>
-          <div class="ch-item"><span>학습 루틴</span><span>11시·23시</span></div>
-        </div>
+  <!-- ALL / OVERVIEW -->
+  <div id="view-all">
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-label">📝 블로그 임시저장</div>
+        <div class="kpi-val c-cyan">15건</div>
+        <div class="kpi-sub">5번 블로그 발행 대기</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg,#38bdf8,#818cf8)"></div></div>
       </div>
-      <button class="ch-btn btn-peach"><span>상세 보기</span><span>→</span></button>
-    </article>
-
-    <article class="channel-card clip" onclick="openDetail('clip')">
-      <div>
-        <div class="ch-head">
-          <div class="ch-name">🎬 유튜브 · 클립</div>
-          <span class="ch-badge badge-lav">세팅 중</span>
-        </div>
-        <div class="ch-body">
-          <div class="ch-item"><span>살림저장소</span><span>3번 연계</span></div>
-          <div class="ch-item"><span>사기전 1분컷</span><span>5번 연계</span></div>
-          <div class="ch-item"><span>네이버 클립</span><span>1번 연동</span></div>
-        </div>
+      <div class="kpi-card">
+        <div class="kpi-label">🧵 스레드 자동화</div>
+        <div class="kpi-val c-mint">28건/일</div>
+        <div class="kpi-sub">4계정 24시간 가동</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:82%; background:linear-gradient(90deg,#2de39b,#38bdf8)"></div></div>
       </div>
-      <button class="ch-btn btn-lav"><span>상세 보기</span><span>→</span></button>
-    </article>
-
-    <article class="channel-card contest" onclick="openDetail('contest')">
-      <div>
-        <div class="ch-head">
-          <div class="ch-name">🏆 공모전 · 경품</div>
-          <span class="ch-badge badge-amber">발표 대기</span>
-        </div>
-        <div class="ch-body">
-          <div class="ch-item"><span>12/4 발표</span><span>신월곡·도서관</span></div>
-          <div class="ch-item"><span>12/7 발표</span><span>한전·저상버스</span></div>
-          <div class="ch-item"><span>일일 탐색</span><span>매일 10:30</span></div>
-        </div>
-      </div>
-      <button class="ch-btn btn-amber"><span>상세 보기</span><span>→</span></button>
-    </article>
-  </section>
-
-  <!-- Today's Routine -->
-  <section class="section-card">
-    <div class="section-title">
-      <span>⏰ 오늘 하삼이 실행 일정</span>
-      <span class="section-sub">자동 업데이트</span>
-    </div>
-    <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">07:30</span><span>☀️ 아침 브리핑 · 오송 날씨</span></div>
-      <span class="tl-status st-done">완료</span>
-    </div>
-    <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">10:30</span><span>🎁 일일 공모전 · 상금 체크</span></div>
-      <span class="tl-status st-wait">예정</span>
-    </div>
-    <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">18:00</span><span>🛍️ 쇼핑커넥트 히트 상품 추천</span></div>
-      <span class="tl-status st-wait">예정</span>
-    </div>
-    <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">20:45</span><span>💡 추천 능력 일일 브리핑</span></div>
-      <span class="tl-status st-wait">예정</span>
-    </div>
-  </section>
-
-  <!-- Detail Bottom Sheet Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-head">
-        <div class="modal-title" id="modalTitle">상세 현황</div>
-        <button class="modal-close" onclick="closeModal()">✕</button>
-      </div>
-      <ul class="modal-list" id="modalList"></ul>
     </div>
   </div>
 
-  <script>
-    const DETAILS = {
-      blog: {
-        title: "📝 네이버 블로그 상세 (12.01 기준)",
-        items: [
-          ["1번 두부튀김", "생활경제 · 시즌"],
-          ["2번 가지촉촉", "할인 · 지원금"],
-          ["3번 튀긴두부", "토마호크 발행완료"],
-          ["4번 자동차", "자동차 이슈 · 리뷰"],
-          ["5번 구매판단", "임시저장 15편 대기"],
-          ["아우라 멀티밤 / 베이직북14", "5번 임시저장"],
-          ["게임패드 / 베개 / 프라엘 써마샷", "5번 임시저장"],
-          ["애착인형 / 뮤패드 / 한우 / 아누아", "5번 임시저장"],
-          ["진저샷 / 지압슬리퍼 / 롤팬 / 드리미", "5번 임시저장"],
-          ["쿠팡 키링 32개 / 스타벅스 미니컵", "5번 임시저장"]
-        ]
-      },
-      threads: {
-        title: "🧵 스레드 4계정 현황",
-        items: [
-          ["자동화 파이프라인", "하루 28건 가동"],
-          ["학습 시간", "매일 11:00 / 23:00"],
-          ["목표", "계정당 팔로워 1,000명"]
-        ]
-      },
-      clip: {
-        title: "🎬 유튜브 · 네이버 클립",
-        items: [
-          ["유튜브 3번 (살림저장소)", "채널 세팅 중"],
-          ["유튜브 5번 (사기전 1분컷)", "채널 세팅 중"],
-          ["네이버 클립 1번", "채널 세팅 중"]
-        ]
-      },
-      contest: {
-        title: "🏆 응모 완료 · 발표 예정",
-        items: [
-          ["신월곡1구역 네이밍", "12/4(금) 14:00 발표"],
-          ["국립중앙도서관 만족도", "12/4(금) 발표"],
-          ["한전 전력퀴즈 · 저상버스", "12/7(월) 발표"],
-          ["만족도조사 대행 13건", "12/7~18 순차 발표"],
-          ["식품진흥원 영문명칭 (KFIA)", "12월 말 발표"]
-        ]
-      }
-    };
+  <!-- BLOG PANEL -->
+  <section class="panel" data-section="blog">
+    <div class="panel-head">
+      <div class="panel-title">📝 네이버 블로그 5개</div>
+      <span class="pill p-cyan">임시저장 15편</span>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">5번 구매판단</div><div class="row-desc">멀티밤·베이직북·프라엘·드리미·쿠팡 2건 등</div></div>
+      <div class="row-right" style="color:var(--cyan)">15편 대기</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">3번 튀긴두부</div><div class="row-desc">크리스마스 토마호크 스테이크</div></div>
+      <div class="row-right" style="color:var(--mint)">발행완료</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">1 · 2 · 4번 블로그</div><div class="row-desc">생활경제 · 할인지원금 · 자동차</div></div>
+      <div class="row-right" style="color:var(--muted)">정상 운영</div>
+    </div>
+  </section>
 
-    function openDetail(key) {
-      const d = DETAILS[key];
-      document.getElementById("modalTitle").textContent = d.title;
-      document.getElementById("modalList").innerHTML = d.items
-        .map(([k, v]) => `<li><span>${k}</span><span class="tag-pill">${v}</span></li>`)
-        .join("");
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
-    function closeModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
+  <!-- SNS & VIDEO PANEL -->
+  <section class="panel" data-section="sns">
+    <div class="panel-head">
+      <div class="panel-title">🎬 스레드 · 유튜브 · 클립</div>
+      <span class="pill p-purple">자동화 + 세팅</span>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">스레드 4계정</div><div class="row-desc">매일 11시 · 23시 성과 학습</div></div>
+      <div class="row-right" style="color:var(--mint)">28건/일</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">유튜브 (살림저장소 · 사기전 1분컷)</div><div class="row-desc">3번·5번 블로그 연계 숏폼</div></div>
+      <div class="row-right" style="color:var(--amber)">세팅 중</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">네이버 클립 1번</div><div class="row-desc">모바일 숏폼 채널</div></div>
+      <div class="row-right" style="color:var(--amber)">연동 중</div>
+    </div>
+  </section>
+
+  <!-- CONTEST & SCHEDULE PANEL -->
+  <section class="panel" data-section="schedule">
+    <div class="panel-head">
+      <div class="panel-title">⏰ 오늘 일정 · 공모전</div>
+      <span class="pill p-amber">발표 대기</span>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">07:30 아침 브리핑 · 오송 날씨</div><div class="row-desc">초미세먼지 나쁨 · 드라이브 확인</div></div>
+      <div class="row-right" style="color:var(--mint)">완료</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">10:30 일일 공모전 · 상금 체크</div><div class="row-desc">12/4 신월곡·도서관, 12/7 한전 발표</div></div>
+      <div class="row-right" style="color:var(--cyan)">예정</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">18:00 쇼핑커넥트 히트 추천</div><div class="row-desc">고수수료 시즌템 선별</div></div>
+      <div class="row-right" style="color:var(--muted)">예정</div>
+    </div>
+    <div class="list-row">
+      <div><div class="row-main">20:45 피클 추천 능력 브리핑</div><div class="row-desc">생활 자동화 아이디어</div></div>
+      <div class="row-right" style="color:var(--muted)">예정</div>
+    </div>
+  </section>
+
+  <script>
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const allView = document.getElementById("view-all");
+      const panels = document.querySelectorAll("[data-section]");
+      if (tab === "all") {
+        allView.classList.remove("hidden");
+        panels.forEach(p => p.classList.remove("hidden"));
+      } else {
+        allView.classList.add("hidden");
+        panels.forEach(p => {
+          p.classList.toggle("hidden", p.dataset.section !== tab);
+        });
+      }
     }
   </script>
 </body>
