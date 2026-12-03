@@ -558,7 +558,8 @@ function update(dt){
   if(pointer.active){
     const dx = pointer.tx - me.x, dy = pointer.ty - me.y;
     const d = Math.hypot(dx,dy);
-    if(d > 14){ ix += dx/d; iy += dy/d; }
+    if(d > 12){ ix += dx/d; iy += dy/d; }
+    else { pointer.active = false; }
   }
   const len = Math.hypot(ix,iy);
   if(len > 0.001){ ix/=len; iy/=len; }
@@ -647,6 +648,17 @@ function render(t){
   }});
 
   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
+
+  // 걷는 목적지 표시
+  if(pointer.active){
+    const pulse = 1 + Math.sin(performance.now()*0.006)*0.25;
+    ctx.save();
+    ctx.strokeStyle = "#8fc7a888"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(pointer.tx, pointer.ty, 9*pulse, 0, 7); ctx.stroke();
+    ctx.fillStyle = "#8fc7a855";
+    ctx.beginPath(); ctx.arc(pointer.tx, pointer.ty, 3.5, 0, 7); ctx.fill();
+    ctx.restore();
+  }
 
   ctx.restore();
 }
@@ -782,17 +794,18 @@ stage.addEventListener("pointerdown", e=>{
   if(e.target.closest("#hint")) return;
   stage.setPointerCapture(e.pointerId);
   const w = toWorld(e.clientX, e.clientY);
-  pointer.active = true; pointer.tx = w.x; pointer.ty = w.y;
+  pointer.active = true; pointer.down = true; pointer.tx = w.x; pointer.ty = w.y;
   hideHint();
 });
 stage.addEventListener("pointermove", e=>{
-  if(!pointer.active) return;
+  if(!pointer.down) return;
   const w = toWorld(e.clientX, e.clientY);
   pointer.tx = w.x; pointer.ty = w.y;
 });
-["pointerup","pointercancel","pointerleave"].forEach(ev=>
-  stage.addEventListener(ev, ()=>{ pointer.active = false; })
+["pointerup","pointercancel"].forEach(ev=>
+  stage.addEventListener(ev, ()=>{ pointer.down = false; })
 );
+stage.addEventListener("pointerleave", ()=>{ pointer.down = false; });
 
 let hintHidden = false;
 function hideHint(){
