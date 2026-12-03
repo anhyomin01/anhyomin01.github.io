@@ -98,11 +98,12 @@ POSTS = [
 ]
 
 CALCS = [
-    ('calc-year-end', '&#129518;', '연말정산 예상 환급액', '총급여·부양가족·카드 사용액으로 환급 또는 추가납부 확인', 'year-end-tax-wp.html', '연말정산'),
-    ('calc-income', '&#129534;', '종합소득세 계산기', '사업·기타소득의 과세표준과 누진세율 적용 세액', 'income-tax-wp.html', '세금'),
-    ('calc-unemployment', '&#128188;', '실업급여(구직급여) 계산기', '이직 전 급여와 근무기간으로 수급액·수급일수 확인', 'unemployment-wp.html', '노동'),
-    ('calc-loan', '&#127974;', '대출이자 계산기', '원리금균등·원금균등 상환액과 총 이자 비교', 'loan-interest-wp.html', '금융'),
-    ('calc-parental', '&#128118;', '육아휴직급여 계산기', '6+6 부모육아휴직제와 월별 급여 상한 반영', 'parental-leave-wp.html', '노동'),
+    ('calc-year-end', '&#129518;', '연말정산 예상 환급액', '총급여·부양가족·카드 사용액으로 환급 또는 추가납부 확인', 'year-end-tax-wp.html', '연말정산',
+     '기본값에서는 기납부세액을 자동으로 추정하기 때문에 환급액이 0원으로 나오는 것이 정상입니다. 아래 <b>카드·의료비·월세 등 공제 항목</b>을 열어 실제 사용액을 넣으면 환급액이 계산됩니다.'),
+    ('calc-income', '&#129534;', '종합소득세 계산기', '사업·기타소득의 과세표준과 누진세율 적용 세액', 'income-tax-wp.html', '세금', ''),
+    ('calc-unemployment', '&#128188;', '실업급여(구직급여) 계산기', '이직 전 급여와 근무기간으로 수급액·수급일수 확인', 'unemployment-wp.html', '노동', ''),
+    ('calc-loan', '&#127974;', '대출이자 계산기', '원리금균등·원금균등 상환액과 총 이자 비교', 'loan-interest-wp.html', '금융', ''),
+    ('calc-parental', '&#128118;', '육아휴직급여 계산기', '6+6 부모육아휴직제와 월별 급여 상한 반영', 'parental-leave-wp.html', '노동', ''),
 ]
 
 POST_TILES = [
@@ -573,7 +574,7 @@ def fix_embed(src):
 
 def build_calculators():
     tiles = []
-    for anchor, ico, name, desc, _src, tag in CALCS:
+    for anchor, ico, name, desc, _src, tag, _note in CALCS:
         tiles.append(f'''<a class="calc-tile" href="#{anchor}">
   <span class="ico" aria-hidden="true">{ico}</span>
   <div><b>{name}</b><span>{desc}</span><span class="go">{tag} &middot; 바로 계산 &rarr;</span></div>
@@ -585,11 +586,13 @@ def build_calculators():
 </a>''')
 
     sections = []
-    for i, (anchor, ico, name, desc, srcfile, tag) in enumerate(CALCS):
+    for i, (anchor, ico, name, desc, srcfile, tag, note) in enumerate(CALCS):
         embed = fix_embed((ALBA / 'wp-embeds' / srcfile).read_text(encoding='utf-8'))
+        note_html = f'<div class="calc-note" style="margin:12px 0 0">{note}</div>' if note else ''
         sections.append(f'''<section class="calc-section" id="{anchor}">
   <div class="head"><h2>{name}</h2><span class="tag">{tag} &middot; 동작 확인</span></div>
   <p class="hint" style="margin:10px 0 0">{desc}</p>
+  {note_html}
   {embed}
   <p class="calc-note">이 계산기는 워드프레스 편집기의 <strong>사용자 정의 HTML</strong> 블록에 위 코드를 그대로 붙여넣는 방식입니다. 별도 플러그인 없이 동작하고, 입력값은 서버로 전송되지 않습니다.</p>
 </section>''')
@@ -606,7 +609,7 @@ def build_calculators():
     h.append(ad_slot('is-inline', '계산기 목록 아래'))
     h.append(''.join(sections))
     h.append('''<div class="calc-note" style="margin-top:34px">
-  <strong>다음 업데이트 예정</strong> — 연봉 실수령액·퇴직금 계산기, 주휴수당·급여명세서 계산기는 기존 사이트(`web-tools/albagyesan/app.js`)의 로직을 그대로 옮겨 이 페이지에 붙일 예정입니다.
+  <strong>다음 업데이트 예정</strong> — 연봉 실수령액·퇴직금 계산기와 주휴수당·급여명세서 계산기는 기존 계산기 사이트의 로직을 그대로 옮겨 이 페이지에 붙일 예정입니다.
   워드프레스로 옮길 때도 같은 방식(사용자 정의 HTML 블록)으로 이전합니다.
 </div>''')
     h.append('</div>')

@@ -93,6 +93,7 @@
 </div><section class="calc-section" id="calc-year-end">
   <div class="head"><h2>연말정산 예상 환급액</h2><span class="tag">연말정산 &middot; 동작 확인</span></div>
   <p class="hint" style="margin:10px 0 0">총급여·부양가족·카드 사용액으로 환급 또는 추가납부 확인</p>
+  <div class="calc-note" style="margin:12px 0 0">기본값에서는 기납부세액을 자동으로 추정하기 때문에 환급액이 0원으로 나오는 것이 정상입니다. 아래 <b>카드·의료비·월세 등 공제 항목</b>을 열어 실제 사용액을 넣으면 환급액이 계산됩니다.</div>
   <!-- 알바계산 · 연말정산 계산기 (워드프레스 사용자 정의 HTML 블록용)
      붙여넣기만 하면 동작합니다. 외부 파일·스크립트 의존 없음.
      기준: 2026년 / 최종 확인 2026-12-01 -->
@@ -683,6 +684,7 @@
 </section><section class="calc-section" id="calc-income">
   <div class="head"><h2>종합소득세 계산기</h2><span class="tag">세금 &middot; 동작 확인</span></div>
   <p class="hint" style="margin:10px 0 0">사업·기타소득의 과세표준과 누진세율 적용 세액</p>
+  
   <!-- 알바계산 · 종합소득세 계산기 (워드프레스 사용자 정의 HTML 블록용)
      붙여넣기만 하면 동작합니다. 외부 파일·스크립트 의존 없음.
      기준: 2026년 / 최종 확인 2026-12-01 -->
@@ -1111,6 +1113,7 @@
 </section><section class="calc-section" id="calc-unemployment">
   <div class="head"><h2>실업급여(구직급여) 계산기</h2><span class="tag">노동 &middot; 동작 확인</span></div>
   <p class="hint" style="margin:10px 0 0">이직 전 급여와 근무기간으로 수급액·수급일수 확인</p>
+  
   <!-- 알바계산 · 실업급여 계산기 (워드프레스 사용자 정의 HTML 블록용)
      붙여넣기만 하면 동작합니다. 외부 파일·스크립트 의존 없음.
      기준: 2026년 / 최종 확인 2026-12-01 -->
@@ -1477,6 +1480,7 @@
 </section><section class="calc-section" id="calc-loan">
   <div class="head"><h2>대출이자 계산기</h2><span class="tag">금융 &middot; 동작 확인</span></div>
   <p class="hint" style="margin:10px 0 0">원리금균등·원금균등 상환액과 총 이자 비교</p>
+  
   <!-- 알바계산 · 대출이자 계산기 (워드프레스 사용자 정의 HTML 블록용)
      붙여넣기만 하면 동작합니다. 외부 파일·스크립트 의존 없음.
      기준: 2026년 / 최종 확인 2026-12-01 -->
@@ -1866,6 +1870,7 @@
 </section><section class="calc-section" id="calc-parental">
   <div class="head"><h2>육아휴직급여 계산기</h2><span class="tag">노동 &middot; 동작 확인</span></div>
   <p class="hint" style="margin:10px 0 0">6+6 부모육아휴직제와 월별 급여 상한 반영</p>
+  
   <!-- 알바계산 · 육아휴직급여 계산기 (워드프레스 사용자 정의 HTML 블록용)
      붙여넣기만 하면 동작합니다. 외부 파일·스크립트 의존 없음.
      기준: 2026년 / 최종 확인 2026-12-01 -->
@@ -2181,7 +2186,7 @@
 
   <p class="calc-note">이 계산기는 워드프레스 편집기의 <strong>사용자 정의 HTML</strong> 블록에 위 코드를 그대로 붙여넣는 방식입니다. 별도 플러그인 없이 동작하고, 입력값은 서버로 전송되지 않습니다.</p>
 </section><div class="calc-note" style="margin-top:34px">
-  <strong>다음 업데이트 예정</strong> — 연봉 실수령액·퇴직금 계산기, 주휴수당·급여명세서 계산기는 기존 사이트(`web-tools/albagyesan/app.js`)의 로직을 그대로 옮겨 이 페이지에 붙일 예정입니다.
+  <strong>다음 업데이트 예정</strong> — 연봉 실수령액·퇴직금 계산기와 주휴수당·급여명세서 계산기는 기존 계산기 사이트의 로직을 그대로 옮겨 이 페이지에 붙일 예정입니다.
   워드프레스로 옮길 때도 같은 방식(사용자 정의 HTML 블록)으로 이전합니다.
 </div></div><aside class="sidebar"><section class="widget">
   <h3 class="widget-title">검색</h3>
