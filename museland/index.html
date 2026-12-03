@@ -303,7 +303,7 @@ const STONES = (()=>{
       const ang = p.a + Math.PI/2;
       a.push({x: p.x + Math.cos(ang)*off, y: p.y + Math.sin(ang)*off,
               rx: 11+ha(i*7.1+k)*13, ry: 7+ha(i*9.3+k)*7,
-              r: ha(i*11.9+k)*Math.PI, al:.10+ha(i*13.3+k)*.16});
+              r: ha(i*11.9+k)*Math.PI, al:.05+ha(i*13.3+k)*.10});
     }
   });
   return a;
@@ -387,12 +387,12 @@ function drawGround(t){
 
   // 산책로 — 따뜻한 돌길
   ctx.lineJoin = "round";
-  ctx.strokeStyle = "#4c463c"; ctx.lineWidth = 104; ctx.lineCap="round";
+  ctx.strokeStyle = "#4a443b"; ctx.lineWidth = 104; ctx.lineCap="round";
   ctx.beginPath();
   ctx.moveTo(146, 1540); ctx.bezierCurveTo(683, 1463, 845, 1040, 1300, 1008);
   ctx.bezierCurveTo(1771, 975, 1918, 1349, 2470, 1235);
   ctx.stroke();
-  ctx.strokeStyle = "#5b5347"; ctx.lineWidth = 92;
+  ctx.strokeStyle = "#544d42"; ctx.lineWidth = 92;
   ctx.beginPath();
   ctx.moveTo(146, 1540); ctx.bezierCurveTo(683, 1463, 845, 1040, 1300, 1008);
   ctx.bezierCurveTo(1771, 975, 1918, 1349, 2470, 1235);
@@ -401,7 +401,7 @@ function drawGround(t){
   // 길 위 자갈
   STONES.forEach(s=>{
     ctx.globalAlpha = s.al;
-    ctx.fillStyle = "#8d8271";
+    ctx.fillStyle = "#7b7364";
     ctx.beginPath(); ctx.ellipse(s.x,s.y,s.rx,s.ry,s.r,0,7); ctx.fill();
   });
   ctx.globalAlpha = 1;
