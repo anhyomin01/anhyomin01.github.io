@@ -224,7 +224,7 @@
         </div>
       </div>
       <button class="go" id="enter">놀이터 들어가기</button>
-      <div class="fineprint">닉네임만 받아요 · 얼굴 사진은 내 브라우저에만 저장</div>
+      <div class="fineprint">닉네임만 받아요 · 얼굴 사진을 넣으면 같이 노는 사람 화면에도 보여요</div>
     </div>
   </div>
 </div>
@@ -1698,7 +1698,7 @@ function setHue(i){
   document.querySelectorAll(".chip").forEach(c=> c.classList.toggle("sel", Number(c.dataset.hue) === me.hue));
   document.querySelectorAll(".huename").forEach(el=> el.textContent = HUES[me.hue].name);
   const hero = document.querySelector(".card img.hero");
-  if(hero) hero.src = SPRITE_FILES[me.hue];
+  if(hero){ hero.src = SPRITE_FILES[me.hue]; hero.alt = "뮤즈랜드 " + HUES[me.hue].name + " 캐릭터"; }
   publishState();
 }
 
