@@ -130,6 +130,10 @@
   .kw-open{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--tx2)}
   .kw-open:hover{color:var(--blue)}
   .kw-open + .kw-open{margin-left:0}
+  .kw-ok{
+    flex-basis:100%;font-size:11.5px;font-weight:700;color:#37d39b;
+    padding-top:2px;
+  }
 
   /* ── 미리보기 ── */
   details.preview{border-top:1px solid var(--line);padding-top:12px}
@@ -647,6 +651,22 @@ async function copyRich(key){
   return ok;
 }
 
+/* 새 탭으로 넘어간 뒤 돌아와도 보이도록, 복사됨 배지를 카드에 남긴다 */
+function markCopied(btn, label){
+  const card = btn.closest('.card');
+  if (!card) return;
+  let badge = card.querySelector('.kw-ok');
+  if (!badge){
+    badge = document.createElement('span');
+    badge.className = 'kw-ok';
+    card.querySelector('.kw-line').appendChild(badge);
+  }
+  const t = new Date();
+  const hh = String(t.getHours()).padStart(2, '0');
+  const mm = String(t.getMinutes()).padStart(2, '0');
+  badge.textContent = '✓ 「' + label + '」 복사됨 ' + hh + ':' + mm;
+}
+
 document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-act]');
   if (!btn) return;
@@ -670,11 +690,11 @@ document.addEventListener('click', async (e) => {
 
   if (act === 'bc'){
     // 실제 <a target=_blank> 라서 브라우저가 새 탭을 연다(팝업 차단 없음).
-    // 여기서는 검색어만 복사한다.
-    e.preventDefault();
+    // preventDefault 를 부르지 않는다 — 기본 이동을 막으면 탭이 안 열린다.
     const d = DATA[key];
     try{
       await copyText(d.keyword);
+      markCopied(btn, d.keyword);
       toast('「' + d.keyword + '」 복사 완료 — 브랜드커넥트 검색창에 ⌘V', 'ok');
     }catch(err){
       toast('검색어 복사 실패 — 직접 입력: ' + d.keyword, 'err');
