@@ -32,6 +32,14 @@
   .brand small{font-weight:600; color:var(--soft); font-size:11px; margin-left:4px}
   .status{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--soft);
     background:#fff8ee; border:1px solid #efe4d3; padding:4px 9px; border-radius:99px; white-space:nowrap}
+  #lat{font-size:10.5px; color:#b3a493}
+  @media (max-width:430px){
+    .brand small{display:none}
+    .brand{font-size:15px}
+    .status{font-size:10.5px; padding:3px 8px; gap:5px}
+    #lat{display:none}
+    #hint{font-size:10.5px; padding:4px 10px}
+  }
   #dot{width:7px;height:7px;border-radius:50%;background:#d9cfc2}
   #dot.on{background:#57c98b; box-shadow:0 0 0 3px #57c98b22}
   #dot.off{background:#e08b7a}
@@ -93,7 +101,7 @@
 <div id="app">
   <header>
     <div class="brand">🧸 뮤즈랜드<small>Muse Land</small></div>
-    <div class="status"><span id="dot"></span><span id="statusText">연결 중…</span><span id="people"></span></div>
+    <div class="status"><span id="dot"></span><span id="statusText">연결 중…</span><span id="people"></span><span id="lat"></span></div>
   </header>
 
   <div id="stage">
@@ -253,11 +261,12 @@ function drawGround(t){
   ctx.translate(-camera.x + VW/2, -camera.y + VH/2);
 
   // 잔디 반점
-  ctx.fillStyle = "#c9e6b8";
-  for(let i=0;i<180;i++){
+  ctx.fillStyle = "#cbe7ba"; ctx.globalAlpha = .45;
+  for(let i=0;i<260;i++){
     const x = (i*137.5)%WORLD.w, y = ((i*271.3)%WORLD.h);
-    ctx.beginPath(); ctx.ellipse(x,y, 26+ (i%5)*7, 12+(i%4)*5, (i%7)*0.4, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x,y, 14+ (i%5)*4, 6+(i%4)*3, (i%7)*0.4, 0, 7); ctx.fill();
   }
+  ctx.globalAlpha = 1;
 
   // 산책로
   ctx.strokeStyle = "#f3e5c8"; ctx.lineWidth = 96; ctx.lineCap="round";
@@ -407,7 +416,7 @@ function drawBuddy(cx, cy, pal, opt){
   const t = opt.t, moving = opt.moving, dir = opt.dir||1;
   const bob = moving ? Math.abs(Math.sin(t*0.012))*5 : Math.sin(t*0.0016)*1.4;
   const y = cy - bob;
-  const s = opt.scale || 1;
+  const s = opt.scale || 1.35;
 
   ctx.save();
   ctx.translate(cx, y);
@@ -490,7 +499,7 @@ function drawBuddy(cx, cy, pal, opt){
     ctx.font = "600 11px -apple-system,'Malgun Gothic',system-ui,sans-serif";
     ctx.textAlign = "center";
     const w = ctx.measureText(opt.name).width + 16;
-    const ny = y - 52;
+    const ny = y - 46*s - 8;
     ctx.fillStyle = opt.me ? "#4a3f35e8" : "#ffffffdd";
     roundRect(ctx, cx - w/2, ny, w, 18, 9); ctx.fill();
     ctx.fillStyle = opt.me ? "#fff" : "#5c5145";
@@ -618,7 +627,7 @@ function render(t){
     const x = n.cx + Math.sin(t*n.sx + n.ph)*n.ax;
     const y = n.cy + Math.cos(t*n.sy + n.ph*1.7)*n.ay;
     drawables.push({y, fn:()=>{
-      drawBuddy(x, y, PALETTES[n.pal], {t, moving:true, dir:1, name:n.name, me:false, scale:.92, seed:i*3});
+      drawBuddy(x, y, PALETTES[n.pal], {t, moving:true, dir:1, name:n.name, me:false, scale:1.22, seed:i*3});
     }});
   });
 
@@ -627,14 +636,14 @@ function render(t){
       const pal = PALETTES[(p.hue||1) % PALETTES.length];
       drawBuddy(p.x, p.y, pal, {t, moving:p.moving, dir:p.dir||1, name:p.name, me:false, seed:id.length});
       const b = bubbles.get(id);
-      if(b && b.until > performance.now()) drawBubble(p.x, p.y, b.text);
+      if(b && b.until > performance.now()) drawBubble(p.x, p.y - 26, b.text);
     }});
   }
 
   drawables.push({y:me.y, fn:()=>{
     drawBuddy(me.x, me.y, PALETTES[0], {t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0});
     const b = bubbles.get("me");
-    if(b && b.until > performance.now()) drawBubble(me.x, me.y, b.text);
+    if(b && b.until > performance.now()) drawBubble(me.x, me.y - 26, b.text);
   }});
 
   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
@@ -707,7 +716,7 @@ function handle(m){
     if(m.t === "p"){
       latency = Date.now() - m.ts;
       if(latency >= 0 && latency < 60000){
-        statusText.textContent = "연결됨 · " + latency + "ms";
+        document.getElementById("lat").textContent = latency + "ms";
       }
     }
     return;
@@ -821,6 +830,11 @@ document.getElementById("enter").addEventListener("click", ()=>{
   if(hasBad(v)){ toast("사용할 수 없는 표현이 있어요"); return; }
   me.name = v;
   localStorage.setItem("ml_nick", v);
+  // 겹치지 않게 조금 떨어진 자리에서 시작
+  const ang = Math.random()*Math.PI*2, rad = 70 + Math.random()*90;
+  me.x = clamp(WORLD.w*0.5 + Math.cos(ang)*rad, 60, WORLD.w-60);
+  me.y = clamp(WORLD.h*0.62 + Math.sin(ang)*rad, 80, WORLD.h-50);
+  camera.x = me.x; camera.y = me.y;
   document.getElementById("join").style.display = "none";
   me.joined = true;
   connect();
