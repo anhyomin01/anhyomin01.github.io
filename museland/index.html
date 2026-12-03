@@ -280,7 +280,7 @@ const MOSS = (()=>{
   for(let i=0;i<90;i++){
     a.push({x: ha(i*1.7)*WORLD.w, y: ha(i*3.1)*WORLD.h,
             rx: 55+ha(i*5.3)*110, ry: 34+ha(i*7.9)*70,
-            r: ha(i*11.3)*Math.PI, al: .018+ha(i*13.7)*.045});
+            r: ha(i*11.3)*Math.PI, al: .014+ha(i*13.7)*.030});
   }
   return a;
 })();
@@ -373,8 +373,8 @@ function drawGround(t){
     ctx.beginPath(); ctx.ellipse(m.x,m.y,m.rx*0.62,m.ry*0.62,m.r,0,7); ctx.fill();
   });
 
-  // 풀포기 (작은 점묘)
-  ctx.strokeStyle = "#6b8f74"; ctx.lineWidth = 1.4; ctx.lineCap="round";
+  // 풀포기 (바닥보다 어둡게 — 잔디 음영)
+  ctx.strokeStyle = "#1a2720"; ctx.lineWidth = 1.4; ctx.lineCap="round";
   TUFTS.forEach(f=>{
     const w = Math.sin(t*0.0009 + f.ph)*0.8;
     ctx.globalAlpha = f.al;
