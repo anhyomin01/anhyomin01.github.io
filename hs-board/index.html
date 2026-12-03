@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>홈쇼핑 원클릭 작업판 · 5번_구매판단</title>
+<style>
+  :root{
+    --bg:#0b0f14; --bg2:#0e141b; --card:#131b24; --card2:#0f161e;
+    --line:#1f2c3a; --line2:#27384a;
+    --tx:#e7eef6; --tx2:#93a4b8; --tx3:#6b7d91;
+    --blue:#3d8bff; --blue2:#2f74dd; --green:#37d39b; --amber:#f5b545;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
+    font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;}
+  body{padding:0 0 80px;}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* ── 상단 히어로 ── */
+  header.hero{
+    position:sticky; top:0; z-index:20;
+    background:rgba(11,15,20,.88); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-in{
+    max-width:1240px; margin:0 auto; padding:18px 26px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:12px}
+  .logo{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(145deg,#3d8bff,#7b5cff);
+    display:grid;place-items:center;font-size:19px;
+    box-shadow:0 6px 18px rgba(61,139,255,.35);
+  }
+  .brand h1{margin:0;font-size:19px;letter-spacing:-.3px;font-weight:800}
+  .brand p{margin:3px 0 0;font-size:12.5px;color:var(--tx2)}
+  .hero-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:600;
+    background:#16212c;border:1px solid var(--line2);color:var(--tx2);
+  }
+  .pill.live b{color:var(--green)}
+  .hero-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 15px;border-radius:10px;font-size:13px;font-weight:700;
+    background:#16212c;border:1px solid var(--line2);color:var(--tx);
+    cursor:pointer;transition:.16s;
+  }
+  .hero-btn:hover{background:#1c2b39;border-color:#35506b}
+
+  /* ── 레이아웃 ── */
+  main{max-width:1240px;margin:0 auto;padding:26px}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:26px 0 14px;
+    font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--tx2);
+    text-transform:uppercase;
+  }
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec-title span.t{color:var(--tx);letter-spacing:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:18px}
+
+  /* ── 카드 ── */
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 20px 16px; display:flex; flex-direction:column; gap:14px;
+    transition:.18s; position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:3px;
+    background:linear-gradient(180deg,var(--blue),transparent 70%);opacity:.85;
+  }
+  .card:hover{border-color:var(--line2);transform:translateY(-2px);
+    box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .card-head{display:flex;gap:14px;align-items:flex-start}
+  .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;
+    display:grid;place-items:center;font-size:13px;font-weight:800;
+    color:var(--blue);background:rgba(61,139,255,.12);border:1px solid rgba(61,139,255,.3);
+  }
+  .product{margin:0;font-size:17px;line-height:1.45;font-weight:800;letter-spacing:-.3px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{
+    font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;
+    background:#182634;border:1px solid var(--line2);color:var(--tx2);
+  }
+  .chip.time{color:#cfe4ff;background:rgba(61,139,255,.14);border-color:rgba(61,139,255,.34)}
+  .chip.price{color:#ffe1b0;background:rgba(245,181,69,.1);border-color:rgba(245,181,69,.28)}
+  .chip.blog{color:#bde9d9;background:rgba(55,211,155,.1);border-color:rgba(55,211,155,.26)}
+
+  /* ── 버튼 ── */
+  .actions{display:grid;grid-template-columns:1fr;gap:9px}
+  @media(min-width:760px){.actions{grid-template-columns:1fr 1fr}
+    .actions .btn.ghost{grid-column:1/-1}}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 14px;border-radius:11px;font-size:13.5px;font-weight:800;
+    border:1px solid transparent;cursor:pointer;transition:.15s;line-height:1.25;
+    text-align:center;
+  }
+  .btn .ico{font-size:14px}
+  .btn small{display:block;font-size:11px;font-weight:600;opacity:.72;letter-spacing:0}
+  .btn.primary{background:linear-gradient(180deg,#4a95ff,#2f74dd);color:#fff;
+    box-shadow:0 6px 16px rgba(47,116,221,.32)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn.bc{background:#1b2836;border-color:var(--line2);color:var(--tx)}
+  .btn.bc:hover{background:#22323f;border-color:#3a5570}
+  .btn.ghost{background:transparent;border:1px dashed #2b3d50;color:var(--tx2);font-weight:700}
+  .btn.ghost:hover{color:var(--tx);border-color:var(--blue);background:rgba(61,139,255,.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn.done{background:linear-gradient(180deg,#37d39b,#1fae7d);color:#04150f;
+    box-shadow:0 6px 16px rgba(55,211,155,.28)}
+
+  /* ── 검색어 줄 ── */
+  .kw-line{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    padding:10px 12px;border-radius:10px;background:#0c141c;border:1px solid var(--line);
+  }
+  .kw-label{font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--tx3)}
+  .kw{font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:12.5px;
+    color:#8fd0ff;background:rgba(61,139,255,.1);padding:3px 8px;border-radius:6px}
+  .kw-open{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--tx2)}
+  .kw-open:hover{color:var(--blue)}
+  .kw-open + .kw-open{margin-left:0}
+
+  /* ── 미리보기 ── */
+  details.preview{border-top:1px solid var(--line);padding-top:12px}
+  details.preview summary{
+    cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:var(--tx2);
+    display:flex;align-items:center;gap:7px;
+  }
+  details.preview summary::-webkit-details-marker{display:none}
+  details.preview summary::before{content:"▸";font-size:11px;color:var(--blue);transition:.15s}
+  details.preview[open] summary::before{transform:rotate(90deg)}
+  details.preview summary:hover{color:var(--tx)}
+  .preview-body{margin-top:12px;border-radius:11px;background:#fff;padding:0;overflow:hidden}
+  .pv-title{
+    padding:14px 16px;background:#f3f6fa;color:#0f1720;font-size:13px;font-weight:800;
+    line-height:1.45;border-bottom:1px solid #e3e9f0;
+  }
+  .pv-render{max-height:420px;overflow:auto;padding:16px;background:#fff;color:#222;font-size:14px}
+  .pv-render img{max-width:100%}
+
+  /* ── 하단 링크 ── */
+  .card-foot{
+    display:flex;flex-wrap:wrap;gap:8px 16px;padding-top:12px;
+    border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--tx3);
+  }
+  .card-foot a:hover{color:var(--blue)}
+
+  /* ── 토스트 ── */
+  #toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:#0d1a26;border:1px solid #2b4a66;color:#eaf4ff;
+    padding:13px 20px;border-radius:12px;font-size:13.5px;font-weight:700;
+    box-shadow:0 18px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;
+    transition:.22s;z-index:60;max-width:86vw;text-align:center;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  #toast.ok{border-color:#2b7f63;background:#0b2019;color:#c9ffe9}
+  #toast.err{border-color:#8a3a3a;background:#230f0f;color:#ffd4d4}
+
+  .hint{
+    margin:22px 0 0;padding:14px 16px;border-radius:12px;
+    background:#0d151d;border:1px solid var(--line);color:var(--tx3);
+    font-size:12.5px;line-height:1.75;
+  }
+  .hint b{color:var(--tx2)}
+  kbd{
+    font-family:'SF Mono',ui-monospace,Menlo,monospace;font-size:11.5px;
+    background:#1a2632;border:1px solid #2b3d50;border-bottom-width:2px;
+    border-radius:5px;padding:1px 6px;color:#cfe4ff;
+  }
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr}
+    .hero-in{padding:14px 16px}
+    main{padding:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <div class="logo">📺</div>
+      <div>
+        <h1>홈쇼핑 원클릭 작업판</h1>
+        <p>5번_구매판단 · 2026-12-04 · 원고 7편</p>
+      </div>
+    </div>
+    <div class="hero-right">
+      <span class="pill live">쇼핑커넥트 <b>5만 원↑</b></span>
+      <a class="hero-btn" href="cta_btn.png" download="cta_btn.png">🖼️ cta_btn.png 저장</a>
+      <a class="hero-btn" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="sec-title"><span class="t">12/4(금) 오전 방송 — 지금 쓰기</span></div>
+  <div class="grid">
+
+    <article class="card" data-key="1bnk">
+      <header class="card-head">
+        <div class="num">04</div>
+        <div class="head-text">
+          <h2 class="product">에버콜라겐 타임 프라임 GPH콜라겐 18개월</h2>
+          <div class="meta">
+            <span class="chip time">12/4(금) 06:15</span>
+            <span class="chip">롯데홈쇼핑</span>
+            <span class="chip price">방송가 529,000원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1bnk">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1bnk">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1bnk">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">에버콜라겐</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1bnk">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">에버콜라겐 타임 프라임 GPH콜라겐 18개월 가격 비교, 540포면 한 포에 얼마?</div>
+          <div class="pv-render" data-key="1bnk"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1bnknZJ4UYwAra5cCKHjeZKgr5c_aBz_U" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/1xn-xTveVriVowKJIYIUG26ql6vlCZYdr/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276" target="_blank" rel="noopener">🛒 롯데아이몰 판매 페이지</a>
+      </footer>
+    </article>
+
+    <article class="card" data-key="1WNm">
+      <header class="card-head">
+        <div class="num">05</div>
+        <div class="head-text">
+          <h2 class="product">비에날씬 프로 9박스 + 슬림플러스 90포</h2>
+          <div class="meta">
+            <span class="chip time">12/4(금) 07:15</span>
+            <span class="chip">GS샵</span>
+            <span class="chip price">방송가 548,000원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1WNm">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1WNm">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1WNm">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">비에날씬</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1WNm">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">비에날씬 프로 9박스+슬림플러스 90포 가격 비교, 54만 8천 원 구성 살펴보기</div>
+          <div class="pv-render" data-key="1WNm"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1WNmU8TQ0AiyEV5_y0_qI_PohB6z_wqBU" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/1_at_9iVz5P2JJLYJnkS77MjKh-caV_dj/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://m.gsshop.com/prd/prd.gs?prdid=1141665407" target="_blank" rel="noopener">🛒 GS샵 판매 페이지</a>
+      </footer>
+    </article>
+
+    <article class="card" data-key="1rGM">
+      <header class="card-head">
+        <div class="num">06</div>
+        <div class="head-text">
+          <h2 class="product">셀폰즈 녹는실 리프팅 앰플 마스크 한정판 15병</h2>
+          <div class="meta">
+            <span class="chip time">12/4(금) 11:35</span>
+            <span class="chip">GS샵</span>
+            <span class="chip price">방송가 159,840원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1rGM">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1rGM">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1rGM">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">셀폰즈</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1rGM">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">셀폰즈 녹는실 리프팅 앰플 마스크 한정판 15병, VIP 구성·가격 비교</div>
+          <div class="pv-render" data-key="1rGM"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1rGMOkT0v9VxQcYye49U1Yp91CpB794EE" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/12_oEloKuNWvMsEv23HkLC1QTk5bNKuP-/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://m.gsshop.com/prd/prd.gs?prdid=1137228939" target="_blank" rel="noopener">🛒 GS샵 판매 페이지</a>
+      </footer>
+    </article>
+
+    <article class="card" data-key="1xtj">
+      <header class="card-head">
+        <div class="num">07</div>
+        <div class="head-text">
+          <h2 class="product">AHC 2026 풀리프트 아이크림 VIP구성</h2>
+          <div class="meta">
+            <span class="chip time">12/4(금) 12:35</span>
+            <span class="chip">GS샵</span>
+            <span class="chip price">방송가 169,000원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1xtj">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1xtj">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1xtj">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">AHC 아이크림</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1xtj">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">AHC 2026 풀리프트 아이크림 VIP 구성 비교, 16만 9천 원에 살 만할까?</div>
+          <div class="pv-render" data-key="1xtj"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1xtjOkluVrVaWMjLOlLF26wBvZnW_9oD4" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/1ruC8qfYWT4B5mis0voDMKx1DbuQ8Qqza/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://m.gsshop.com/prd/prd.gs?prdid=1103222351" target="_blank" rel="noopener">🛒 GS샵 판매 페이지</a>
+      </footer>
+    </article>
+  </div>
+
+  <div class="sec-title"><span class="t">12/3(목) 밤 방송 — 이미 방송됨</span></div>
+  <div class="grid">
+
+    <article class="card" data-key="1R4_">
+      <header class="card-head">
+        <div class="num">01</div>
+        <div class="head-text">
+          <h2 class="product">나인닷 지압워킹머신</h2>
+          <div class="meta">
+            <span class="chip time">12/3(목) 22:33</span>
+            <span class="chip">쇼핑엔티</span>
+            <span class="chip price">방송가 499,000원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1R4_">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1R4_">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1R4_">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">나인닷</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1R4_">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">나인닷 지압워킹머신, 일반 워킹머신과 뭐가 다를까</div>
+          <div class="pv-render" data-key="1R4_"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1R4_KlaHVqjVc0Z5tFjBgE3e5_s8uRlOW" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/1PcMCQiLgK3mS-SE2g_TFKOPLhUv9yEwP/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://www.skstoa.com/display/goods/67678821" target="_blank" rel="noopener">🛒 SK스토아 판매 페이지</a>
+      </footer>
+    </article>
+
+    <article class="card" data-key="1W5J">
+      <header class="card-head">
+        <div class="num">02</div>
+        <div class="head-text">
+          <h2 class="product">EOA 풀써마 PRO + 부스팅젤 2개</h2>
+          <div class="meta">
+            <span class="chip time">12/3(목) 22:55</span>
+            <span class="chip">CJ온스타일</span>
+            <span class="chip price">방송가 429,000원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1W5J">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1W5J">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1W5J">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">EOA 풀써마</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1W5J">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">EOA 풀써마 PRO, 고주파 마사지기 사기 전 볼 것</div>
+          <div class="pv-render" data-key="1W5J"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1W5J7GhMkbctsouhbqs_D3VK24WLtlPTI" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/1l9QsQ75zzuF3CxblHB_zQLicmcwqn9bR/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://display.cjonstyle.com/p/item/2098854273" target="_blank" rel="noopener">🛒 CJ온스타일 판매 페이지</a>
+      </footer>
+    </article>
+
+    <article class="card" data-key="1-0R">
+      <header class="card-head">
+        <div class="num">03</div>
+        <div class="head-text">
+          <h2 class="product">글램팜 더컬패키지 GP201 + GP103CV + 파우치</h2>
+          <div class="meta">
+            <span class="chip time">12/3(목) 23:38</span>
+            <span class="chip">GS MY SHOP</span>
+            <span class="chip price">방송가 269,000원</span>
+            <span class="chip blog">5번_구매판단</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="actions">
+        <button class="btn primary" data-act="copy" data-key="1-0R">
+          <span class="ico">📋</span> 원고 서식 그대로 복사
+        </button>
+        <button class="btn bc" data-act="bc" data-key="1-0R">
+          <span class="ico">🔍</span> 브랜드커넥트 검색
+          <small>상품명 복사 + 열기</small>
+        </button>
+        <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
+           data-act="cta" data-key="1-0R">
+          <span class="ico">🖼️</span> 파란 버튼 받기
+        </a>
+      </div>
+
+      <div class="kw-line">
+        <span class="kw-label">검색어</span>
+        <code class="kw">글램팜</code>
+        <a class="kw-open" href="https://brandconnect.naver.com/" target="_blank" rel="noopener">브랜드커넥트 열기 ↗</a>
+        <a class="kw-open" href="cta_btn.png" target="_blank" rel="noopener">cta_btn 새 탭 ↗</a>
+      </div>
+
+      <details class="preview" data-key="1-0R">
+        <summary>제목·본문 미리보기</summary>
+        <div class="preview-body">
+          <div class="pv-title">글램팜 고데기 더컬패키지, 두 대 다 쓰게 될까?</div>
+          <div class="pv-render" data-key="1-0R"></div>
+        </div>
+      </details>
+
+      <footer class="card-foot">
+        <a href="https://drive.google.com/drive/folders/1-0RfUkXxc2vKpAOvCYA03e84LgSCTGYW" target="_blank" rel="noopener">📁 드라이브 폴더</a>
+        <a href="https://drive.google.com/file/d/150EQZBY85YHn-2FgbtDEbDh6VXIzsLz0/view" target="_blank" rel="noopener">📄 원고.html</a>
+        <a href="https://m.gsshop.com/prd/prd.gs?prdid=1105090167" target="_blank" rel="noopener">🛒 GS샵 판매 페이지</a>
+      </footer>
+    </article>
+  </div>
+
+  <div class="hint">
+    <b>쓰는 순서</b> — ① <b>📋 원고 서식 그대로 복사</b> → 네이버 스마트에디터 ONE 본문에서 <kbd>⌘ Cmd</kbd>+<kbd>V</kbd>
+    (서식·가운데정렬·구분선·인용구 그대로 들어감) → ② 제목은 카드의 <b>제목·본문 미리보기</b>에서 복사 →
+    ③ <b>🔍 브랜드커넥트 검색</b>을 누르면 검색어가 복사되고 브랜드커넥트가 열립니다. 검색창에 <kbd>⌘ Cmd</kbd>+<kbd>V</kbd> →
+    ④ <b>🖼️ 파란 버튼 받기</b>로 <code>cta_btn.png</code>를 저장해 본문 링크 위에 얹기.<br>
+    <b>방송가</b>는 12/3 홈쇼픽 편성표 기준이고, 실제 판매가는 방송·쿠폰에 따라 달라집니다.
+  </div>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"1R4_": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">나인닷 지압워킹머신, 일반 워킹머신과 뭐가 다를까<\/h1>\n<p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">찬바람에 산책을 하루 이틀 미루다 보면, 평소 걷던 시간까지 줄어들기 쉽습니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">헬스장 등록이 망설여진다면, 집에서 짧게라도 걸을 수 있는 환경이 먼저일 수 있어요.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">나인닷 지압워킹머신은 걷기용 벨트와 발바닥 지압판을 한 본체에 담은 실내 운동기구입니다.<\/blockquote><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">왜 지압워킹머신을 고를까<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">일반 실내워킹머신을 알아보다 이 제품이 눈에 들어왔다면, 지압판을 평소에도 쓸지부터 생각해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">평소 지압판의 발바닥 자극을 좋아한다면, 한자리에 두고 두 기능을 쓸 수 있다는 점이 매력입니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">가격대가 높은 만큼, 집에서 걷는 횟수와 지압판에 발을 올릴 일이 얼마나 잦을지가 중요해요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">나인닷 지압워킹머신에서 볼 세 가지<\/h2><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">워킹벨트로 집에서 걷기<\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">옷을 갈아입고 나갈 준비 없이, 집에 있는 짧은 틈에 걸을 수 있다는 점이 실내워킹머신의 장점이에요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">한 본체에 담긴 지압판<\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">지압판도 자주 쓴다면, 걷기 기구와 지압판을 각각 꺼내고 정리하는 수고를 줄일 수 있어요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">리모컨과 사용설명서 포함<\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">구성품은 워킹벨트와 지압판을 갖춘 본체 한 대, 리모컨, 사용설명서입니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">부모님 선물이라면 리모컨 버튼이 읽기 쉬운지, 자주 쓰는 조작을 혼자 할 수 있는지 살펴보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://www.skstoa.com/display/goods/67678821\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://www.skstoa.com/display/goods/67678821<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">일반 워킹머신·실내 자전거·지압워킹머신 비교<\/h3><table style=\"margin:32px auto; border-collapse:collapse; width:100%; max-width:100%; font-size:14px; line-height:1.7; color:#222222;\"><tr><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">비교 항목<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">일반 워킹머신<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">실내 자전거<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">나인닷 지압워킹머신<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">기본 방식<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">벨트 위에서 걷기<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">안장에 앉아 페달 밟기<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">벨트 위에서 걷기와 지압판 사용<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">운동 자세<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">서서 걷기<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">앉아서 페달 밟기<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">걷기는 서서, 지압판은 설명서에 따라 사용<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">구매 전 볼 사양<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">벨트 폭과 최저 속도<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">안장 높이 조절 범위와 페달 위치<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">벨트 폭과 최저 속도, 지압판 사용 방식<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">잘 맞는 사용 목적<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">집에서 걷는 시간을 늘리고 싶을 때<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">앉아서 움직이는 자세가 편할 때<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">걷기와 발바닥 지압을 모두 즐길 때<\/td><\/tr><\/table><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이런 사람에게 맞아요<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">겨울마다 산책이 뜸해지고, 집에서도 눈에 보이는 곳에 기구가 있어야 자주 걷는 분께 잘 맞아요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">부모님이 평소 산책과 지압판을 모두 즐긴다면, 효도선물 후보로 살펴볼 만합니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이런 경우엔 다른 기구도 비교해 보세요<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">걷기만 할 계획이라면, 같은 예산에서 벨트 폭과 최저 속도가 더 잘 맞는 모델도 비교해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">서 있는 자세보다 앉는 자세가 편하다면, 실내 자전거의 안장 높이와 페달 위치도 살펴보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">구매 전에는 소음·공간·무게·AS를 확인하세요<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">소음<br>모터 작동음과 걸을 때 바닥을 타는 진동을 함께 살펴보세요. 아파트라면 평소 사용할 시간대와 바닥 재질을 기준으로 따져보면 좋아요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">설치 공간<br>제품 가로·세로 치수에 더해, 기구에 오르내릴 자리와 주변 통로까지 줄자로 재보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">본체 무게<br>사용할 때마다 옮길 계획이라면, 본체 무게와 이동 바퀴 유무를 주문 전에 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">AS<br>보증 기간과 접수처, 출장 수리 가능 여부를 확인하세요. 워킹벨트나 리모컨을 따로 교체할 수 있는지도 물어보면 좋습니다.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">자주 묻는 질문<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">지압판을 쓰면서 동시에 걸을 수 있나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">겸용 제품이므로 걷기와 지압판 사용이 가능합니다. 각 기능의 사용 순서와 전환 방법은 제품 설명서에서 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">지압판은 맨발로 써야 하나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">지압판에 맨발이나 양말로 올라가도 되는지, 워킹벨트에서 어떤 신발을 신어야 하는지 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">무릎이나 허리가 신경 쓰이면 뭘 봐야 하나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">평소 편하게 걷는 속도와 제품의 최저 속도를 비교하고, 벨트 폭과 발판 높이도 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">아파트에서 저녁에 사용해도 괜찮을까요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">같은 제품도 바닥 재질과 설치 위치에 따라 소리와 진동이 다르게 느껴질 수 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">부모님이 혼자 쓰실 때는 무엇이 중요한가요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">기구에 오르내리기 편한지, 리모컨으로 시작하고 멈추는 조작이 익숙한지 함께 확인해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">매일 꺼냈다 넣었다 하며 쓸 수 있을까요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">본체 무게와 이동 바퀴 유무를 확인한 뒤, 보관할 자리까지 실제로 옮길 동선을 살펴보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">두 기능을 얼마나 자주 쓸지 생각해 보세요<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">나인닷 지압워킹머신은 집에서 걷는 시간을 만들고, 평소 좋아하던 지압판도 함께 두고 싶을 때 값어치가 생깁니다.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">집에 한 대를 둔다면 걷기와 지압판 중 어느 쪽에 더 자주 손이 갈까요? 댓글로 알려주세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://www.skstoa.com/display/goods/67678821\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://www.skstoa.com/display/goods/67678821<\/a><\/p><div style=\"margin:36px 0; padding:18px 16px; background:#fff8ec; border:1px solid #f0dcc0; border-radius:10px; text-align:center; font-size:14px; line-height:1.8; color:#7a5a24;\">방송 안내｜2026년 12월 3일(목) 오후 10시 33분, 쇼핑엔티에서 소개 예정입니다.<\/div><p style=\"margin:24px 0; text-align:center; font-size:13px; line-height:1.9; color:#6b7280;\">[AI 활용 고지]<\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#지압워킹머신 #나인닷지압워킹머신 #나인닷 #실내워킹머신 #워킹머신 #홈트기구 #지압판 #어르신운동기구 #효도선물 #부모님선물 #실내운동기구 #겨울홈트 #집에서걷기 #걷기운동 #쇼핑커넥트<\/p><\/div>", "text": "나인닷 지압워킹머신, 일반 워킹머신과 뭐가 다를까\n\n(썸네일)\n\n찬바람에 산책을 하루 이틀 미루다 보면, 평소 걷던 시간까지 줄어들기 쉽습니다.\n\n헬스장 등록이 망설여진다면, 집에서 짧게라도 걸을 수 있는 환경이 먼저일 수 있어요.\n\n나인닷 지압워킹머신은 걷기용 벨트와 발바닥 지압판을 한 본체에 담은 실내 운동기구입니다.\n\n왜 지압워킹머신을 고를까\n\n(이미지1)\n\n일반 실내워킹머신을 알아보다 이 제품이 눈에 들어왔다면, 지압판을 평소에도 쓸지부터 생각해 보세요.\n\n평소 지압판의 발바닥 자극을 좋아한다면, 한자리에 두고 두 기능을 쓸 수 있다는 점이 매력입니다.\n\n가격대가 높은 만큼, 집에서 걷는 횟수와 지압판에 발을 올릴 일이 얼마나 잦을지가 중요해요.\n\n나인닷 지압워킹머신에서 볼 세 가지\n\n워킹벨트로 집에서 걷기\n\n옷을 갈아입고 나갈 준비 없이, 집에 있는 짧은 틈에 걸을 수 있다는 점이 실내워킹머신의 장점이에요.\n\n한 본체에 담긴 지압판\n\n지압판도 자주 쓴다면, 걷기 기구와 지압판을 각각 꺼내고 정리하는 수고를 줄일 수 있어요.\n\n리모컨과 사용설명서 포함\n\n구성품은 워킹벨트와 지압판을 갖춘 본체 한 대, 리모컨, 사용설명서입니다.\n\n부모님 선물이라면 리모컨 버튼이 읽기 쉬운지, 자주 쓰는 조작을 혼자 할 수 있는지 살펴보세요.\n\nhttps://www.skstoa.com/display/goods/67678821\n\n일반 워킹머신·실내 자전거·지압워킹머신 비교\n\n비교 항목일반 워킹머신실내 자전거나인닷 지압워킹머신\n\n기본 방식벨트 위에서 걷기안장에 앉아 페달 밟기벨트 위에서 걷기와 지압판 사용\n\n운동 자세서서 걷기앉아서 페달 밟기걷기는 서서, 지압판은 설명서에 따라 사용\n\n구매 전 볼 사양벨트 폭과 최저 속도안장 높이 조절 범위와 페달 위치벨트 폭과 최저 속도, 지압판 사용 방식\n\n잘 맞는 사용 목적집에서 걷는 시간을 늘리고 싶을 때앉아서 움직이는 자세가 편할 때걷기와 발바닥 지압을 모두 즐길 때\n\n이런 사람에게 맞아요\n\n겨울마다 산책이 뜸해지고, 집에서도 눈에 보이는 곳에 기구가 있어야 자주 걷는 분께 잘 맞아요.\n\n부모님이 평소 산책과 지압판을 모두 즐긴다면, 효도선물 후보로 살펴볼 만합니다.\n\n이런 경우엔 다른 기구도 비교해 보세요\n\n걷기만 할 계획이라면, 같은 예산에서 벨트 폭과 최저 속도가 더 잘 맞는 모델도 비교해 보세요.\n\n서 있는 자세보다 앉는 자세가 편하다면, 실내 자전거의 안장 높이와 페달 위치도 살펴보세요.\n\n구매 전에는 소음·공간·무게·AS를 확인하세요\n\n(이미지2)\n\n소음\n모터 작동음과 걸을 때 바닥을 타는 진동을 함께 살펴보세요. 아파트라면 평소 사용할 시간대와 바닥 재질을 기준으로 따져보면 좋아요.\n\n설치 공간\n제품 가로·세로 치수에 더해, 기구에 오르내릴 자리와 주변 통로까지 줄자로 재보세요.\n\n본체 무게\n사용할 때마다 옮길 계획이라면, 본체 무게와 이동 바퀴 유무를 주문 전에 확인하세요.\n\nAS\n보증 기간과 접수처, 출장 수리 가능 여부를 확인하세요. 워킹벨트나 리모컨을 따로 교체할 수 있는지도 물어보면 좋습니다.\n\n자주 묻는 질문\n\n(이미지3)\n\n지압판을 쓰면서 동시에 걸을 수 있나요?\n\n겸용 제품이므로 걷기와 지압판 사용이 가능합니다. 각 기능의 사용 순서와 전환 방법은 제품 설명서에서 확인하세요.\n\n지압판은 맨발로 써야 하나요?\n\n지압판에 맨발이나 양말로 올라가도 되는지, 워킹벨트에서 어떤 신발을 신어야 하는지 확인하세요.\n\n무릎이나 허리가 신경 쓰이면 뭘 봐야 하나요?\n\n평소 편하게 걷는 속도와 제품의 최저 속도를 비교하고, 벨트 폭과 발판 높이도 살펴보세요.\n\n아파트에서 저녁에 사용해도 괜찮을까요?\n\n같은 제품도 바닥 재질과 설치 위치에 따라 소리와 진동이 다르게 느껴질 수 있어요.\n\n부모님이 혼자 쓰실 때는 무엇이 중요한가요?\n\n기구에 오르내리기 편한지, 리모컨으로 시작하고 멈추는 조작이 익숙한지 함께 확인해 보세요.\n\n매일 꺼냈다 넣었다 하며 쓸 수 있을까요?\n\n본체 무게와 이동 바퀴 유무를 확인한 뒤, 보관할 자리까지 실제로 옮길 동선을 살펴보세요.\n\n두 기능을 얼마나 자주 쓸지 생각해 보세요\n\n(이미지4)\n\n나인닷 지압워킹머신은 집에서 걷는 시간을 만들고, 평소 좋아하던 지압판도 함께 두고 싶을 때 값어치가 생깁니다.\n\n집에 한 대를 둔다면 걷기와 지압판 중 어느 쪽에 더 자주 손이 갈까요? 댓글로 알려주세요.\n\nhttps://www.skstoa.com/display/goods/67678821\n\n방송 안내｜2026년 12월 3일(목) 오후 10시 33분, 쇼핑엔티에서 소개 예정입니다.\n\n[AI 활용 고지]\n\n#지압워킹머신 #나인닷지압워킹머신 #나인닷 #실내워킹머신 #워킹머신 #홈트기구 #지압판 #어르신운동기구 #효도선물 #부모님선물 #실내운동기구 #겨울홈트 #집에서걷기 #걷기운동 #쇼핑커넥트", "keyword": "나인닷", "name": "나인닷"}, "1W5J": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">EOA 풀써마 PRO, 고주파 마사지기 사기 전 볼 것<\/h1>\n<p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">얼굴 붓기나 탄력이 신경 쓰여도, 피부 관리 예약을 자주 잡기는 쉽지 않죠.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">집에서 일주일에 한두 번이라도 관리하고 싶다면, 기기를 얼마나 자주 꺼낼지부터 생각해 보세요.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\"><strong>EOA 풀써마 PRO<\/strong>는 집에서 쓰는 고주파 뷰티 디바이스로, <strong>부스팅젤 2개<\/strong>가 함께 들어 있는 구성입니다.<\/blockquote><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">왜 집에서 쓰는 고주파 마사지기를 볼까<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">세안 뒤 화장대에 앉는 시간이 있다면, 그때 얼굴 관리 단계를 더할 수 있을지 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">가격대가 높은 기기라 첫 구매가 망설여진다면, 준비부터 정리까지 감당할 수 있는지가 중요해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">기기와 젤을 가까이 두고 자주 꺼내 쓸 계획이라면, 두 가지를 함께 받는 구성이 실용적입니다.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">풀써마 PRO 구성에서 볼 세 가지<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\"><strong>손에 들고 쓰는 고주파 홈케어 기기<\/strong><\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">손잡이형 얼굴 마사지기를 비교할 때는, 사용 시간 동안 한 손으로 들기 편할지 살펴보세요.<\/p><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\"><strong>부스팅젤 2개 기본 포함<\/strong><\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">기기와 함께 부스팅젤 2개가 들어 있어, 처음 준비할 때 젤을 따로 장바구니에 담을 필요가 없어요.<\/p><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\"><strong>포토리뷰 작성 시 부스팅젤 1개 추가<\/strong><\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">젤 1개는 포토리뷰 작성 시 추가됩니다. 리뷰 등록 기한과 별도 신청 여부를 주문 전에 확인하세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://display.cjonstyle.com/p/item/2098854273\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://display.cjonstyle.com/p/item/2098854273<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">홈케어 기기 세 가지, 무엇이 다를까<\/h2><table style=\"margin:32px auto; border-collapse:collapse; width:100%; max-width:100%; font-size:14px; line-height:1.7; color:#222222;\"><tr><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">비교 항목<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">수동 얼굴 롤러<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">진동형 얼굴 마사지기<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">EOA 풀써마 PRO<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">작동 방식<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">손으로 롤러를 굴림<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">전원을 켜서 진동 기능 사용<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">손에 들고 사용하는 고주파 방식<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">함께 쓰는 제품<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">평소 스킨케어에 맞춰 선택<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">젤 사용 여부는 모델별 확인<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">부스팅젤 2개 기본 포함<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">구매 전 볼 항목<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">롤러 크기와 세척 편의<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">진동 조절과 충전 방식<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">사용 가능 부위·권장 주기·젤 재구매<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">잘 맞는 상황<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">준비가 간단한 도구를 원할 때<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">진동형 사용감을 선호할 때<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">고주파 기기와 젤을 함께 준비하고 싶을 때<\/td><\/tr><\/table><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">이런 사람에게 맞아요<\/h2><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">피부과나 에스테틱 방문 일정을 자주 잡기 어렵고, 집에서 관리할 시간을 따로 두고 싶다면 살펴볼 만해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">평소 쓰는 화장대에 기기와 젤을 둘 자리가 있고, 권장 사용 주기가 내 일정에 맞는지도 보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">이런 경우엔 다른 기기도 비교해 보세요<\/h2><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">세안 후 관리 단계를 최대한 줄이고 싶다면, 젤 준비와 기기 정리가 번거롭게 느껴질 수 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">얼굴 붓기나 탄력 변화가 구매의 가장 큰 이유라면, 후기 사진을 볼 때 조명과 촬영 각도도 함께 살펴보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">구매 전에는 사용 시간·무게·젤·AS를 보세요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>사용 시간과 주기<\/strong><br>한 번에 얼마나 걸리는지 공식 설명서를 확인하고, 평소 저녁 루틴에 넣을 수 있을지 따져보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>무게와 손잡이<\/strong><br>본체 무게와 손잡이 굵기를 살펴보고, 후기에서 쥐는 느낌과 조작 편의에 대한 언급을 찾아보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>젤 재구매<\/strong><br>기본으로 받은 젤을 다 쓴 뒤에도 개별 구매가 가능한지, 한 번에 권장하는 양은 얼마인지 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>보증과 AS<\/strong><br>어디로 수리를 접수하는지, 보증 기간과 적용 범위가 구매처에 따라 달라지는지도 확인해 보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">자주 묻는 질문<\/h2><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">부스팅젤은 처음부터 3개가 오나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">기본 구성에는 부스팅젤 2개가 들어가고, 포토리뷰 작성 시 부스팅젤 1개가 추가됩니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">일주일에 한두 번 쓰면 될까요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">일주일에 한두 번 관리할 계획이라면, 제조사가 안내하는 권장 사용 주기와 맞는지 먼저 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">집에 있는 알로에젤을 써도 되나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">함께 쓸 수 있는 젤의 종류는 공식 사용설명서나 제조사 안내에서 확인한 뒤 결정하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">눈가나 턱선에도 쓸 수 있나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">얼굴 마사지기라도 사용 가능 부위는 기기마다 달라요. 관심 있는 부위가 설명서에 표시돼 있는지 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">풀써마와 풀쎄라로 표기된 상품은 같은 건가요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판매처마다 표기가 다를 수 있으니, 상세페이지의 모델명과 기본 구성품을 함께 대조해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">후기에서 어떤 내용을 찾아보면 좋을까요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">전후 사진과 함께 손에 쥐는 느낌, 젤 사용량, 준비와 정리가 얼마나 번거로운지도 읽어보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">내가 꾸준히 꺼내 쓸 기기인지 생각해 보세요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">풀써마 PRO는 집에서 관리할 시간을 따로 잡고, 기기와 젤을 한자리에 두고 쓰려는 분께 살펴볼 만한 구성이에요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">고주파 마사지기를 고른다면 <strong>손에 쥐는 느낌, 사용 시간, 젤 재구매<\/strong> 중 무엇을 가장 먼저 볼까요? 댓글로 알려주세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://display.cjonstyle.com/p/item/2098854273\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://display.cjonstyle.com/p/item/2098854273<\/a><\/p><div style=\"margin:36px 0; padding:18px 16px; background:#fff8ec; border:1px solid #f0dcc0; border-radius:10px; text-align:center; font-size:14px; line-height:1.8; color:#7a5a24;\">방송 안내｜2026년 12월 3일(목) 오후 10시 55분, CJ온스타일에서 소개 예정입니다.<\/div><p style=\"margin:24px 0; text-align:center; font-size:13px; line-height:1.9; color:#6b7280;\">[AI 활용 고지]<\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#풀써마 #풀써마PRO #EOA풀써마PRO #이오에이풀써마 #고주파마사지기 #홈케어뷰티디바이스 #리프팅마사지기 #얼굴마사지기 #피부관리기 #고주파홈케어 #홈케어기기 #뷰티디바이스 #부스팅젤 #홈케어루틴 #쇼핑커넥트<\/p><\/div>", "text": "EOA 풀써마 PRO, 고주파 마사지기 사기 전 볼 것\n\n(썸네일)\n\n얼굴 붓기나 탄력이 신경 쓰여도, 피부 관리 예약을 자주 잡기는 쉽지 않죠.\n\n집에서 일주일에 한두 번이라도 관리하고 싶다면, 기기를 얼마나 자주 꺼낼지부터 생각해 보세요.\n\nEOA 풀써마 PRO는 집에서 쓰는 고주파 뷰티 디바이스로, 부스팅젤 2개가 함께 들어 있는 구성입니다.\n\n왜 집에서 쓰는 고주파 마사지기를 볼까\n\n(이미지1)\n\n세안 뒤 화장대에 앉는 시간이 있다면, 그때 얼굴 관리 단계를 더할 수 있을지 살펴보세요.\n\n가격대가 높은 기기라 첫 구매가 망설여진다면, 준비부터 정리까지 감당할 수 있는지가 중요해요.\n\n기기와 젤을 가까이 두고 자주 꺼내 쓸 계획이라면, 두 가지를 함께 받는 구성이 실용적입니다.\n\n풀써마 PRO 구성에서 볼 세 가지\n\n(이미지2)\n\n손에 들고 쓰는 고주파 홈케어 기기\n\n손잡이형 얼굴 마사지기를 비교할 때는, 사용 시간 동안 한 손으로 들기 편할지 살펴보세요.\n\n부스팅젤 2개 기본 포함\n\n기기와 함께 부스팅젤 2개가 들어 있어, 처음 준비할 때 젤을 따로 장바구니에 담을 필요가 없어요.\n\n포토리뷰 작성 시 부스팅젤 1개 추가\n\n젤 1개는 포토리뷰 작성 시 추가됩니다. 리뷰 등록 기한과 별도 신청 여부를 주문 전에 확인하세요.\n\nhttps://display.cjonstyle.com/p/item/2098854273\n\n홈케어 기기 세 가지, 무엇이 다를까\n\n비교 항목수동 얼굴 롤러진동형 얼굴 마사지기EOA 풀써마 PRO\n\n작동 방식손으로 롤러를 굴림전원을 켜서 진동 기능 사용손에 들고 사용하는 고주파 방식\n\n함께 쓰는 제품평소 스킨케어에 맞춰 선택젤 사용 여부는 모델별 확인부스팅젤 2개 기본 포함\n\n구매 전 볼 항목롤러 크기와 세척 편의진동 조절과 충전 방식사용 가능 부위·권장 주기·젤 재구매\n\n잘 맞는 상황준비가 간단한 도구를 원할 때진동형 사용감을 선호할 때고주파 기기와 젤을 함께 준비하고 싶을 때\n\n이런 사람에게 맞아요\n\n피부과나 에스테틱 방문 일정을 자주 잡기 어렵고, 집에서 관리할 시간을 따로 두고 싶다면 살펴볼 만해요.\n\n평소 쓰는 화장대에 기기와 젤을 둘 자리가 있고, 권장 사용 주기가 내 일정에 맞는지도 보세요.\n\n이런 경우엔 다른 기기도 비교해 보세요\n\n세안 후 관리 단계를 최대한 줄이고 싶다면, 젤 준비와 기기 정리가 번거롭게 느껴질 수 있어요.\n\n얼굴 붓기나 탄력 변화가 구매의 가장 큰 이유라면, 후기 사진을 볼 때 조명과 촬영 각도도 함께 살펴보세요.\n\n구매 전에는 사용 시간·무게·젤·AS를 보세요\n\n(이미지3)\n\n사용 시간과 주기\n한 번에 얼마나 걸리는지 공식 설명서를 확인하고, 평소 저녁 루틴에 넣을 수 있을지 따져보세요.\n\n무게와 손잡이\n본체 무게와 손잡이 굵기를 살펴보고, 후기에서 쥐는 느낌과 조작 편의에 대한 언급을 찾아보세요.\n\n젤 재구매\n기본으로 받은 젤을 다 쓴 뒤에도 개별 구매가 가능한지, 한 번에 권장하는 양은 얼마인지 확인하세요.\n\n보증과 AS\n어디로 수리를 접수하는지, 보증 기간과 적용 범위가 구매처에 따라 달라지는지도 확인해 보세요.\n\n자주 묻는 질문\n\n부스팅젤은 처음부터 3개가 오나요?\n\n기본 구성에는 부스팅젤 2개가 들어가고, 포토리뷰 작성 시 부스팅젤 1개가 추가됩니다.\n\n일주일에 한두 번 쓰면 될까요?\n\n일주일에 한두 번 관리할 계획이라면, 제조사가 안내하는 권장 사용 주기와 맞는지 먼저 보세요.\n\n집에 있는 알로에젤을 써도 되나요?\n\n함께 쓸 수 있는 젤의 종류는 공식 사용설명서나 제조사 안내에서 확인한 뒤 결정하세요.\n\n눈가나 턱선에도 쓸 수 있나요?\n\n얼굴 마사지기라도 사용 가능 부위는 기기마다 달라요. 관심 있는 부위가 설명서에 표시돼 있는지 확인하세요.\n\n풀써마와 풀쎄라로 표기된 상품은 같은 건가요?\n\n판매처마다 표기가 다를 수 있으니, 상세페이지의 모델명과 기본 구성품을 함께 대조해 보세요.\n\n후기에서 어떤 내용을 찾아보면 좋을까요?\n\n전후 사진과 함께 손에 쥐는 느낌, 젤 사용량, 준비와 정리가 얼마나 번거로운지도 읽어보세요.\n\n내가 꾸준히 꺼내 쓸 기기인지 생각해 보세요\n\n(이미지4)\n\n풀써마 PRO는 집에서 관리할 시간을 따로 잡고, 기기와 젤을 한자리에 두고 쓰려는 분께 살펴볼 만한 구성이에요.\n\n고주파 마사지기를 고른다면 손에 쥐는 느낌, 사용 시간, 젤 재구매 중 무엇을 가장 먼저 볼까요? 댓글로 알려주세요.\n\nhttps://display.cjonstyle.com/p/item/2098854273\n\n방송 안내｜2026년 12월 3일(목) 오후 10시 55분, CJ온스타일에서 소개 예정입니다.\n\n[AI 활용 고지]\n\n#풀써마 #풀써마PRO #EOA풀써마PRO #이오에이풀써마 #고주파마사지기 #홈케어뷰티디바이스 #리프팅마사지기 #얼굴마사지기 #피부관리기 #고주파홈케어 #홈케어기기 #뷰티디바이스 #부스팅젤 #홈케어루틴 #쇼핑커넥트", "keyword": "EOA 풀써마", "name": "EOA 풀써마"}, "1-0R": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">글램팜 고데기 더컬패키지, 두 대 다 쓰게 될까?<\/h1>\n<p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">출근 준비로 바쁜 아침엔 머리 전체보다 앞쪽 몇 가닥만 손질하고 나갈 때가 있죠.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">반대로 주말에는 미용실에서 받은 웨이브를 집에서도 한 번 따라 해보고 싶어집니다.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\"><strong>글램팜 고데기 더컬패키지<\/strong>에는 <strong>GP201, 핑크 미니고데기 GP103CV, 블랙 파우치<\/strong>가 들어 있어요.<\/blockquote><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">왜 고데기 두 대가 들어 있는 구성을 볼까<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">집에서는 머리 전체를 손질하고, 출장이나 여행에서는 앞머리와 옆머리만 정돈할 때가 있죠.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">그렇게 쓰임새가 나뉜다면 고데기 두 대를 각자 자주 쓰는 자리에 둘 수 있다는 게 장점이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">가격대가 있는 구성인 만큼, 집에서 쓰는 횟수와 미니를 챙길 일이 얼마나 잦은지 따져보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">글램팜 더컬패키지에서 볼 세 가지<\/h2><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\"><strong>집에서 메인으로 쓸 GP201<\/strong><\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">미용실 고데기로 검색하다 GP201이 눈에 들어왔다면, 평소 원하는 웨이브 굵기부터 떠올려 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">한 번에 잡는 머리 양이 많거나 숱이 많다면, 판 폭과 손잡이를 돌리는 동작도 살펴보면 좋아요.<\/p><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\"><strong>앞머리와 잔손질용 핑크 미니고데기 GP103CV<\/strong><\/h3><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">여행지에서 앞머리나 옆머리 끝을 정돈하는 정도라면, 미니고데기가 활용하기 좋은 구성이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">머리 전체에 웨이브를 넣을 계획이라면, 판 크기와 손질에 걸리는 시간까지 따져보세요.<\/p><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\"><strong>함께 들어 있는 블랙 파우치<\/strong><\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">파우치에 어느 모델이 들어가는지, 전원선까지 함께 넣을 수 있는지 주문 전에 확인해 보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1105090167\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1105090167<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">GP201·GP103CV·GP202 비교<\/h2><table style=\"margin:32px auto; border-collapse:collapse; width:100%; max-width:100%; font-size:14px; line-height:1.7; color:#222222;\"><tr><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">비교 항목<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">GP201<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">GP103CV<\/td><td style=\"border:1px solid #d5dae2; background:#f4f6f9; padding:10px 8px; text-align:center; font-weight:700; color:#111111; word-break:keep-all;\">GP202<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">제품 구분<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">더컬패키지의 메인 고데기<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">더컬패키지의 핑크 미니고데기<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">별도로 비교할 글램팜 플랫 고데기<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">고려할 사용 상황<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">집에서 웨이브나 머리 전체 손질<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">외출·여행 중 앞머리나 옆머리 정돈<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">평소 펴는 손질이 많을 때<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">비교할 사양<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">판 폭·측면 형태·온도 조절<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">본체 치수·무게·지원 전압<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">판 폭·온도 조절·구성품<\/td><\/tr><tr><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">구매 전 확인<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">원하는 웨이브를 만드는 손동작<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">짐에 넣을 때 전원선까지 차지하는 공간<\/td><td style=\"border:1px solid #d5dae2; background:#ffffff; padding:10px 8px; text-align:center; word-break:keep-all;\">해당 판매처의 옵션과 동봉품<\/td><\/tr><\/table><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">이런 사람에게 맞아요<\/h2><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">집에서는 웨이브를 넣고, 외출할 때는 앞머리를 정돈할 작은 고데기가 필요하다면 살펴볼 만해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">아침엔 필요한 부분만 빠르게 손질하고, 주말엔 머리 전체를 만지는 식으로 나눠 쓰기도 좋아요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">이런 경우엔 단품도 비교해 보세요<\/h2><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">여행을 자주 가지 않고 집에서만 고데기를 쓴다면, 원하는 판 폭의 단품부터 비교해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">평소 머리를 펴는 일이 대부분이라면, GP202의 판 폭과 온도 조절 방식도 함께 살펴보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">구매 전에는 판 온도·잡는 위치·전압·AS를 보세요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>판 온도와 조절 방식<\/strong><br>최저 온도와 설정 단계를 확인하고, 평소 쓰는 온도에 맞춰 조절할 수 있는지 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>손잡이와 열판 주변<\/strong><br>웨이브를 넣으려고 손목을 돌릴 때 손가락이 어디에 닿는지, 제품 사용 영상에서 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>미니고데기의 전압과 전원선<\/strong><br>해외여행에 챙길 계획이라면, GP103CV가 지원하는 전압과 현지 콘센트 모양을 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\"><strong>보증과 AS<\/strong><br>메인과 미니의 보증 기간을 각각 확인하고, 수리 접수에 필요한 구매 증빙도 챙겨두세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">자주 묻는 질문<\/h2><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">GP201과 GP202는 어떤 기준으로 고르면 될까요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">웨이브를 자주 넣는지, 머리를 펴는 일이 많은지부터 정하고 판 폭과 측면 형태를 비교하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">핑크 미니고데기로 머리 전체를 손질할 수 있나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">머리 길이와 숱에 따라 손질 시간이 달라져요. 평소 한 번에 잡는 머리 양과 판 폭을 비교해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">아침에 빠르게 쓰려면 무엇부터 보면 될까요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">예열에 걸리는 시간과 평소 쓰는 온도로 맞추는 조작이 간단한지 제품 안내에서 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판 온도가 걱정되면 어떤 사양을 봐야 하나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">최저 설정 온도와 조절 단계, 사용설명서의 모발 상태별 온도 안내를 함께 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">사용 직후 블랙 파우치에 넣어도 되나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">파우치의 내열 여부를 확인하기 전에는, 고데기가 충분히 식은 뒤 넣는 편이 좋습니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">자동 전원 차단 기능이 있나요?<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">자동 차단 기능과 작동 조건은 GP201과 GP103CV 각각의 제품 설명서에서 확인하세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">메인과 미니를 각각 언제 쓸지 떠올려 보세요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\"><strong>글램팜 더컬패키지<\/strong>는 집에서 머리 전체를 손질하고, 밖에서는 작은 고데기를 챙길 일이 있을 때 활용도가 높아요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">여러분은 고데기를 고를 때 <strong>웨이브를 넣기 쉬운 판 모양과 미니의 휴대성<\/strong> 중 무엇을 먼저 보시나요? 댓글로 알려주세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1105090167\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1105090167<\/a><\/p><div style=\"margin:36px 0; padding:18px 16px; background:#fff8ec; border:1px solid #f0dcc0; border-radius:10px; text-align:center; font-size:14px; line-height:1.8; color:#7a5a24;\">방송 안내｜2026년 12월 3일(목) 오후 11시 38분, GS MY SHOP에서 소개 예정입니다.<\/div><p style=\"margin:24px 0; text-align:center; font-size:13px; line-height:1.9; color:#6b7280;\">[AI 활용 고지]<\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#글램팜고데기 #글램팜 #더컬패키지 #글램팜더컬패키지 #글램팜GP201 #GP201 #GP103CV #미용실고데기 #핑크고데기 #미니고데기 #여행용고데기 #웨이브고데기 #앞머리고데기 #헤어스타일링 #쇼핑커넥트<\/p><\/div>", "text": "글램팜 고데기 더컬패키지, 두 대 다 쓰게 될까?\n\n(썸네일)\n\n출근 준비로 바쁜 아침엔 머리 전체보다 앞쪽 몇 가닥만 손질하고 나갈 때가 있죠.\n\n반대로 주말에는 미용실에서 받은 웨이브를 집에서도 한 번 따라 해보고 싶어집니다.\n\n글램팜 고데기 더컬패키지에는 GP201, 핑크 미니고데기 GP103CV, 블랙 파우치가 들어 있어요.\n\n왜 고데기 두 대가 들어 있는 구성을 볼까\n\n(이미지1)\n\n집에서는 머리 전체를 손질하고, 출장이나 여행에서는 앞머리와 옆머리만 정돈할 때가 있죠.\n\n그렇게 쓰임새가 나뉜다면 고데기 두 대를 각자 자주 쓰는 자리에 둘 수 있다는 게 장점이에요.\n\n가격대가 있는 구성인 만큼, 집에서 쓰는 횟수와 미니를 챙길 일이 얼마나 잦은지 따져보세요.\n\n글램팜 더컬패키지에서 볼 세 가지\n\n집에서 메인으로 쓸 GP201\n\n미용실 고데기로 검색하다 GP201이 눈에 들어왔다면, 평소 원하는 웨이브 굵기부터 떠올려 보세요.\n\n한 번에 잡는 머리 양이 많거나 숱이 많다면, 판 폭과 손잡이를 돌리는 동작도 살펴보면 좋아요.\n\n앞머리와 잔손질용 핑크 미니고데기 GP103CV\n\n여행지에서 앞머리나 옆머리 끝을 정돈하는 정도라면, 미니고데기가 활용하기 좋은 구성이에요.\n\n머리 전체에 웨이브를 넣을 계획이라면, 판 크기와 손질에 걸리는 시간까지 따져보세요.\n\n함께 들어 있는 블랙 파우치\n\n(이미지2)\n\n파우치에 어느 모델이 들어가는지, 전원선까지 함께 넣을 수 있는지 주문 전에 확인해 보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1105090167\n\nGP201·GP103CV·GP202 비교\n\n비교 항목GP201GP103CVGP202\n\n제품 구분더컬패키지의 메인 고데기더컬패키지의 핑크 미니고데기별도로 비교할 글램팜 플랫 고데기\n\n고려할 사용 상황집에서 웨이브나 머리 전체 손질외출·여행 중 앞머리나 옆머리 정돈평소 펴는 손질이 많을 때\n\n비교할 사양판 폭·측면 형태·온도 조절본체 치수·무게·지원 전압판 폭·온도 조절·구성품\n\n구매 전 확인원하는 웨이브를 만드는 손동작짐에 넣을 때 전원선까지 차지하는 공간해당 판매처의 옵션과 동봉품\n\n이런 사람에게 맞아요\n\n집에서는 웨이브를 넣고, 외출할 때는 앞머리를 정돈할 작은 고데기가 필요하다면 살펴볼 만해요.\n\n아침엔 필요한 부분만 빠르게 손질하고, 주말엔 머리 전체를 만지는 식으로 나눠 쓰기도 좋아요.\n\n이런 경우엔 단품도 비교해 보세요\n\n여행을 자주 가지 않고 집에서만 고데기를 쓴다면, 원하는 판 폭의 단품부터 비교해 보세요.\n\n평소 머리를 펴는 일이 대부분이라면, GP202의 판 폭과 온도 조절 방식도 함께 살펴보세요.\n\n구매 전에는 판 온도·잡는 위치·전압·AS를 보세요\n\n(이미지3)\n\n판 온도와 조절 방식\n최저 온도와 설정 단계를 확인하고, 평소 쓰는 온도에 맞춰 조절할 수 있는지 살펴보세요.\n\n손잡이와 열판 주변\n웨이브를 넣으려고 손목을 돌릴 때 손가락이 어디에 닿는지, 제품 사용 영상에서 살펴보세요.\n\n미니고데기의 전압과 전원선\n해외여행에 챙길 계획이라면, GP103CV가 지원하는 전압과 현지 콘센트 모양을 확인하세요.\n\n보증과 AS\n메인과 미니의 보증 기간을 각각 확인하고, 수리 접수에 필요한 구매 증빙도 챙겨두세요.\n\n자주 묻는 질문\n\nGP201과 GP202는 어떤 기준으로 고르면 될까요?\n\n웨이브를 자주 넣는지, 머리를 펴는 일이 많은지부터 정하고 판 폭과 측면 형태를 비교하세요.\n\n핑크 미니고데기로 머리 전체를 손질할 수 있나요?\n\n머리 길이와 숱에 따라 손질 시간이 달라져요. 평소 한 번에 잡는 머리 양과 판 폭을 비교해 보세요.\n\n아침에 빠르게 쓰려면 무엇부터 보면 될까요?\n\n예열에 걸리는 시간과 평소 쓰는 온도로 맞추는 조작이 간단한지 제품 안내에서 확인하세요.\n\n판 온도가 걱정되면 어떤 사양을 봐야 하나요?\n\n최저 설정 온도와 조절 단계, 사용설명서의 모발 상태별 온도 안내를 함께 살펴보세요.\n\n사용 직후 블랙 파우치에 넣어도 되나요?\n\n파우치의 내열 여부를 확인하기 전에는, 고데기가 충분히 식은 뒤 넣는 편이 좋습니다.\n\n자동 전원 차단 기능이 있나요?\n\n자동 차단 기능과 작동 조건은 GP201과 GP103CV 각각의 제품 설명서에서 확인하세요.\n\n메인과 미니를 각각 언제 쓸지 떠올려 보세요\n\n(이미지4)\n\n글램팜 더컬패키지는 집에서 머리 전체를 손질하고, 밖에서는 작은 고데기를 챙길 일이 있을 때 활용도가 높아요.\n\n여러분은 고데기를 고를 때 웨이브를 넣기 쉬운 판 모양과 미니의 휴대성 중 무엇을 먼저 보시나요? 댓글로 알려주세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1105090167\n\n방송 안내｜2026년 12월 3일(목) 오후 11시 38분, GS MY SHOP에서 소개 예정입니다.\n\n[AI 활용 고지]\n\n#글램팜고데기 #글램팜 #더컬패키지 #글램팜더컬패키지 #글램팜GP201 #GP201 #GP103CV #미용실고데기 #핑크고데기 #미니고데기 #여행용고데기 #웨이브고데기 #앞머리고데기 #헤어스타일링 #쇼핑커넥트", "keyword": "글램팜", "name": "글램팜"}, "1bnk": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">에버콜라겐 타임 프라임 GPH콜라겐 18개월 가격 비교, 540포면 한 포에 얼마?<\/h1>\n<blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">에버콜라겐 타임 프라임 GPH콜라겐 18개월을 살 때는<br>총 540포를 소비기한 안에 쓸 수 있는지부터 따져보게 돼요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">1개월·6개월·18개월 구성의 포당 가격과<br>결제 전 확인할 조건을 비교해봤어요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">18개월 구성, 실제로 몇 포 들어 있나요?<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">타임 프라임은 하루 한 번, 한 포씩 섭취하도록<br>표시된 분말형 건강기능식품이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">18개월 옵션은 1포 3g, 본품 총 540포이고,<br>원재료에는 저분자콜라겐펩타이드와<br>비오틴, 비타민D, 아연 등이 표시돼 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판매 페이지에 따라 10포 × 54개 또는<br>30포 × 18개로 적혀 있어요.<br>포장 단위가 달라도 총수량은 540포로 같아요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">선물용으로 나눌 계획이라면<br>상자당 포수도 함께 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">상품 상세에서 '타임 프라임'과<br>'본품 540포'가 함께 표시된 옵션인지 확인해보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">대용량의 장단점과 후기에서 볼 부분<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이미 같은 제품을 꾸준히 먹고 있다면<br>한 번에 주문해두고 재구매 횟수를 줄일 수 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">한 포씩 나뉘어 있어<br>외출할 때 필요한 만큼 챙기기도 편한 구성이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">처음이라면 맛과 분말 식감이 변수예요.<br>원재료에 레몬과즙분말이 들어 있으니,<br>후기를 볼 때는 단맛이나 신맛이 어느 정도인지,<br>분말 식감이 입에 맞을지 구체적으로 적은 글을 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">18개월분은 실제로 받을 제품의<br>남은 소비기한도 중요해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">제조일로부터 24개월로 등록되어 있으니,<br>혼자 먹을 계획이라면 주문 전에<br>판매처에 출고분의 소비기한을 확인해두세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">1개월·6개월·18개월, 어떤 구성이 맞을까요?<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">1개월분 · 30포<br>처음 구매해 맛과 식감을 먼저 확인하고 싶을 때.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">6개월분 · 180포<br>이미 먹어봤고, 한 번에 지출하는 금액과<br>보관 물량을 줄이고 싶을 때.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">18개월분 · 540포<br>같은 제품을 꾸준히 먹고 있고,<br>남은 소비기한 안에 쓸 수 있을 때.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">비교할 때는 배송비까지 포함한 결제액 ÷ 실제 받는 포수로<br>계산하면 쉬워요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">상품명에 '18개월+30일분'이 붙은 별도 구성도 있으니,<br>추가분이 포함된 상품은 실제 받는 수량으로 다시 나눠보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">18개월 가격, 한 포에 얼마일까요?<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">2026년 12월 3일 조회한 표시가 예시예요.<br>아래 세 가격은 모두 무료배송으로 표시된 판매처 기준이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">1개월 · 30포<br>32,050원 → 포당 약 1,068원<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">6개월 · 180포<br>133,650원 → 포당 약 743원<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">18개월 · 540포<br>365,810원 → 포당 약 677원<br>30포 기준으로 환산하면 약 20,323원이에요.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">이 가격으로 비교하면<br>18개월분은 6개월분 3세트보다 35,140원 저렴해요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">다만 6개월분 한 세트만 결제할 때와 비교하면<br>한 번에 232,160원을 더 지출하게 돼요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이미 잘 맞는 제품이라면<br>이 차액과 남은 소비기한을 함께 놓고 판단해보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">결제 전에는 540포 옵션 선택 후<br>쿠폰·카드 혜택·배송비를 반영한 최종 금액과<br>출고분 소비기한을 확인해보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276<\/a><\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#에버콜라겐 #에버콜라겐타임프라임 #GPH콜라겐 #에버콜라겐18개월 #타임프라임18개월 #콜라겐분말 #콜라겐스틱 #에버콜라겐가격 #에버콜라겐후기 #콜라겐비교 #콜라겐추천 #포당가격 #쇼핑가격비교 #에버콜라겐할인 #에버콜라겐구매팁<\/p><\/div>", "text": "에버콜라겐 타임 프라임 GPH콜라겐 18개월 가격 비교, 540포면 한 포에 얼마?\n\n에버콜라겐 타임 프라임 GPH콜라겐 18개월을 살 때는\n총 540포를 소비기한 안에 쓸 수 있는지부터 따져보게 돼요.\n\n1개월·6개월·18개월 구성의 포당 가격과\n결제 전 확인할 조건을 비교해봤어요.\n\n(썸네일)\n\n18개월 구성, 실제로 몇 포 들어 있나요?\n\n(이미지1)\n\n타임 프라임은 하루 한 번, 한 포씩 섭취하도록\n표시된 분말형 건강기능식품이에요.\n\n18개월 옵션은 1포 3g, 본품 총 540포이고,\n원재료에는 저분자콜라겐펩타이드와\n비오틴, 비타민D, 아연 등이 표시돼 있어요.\n\n판매 페이지에 따라 10포 × 54개 또는\n30포 × 18개로 적혀 있어요.\n포장 단위가 달라도 총수량은 540포로 같아요.\n\n선물용으로 나눌 계획이라면\n상자당 포수도 함께 보세요.\n\n상품 상세에서 '타임 프라임'과\n'본품 540포'가 함께 표시된 옵션인지 확인해보세요.\n\nhttps://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276\n\n대용량의 장단점과 후기에서 볼 부분\n\n(이미지2)\n\n이미 같은 제품을 꾸준히 먹고 있다면\n한 번에 주문해두고 재구매 횟수를 줄일 수 있어요.\n\n한 포씩 나뉘어 있어\n외출할 때 필요한 만큼 챙기기도 편한 구성이에요.\n\n처음이라면 맛과 분말 식감이 변수예요.\n원재료에 레몬과즙분말이 들어 있으니,\n후기를 볼 때는 단맛이나 신맛이 어느 정도인지,\n분말 식감이 입에 맞을지 구체적으로 적은 글을 살펴보세요.\n\n18개월분은 실제로 받을 제품의\n남은 소비기한도 중요해요.\n\n제조일로부터 24개월로 등록되어 있으니,\n혼자 먹을 계획이라면 주문 전에\n판매처에 출고분의 소비기한을 확인해두세요.\n\n1개월·6개월·18개월, 어떤 구성이 맞을까요?\n\n(이미지3)\n\n1개월분 · 30포\n처음 구매해 맛과 식감을 먼저 확인하고 싶을 때.\n\n6개월분 · 180포\n이미 먹어봤고, 한 번에 지출하는 금액과\n보관 물량을 줄이고 싶을 때.\n\n18개월분 · 540포\n같은 제품을 꾸준히 먹고 있고,\n남은 소비기한 안에 쓸 수 있을 때.\n\n비교할 때는 배송비까지 포함한 결제액 ÷ 실제 받는 포수로\n계산하면 쉬워요.\n\n상품명에 '18개월+30일분'이 붙은 별도 구성도 있으니,\n추가분이 포함된 상품은 실제 받는 수량으로 다시 나눠보세요.\n\n18개월 가격, 한 포에 얼마일까요?\n\n(이미지4)\n\n2026년 12월 3일 조회한 표시가 예시예요.\n아래 세 가격은 모두 무료배송으로 표시된 판매처 기준이에요.\n\n1개월 · 30포\n32,050원 → 포당 약 1,068원\n\n6개월 · 180포\n133,650원 → 포당 약 743원\n\n18개월 · 540포\n365,810원 → 포당 약 677원\n30포 기준으로 환산하면 약 20,323원이에요.\n\n이 가격으로 비교하면\n18개월분은 6개월분 3세트보다 35,140원 저렴해요.\n\n다만 6개월분 한 세트만 결제할 때와 비교하면\n한 번에 232,160원을 더 지출하게 돼요.\n\n이미 잘 맞는 제품이라면\n이 차액과 남은 소비기한을 함께 놓고 판단해보세요.\n\n결제 전에는 540포 옵션 선택 후\n쿠폰·카드 혜택·배송비를 반영한 최종 금액과\n출고분 소비기한을 확인해보세요.\n\nhttps://m.lotteimall.com/goods/viewGoodsDetail.lotte?goods_no=12931276\n\n#에버콜라겐 #에버콜라겐타임프라임 #GPH콜라겐 #에버콜라겐18개월 #타임프라임18개월 #콜라겐분말 #콜라겐스틱 #에버콜라겐가격 #에버콜라겐후기 #콜라겐비교 #콜라겐추천 #포당가격 #쇼핑가격비교 #에버콜라겐할인 #에버콜라겐구매팁", "keyword": "에버콜라겐", "name": "에버콜라겐"}, "1WNm": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">비에날씬 프로 9박스+슬림플러스 90포 가격 비교, 54만 8천 원 구성 살펴보기<\/h1>\n<blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">비에날씬 프로 다이어트 유산균 9박스+슬림플러스 90포를 보고 있다면,<br>추가 90포까지 활용할 수 있는지부터 따져보세요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">GS샵에 표시된 54만 8천 원을 기준으로<br>소량 구성과의 차이, 구매 후기에서 볼 점,<br>결제 전 확인할 항목을 정리했어요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">본문 사진을 포함한 5장은 일반 포장으로 구성과 구매 상황을 보여주는 AI 연출 이미지입니다.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">1. 비에날씬 프로 9박스, 얼마나 들어 있나요?<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">비에날씬 프로는 락토바실러스 가세리 BNR17을<br>원료로 사용한 캡슐형 건강기능식품이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">제조사 안내 기준 한 박스에 30캡슐,<br>하루 1캡슐 기준으로 9박스는 총 270일분입니다.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">GS샵 상품명에는 '프로 9박스 + 플러스 90포'로 표시돼요.<br>프로 캡슐 수량과 추가 포 수량을 각각 확인하면<br>비슷한 이름의 묶음과 비교하기 쉬워요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">주문할 옵션에 프로 9박스와 추가 90포가<br>모두 포함되는지 상세 구성표에서 확인해 보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1141665407\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1141665407<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">2. 대용량의 장단점, 후기는 여기부터 보세요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이미 프로를 구매해 온 분이라면<br>한 번에 여러 달 분량을 준비해 재주문 횟수를 줄일 수 있어요.<br>추가 포도 따로 구매할 계획이었다면 묶음 가격을 비교해 볼 만하고요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">처음 구매하는 분이라면<br>한 번에 결제하는 금액과 보관 기간이 길어지는 점이 부담일 수 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">상세페이지에서 두 구성품의 보관 조건을 각각 확인하고,<br>마지막 박스를 개봉할 시점까지 소비기한이 충분한지도 살펴보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">구매 후기를 볼 때는<br>같은 9박스+90포 옵션을 받은 후기인지 먼저 확인해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">수령 사진에 추가분이 함께 찍혀 있는지,<br>포장 상태와 소비기한을 언급했는지가<br>주문 전에 참고하기 좋은 정보예요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">3. 9박스 묶음과 소량 구성, 어떻게 고를까요?<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">프로를 처음 사거나 캡슐만 필요하다면<br>소량 옵션의 결제금액부터 확인해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">박스 수가 다를 때는<br>각 옵션의 최종 결제금액을 프로 박스 수로 나누면 비교하기 쉬워요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">프로를 꾸준히 사고 추가 포도 활용한다면<br>9박스 묶음끼리 추가 구성의 총 포 수를 맞춰 비교해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">방송 자료에는 프로 9박스에 슬림플러스 2박스가 붙은 구성이<br>같은 548,000원으로 표시된 사례가 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판매처마다 추가분을 '박스'나 '포'로 다르게 표기하니,<br>한 박스에 몇 포가 들어 있는지까지 확인하면 실제 차이가 보입니다.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">4. 54만 8천 원, 결제 전에 비교할 금액은?<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">12월 3일 GS샵 방송 안내 표시가는 548,000원 · 무료배송이에요.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">이 금액을 프로 9박스로 나누면 박스당 약 60,889원이에요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">추가 90포까지 포함된 묶음 금액을 9로 나눈 값이라,<br>프로 단품가와 비교할 때는<br>추가 포를 따로 살 계획이 있었는지도 함께 생각해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">548,000원은 방송 안내에 표시된 가격이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">주문할 때는 해당 옵션을 선택한 뒤<br>실제로 적용되는 쿠폰·카드 할인과 배송비까지 반영한<br>최종 결제금액을 비교하면 됩니다.<br>방송 중 구매 조건도 함께 확인하세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">프로 9박스와 추가 90포가 모두 필요한 분이라면,<br>두 구성품의 수량이 맞는지 확인한 뒤<br>결제창에서 적용 혜택까지 살펴보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1141665407\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1141665407<\/a><\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#비에날씬프로 #비에날씬 #비에날씬프로9박스 #비에날씬슬림플러스 #슬림플러스90포 #BNR17 #다이어트유산균 #비에날씬가격 #비에날씬가격비교 #비에날씬후기 #비에날씬구성비교 #비에날씬최저가확인 #비에날씬할인 #비에날씬특가확인 #GS샵비에날씬<\/p><\/div>", "text": "비에날씬 프로 9박스+슬림플러스 90포 가격 비교, 54만 8천 원 구성 살펴보기\n\n비에날씬 프로 다이어트 유산균 9박스+슬림플러스 90포를 보고 있다면,\n추가 90포까지 활용할 수 있는지부터 따져보세요.\n\nGS샵에 표시된 54만 8천 원을 기준으로\n소량 구성과의 차이, 구매 후기에서 볼 점,\n결제 전 확인할 항목을 정리했어요.\n\n(썸네일)\n\n본문 사진을 포함한 5장은 일반 포장으로 구성과 구매 상황을 보여주는 AI 연출 이미지입니다.\n\n1. 비에날씬 프로 9박스, 얼마나 들어 있나요?\n\n(이미지1)\n\n비에날씬 프로는 락토바실러스 가세리 BNR17을\n원료로 사용한 캡슐형 건강기능식품이에요.\n\n제조사 안내 기준 한 박스에 30캡슐,\n하루 1캡슐 기준으로 9박스는 총 270일분입니다.\n\nGS샵 상품명에는 '프로 9박스 + 플러스 90포'로 표시돼요.\n프로 캡슐 수량과 추가 포 수량을 각각 확인하면\n비슷한 이름의 묶음과 비교하기 쉬워요.\n\n주문할 옵션에 프로 9박스와 추가 90포가\n모두 포함되는지 상세 구성표에서 확인해 보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1141665407\n\n2. 대용량의 장단점, 후기는 여기부터 보세요\n\n(이미지2)\n\n이미 프로를 구매해 온 분이라면\n한 번에 여러 달 분량을 준비해 재주문 횟수를 줄일 수 있어요.\n추가 포도 따로 구매할 계획이었다면 묶음 가격을 비교해 볼 만하고요.\n\n처음 구매하는 분이라면\n한 번에 결제하는 금액과 보관 기간이 길어지는 점이 부담일 수 있어요.\n\n상세페이지에서 두 구성품의 보관 조건을 각각 확인하고,\n마지막 박스를 개봉할 시점까지 소비기한이 충분한지도 살펴보세요.\n\n구매 후기를 볼 때는\n같은 9박스+90포 옵션을 받은 후기인지 먼저 확인해 보세요.\n\n수령 사진에 추가분이 함께 찍혀 있는지,\n포장 상태와 소비기한을 언급했는지가\n주문 전에 참고하기 좋은 정보예요.\n\n3. 9박스 묶음과 소량 구성, 어떻게 고를까요?\n\n(이미지3)\n\n프로를 처음 사거나 캡슐만 필요하다면\n소량 옵션의 결제금액부터 확인해 보세요.\n\n박스 수가 다를 때는\n각 옵션의 최종 결제금액을 프로 박스 수로 나누면 비교하기 쉬워요.\n\n프로를 꾸준히 사고 추가 포도 활용한다면\n9박스 묶음끼리 추가 구성의 총 포 수를 맞춰 비교해 보세요.\n\n방송 자료에는 프로 9박스에 슬림플러스 2박스가 붙은 구성이\n같은 548,000원으로 표시된 사례가 있어요.\n\n판매처마다 추가분을 '박스'나 '포'로 다르게 표기하니,\n한 박스에 몇 포가 들어 있는지까지 확인하면 실제 차이가 보입니다.\n\n4. 54만 8천 원, 결제 전에 비교할 금액은?\n\n(이미지4)\n\n12월 3일 GS샵 방송 안내 표시가는 548,000원 · 무료배송이에요.\n\n이 금액을 프로 9박스로 나누면 박스당 약 60,889원이에요.\n\n추가 90포까지 포함된 묶음 금액을 9로 나눈 값이라,\n프로 단품가와 비교할 때는\n추가 포를 따로 살 계획이 있었는지도 함께 생각해 보세요.\n\n548,000원은 방송 안내에 표시된 가격이에요.\n\n주문할 때는 해당 옵션을 선택한 뒤\n실제로 적용되는 쿠폰·카드 할인과 배송비까지 반영한\n최종 결제금액을 비교하면 됩니다.\n방송 중 구매 조건도 함께 확인하세요.\n\n프로 9박스와 추가 90포가 모두 필요한 분이라면,\n두 구성품의 수량이 맞는지 확인한 뒤\n결제창에서 적용 혜택까지 살펴보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1141665407\n\n#비에날씬프로 #비에날씬 #비에날씬프로9박스 #비에날씬슬림플러스 #슬림플러스90포 #BNR17 #다이어트유산균 #비에날씬가격 #비에날씬가격비교 #비에날씬후기 #비에날씬구성비교 #비에날씬최저가확인 #비에날씬할인 #비에날씬특가확인 #GS샵비에날씬", "keyword": "비에날씬", "name": "비에날씬"}, "1rGM": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">셀폰즈 녹는실 리프팅 앰플 마스크 한정판 15병, VIP 구성·가격 비교<\/h1>\n<p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">본문에 사용된 이미지 5장은 AI 연출 이미지이며, 실제 제품 외형과 다를 수 있습니다.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">셀폰즈 녹는실 리프팅 앰플 마스크 한정판 패키지는<br>오렌지 에디션 15병 구성으로, 실을 앰플에 섞어 바르는 제품이에요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">VIP 22병과 총액·병당 가격을 비교하고,<br>처음 살 때 후기에서 무엇을 보면 좋은지 정리했어요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">한정판 오렌지 에디션, 몇 병 들어 있나요?<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">GS SHOP 상품정보에 따르면<br>오렌지 에디션 1박스에 총 15병이 들어 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">한 병에는 앰플 3.3mL와 녹는실 0.04g이 들어 있고,<br>판매처는 미백·주름개선 기능성 화장품으로 안내해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">병 윗부분의 버튼을 눌러 내용물을 섞은 뒤,<br>실이 녹으면 얼굴에 바르는 방식이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">비슷한 이름으로 판매되는 세트가 여러 가지라,<br>주문하려는 옵션에 '오렌지 에디션 1박스·15병'이 적혀 있는지 먼저 확인해 보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1137228939\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1137228939<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">앰플 마스크 사용감, 후기에서 볼 부분<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">한 번 쓸 양이 병마다 나뉘어 있어서<br>사용할 때마다 양을 따로 덜 필요가 없어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">대신 병을 흔들어 섞고,<br>실이 충분히 녹을 때까지 기다리는 단계가 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판매처는 저녁 세안 후 사용하고<br>다음 날 아침 물로 씻어내는 방법을 안내해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">평소 저녁 스킨케어를 간단하게 끝내는 편이라면<br>이 과정이 번거롭게 느껴질 수 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">GS SHOP 상품 문의에는 섞은 뒤 제형이 너무 걸쭉했다는 질문과<br>바른 뒤 당김이 느껴졌다는 질문이 있었어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">후기를 볼 때는 별점과 함께<br>나와 피부 타입이 비슷한 구매자가<br>섞는 과정, 바른 뒤 느낌, 다음 날 세안에 대해 뭐라고 썼는지 살펴보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">한정판 15병과 VIP 22병, 어느 쪽이 맞을까요?<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">한정판 오렌지 에디션 15병<br>GS SHOP 판매 기록 199,800원<br>표시가 기준 병당 13,320원<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">VIP 패키지 22병<br>12월 3일 GS SHOP 표시가 327,900원<br>표시가 기준 병당 약 14,905원<br>판매처 답변 기준, 리뷰·경품 사은품 제외 수량이에요.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">위 가격을 놓고 보면 15병 구성이<br>총액과 병당 가격 모두 낮아요.<\/blockquote><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">다만 두 가격은 확인 시점이 달라,<br>구매할 때는 같은 날 장바구니에 표시되는 금액으로 다시 비교해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이미 써봤고 15병이면 충분하다면 한정판부터 볼 만해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">처음 써보거나 저녁에 섞어 바르는 방식이<br>내 생활에 맞을지 고민된다면,<br>더 적은 병수로 살 수 있는 옵션도 함께 확인해 보세요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h3 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:18px; font-weight:700; color:#1b1f26; word-break:keep-all;\">최저가 확인할 때, 판매가보다 결제금액을 보세요<\/h3><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">한정판 199,800원은 이전 GS SHOP 판매 기록이에요.<br>12월 3일 기준 한정판의 현재 결제가는 확인되지 않았어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판매 페이지가 열리면 먼저 구매 가능 여부와<br>15병 옵션의 가격을 확인해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">병당 가격은 쿠폰·카드 할인과 배송비까지 반영한<br>최종 결제금액 ÷ 기본 구성 병수로 계산하면 돼요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">포토리뷰를 써야 받는 사은품은<br>기본 병수와 따로 적어두면 옵션끼리 비교하기 쉬워요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">15병 구성이 마음에 들었다면,<br>아래에서 현재 판매 여부와 내 계정에 적용되는 쿠폰·카드 혜택을 함께 확인해 보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1137228939\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1137228939<\/a><\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#셀폰즈 #셀폰즈녹는실 #셀폰즈앰플 #녹는실앰플 #리프팅앰플마스크 #앰플마스크 #셀폰즈한정판 #오렌지에디션 #셀폰즈VIP #셀폰즈후기 #셀폰즈가격 #셀폰즈최저가 #셀폰즈할인 #앰플가격비교 #홈케어화장품<\/p><\/div>", "text": "셀폰즈 녹는실 리프팅 앰플 마스크 한정판 15병, VIP 구성·가격 비교\n\n(썸네일)\n\n본문에 사용된 이미지 5장은 AI 연출 이미지이며, 실제 제품 외형과 다를 수 있습니다.\n\n셀폰즈 녹는실 리프팅 앰플 마스크 한정판 패키지는\n오렌지 에디션 15병 구성으로, 실을 앰플에 섞어 바르는 제품이에요.\n\nVIP 22병과 총액·병당 가격을 비교하고,\n처음 살 때 후기에서 무엇을 보면 좋은지 정리했어요.\n\n한정판 오렌지 에디션, 몇 병 들어 있나요?\n\n(이미지1)\n\nGS SHOP 상품정보에 따르면\n오렌지 에디션 1박스에 총 15병이 들어 있어요.\n\n한 병에는 앰플 3.3mL와 녹는실 0.04g이 들어 있고,\n판매처는 미백·주름개선 기능성 화장품으로 안내해요.\n\n병 윗부분의 버튼을 눌러 내용물을 섞은 뒤,\n실이 녹으면 얼굴에 바르는 방식이에요.\n\n비슷한 이름으로 판매되는 세트가 여러 가지라,\n주문하려는 옵션에 '오렌지 에디션 1박스·15병'이 적혀 있는지 먼저 확인해 보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1137228939\n\n앰플 마스크 사용감, 후기에서 볼 부분\n\n(이미지2)\n\n한 번 쓸 양이 병마다 나뉘어 있어서\n사용할 때마다 양을 따로 덜 필요가 없어요.\n\n대신 병을 흔들어 섞고,\n실이 충분히 녹을 때까지 기다리는 단계가 있어요.\n\n판매처는 저녁 세안 후 사용하고\n다음 날 아침 물로 씻어내는 방법을 안내해요.\n\n평소 저녁 스킨케어를 간단하게 끝내는 편이라면\n이 과정이 번거롭게 느껴질 수 있어요.\n\nGS SHOP 상품 문의에는 섞은 뒤 제형이 너무 걸쭉했다는 질문과\n바른 뒤 당김이 느껴졌다는 질문이 있었어요.\n\n후기를 볼 때는 별점과 함께\n나와 피부 타입이 비슷한 구매자가\n섞는 과정, 바른 뒤 느낌, 다음 날 세안에 대해 뭐라고 썼는지 살펴보세요.\n\n한정판 15병과 VIP 22병, 어느 쪽이 맞을까요?\n\n(이미지3)\n\n한정판 오렌지 에디션 15병\nGS SHOP 판매 기록 199,800원\n표시가 기준 병당 13,320원\n\nVIP 패키지 22병\n12월 3일 GS SHOP 표시가 327,900원\n표시가 기준 병당 약 14,905원\n판매처 답변 기준, 리뷰·경품 사은품 제외 수량이에요.\n\n위 가격을 놓고 보면 15병 구성이\n총액과 병당 가격 모두 낮아요.\n\n다만 두 가격은 확인 시점이 달라,\n구매할 때는 같은 날 장바구니에 표시되는 금액으로 다시 비교해 보세요.\n\n이미 써봤고 15병이면 충분하다면 한정판부터 볼 만해요.\n\n처음 써보거나 저녁에 섞어 바르는 방식이\n내 생활에 맞을지 고민된다면,\n더 적은 병수로 살 수 있는 옵션도 함께 확인해 보세요.\n\n최저가 확인할 때, 판매가보다 결제금액을 보세요\n\n(이미지4)\n\n한정판 199,800원은 이전 GS SHOP 판매 기록이에요.\n12월 3일 기준 한정판의 현재 결제가는 확인되지 않았어요.\n\n판매 페이지가 열리면 먼저 구매 가능 여부와\n15병 옵션의 가격을 확인해 보세요.\n\n병당 가격은 쿠폰·카드 할인과 배송비까지 반영한\n최종 결제금액 ÷ 기본 구성 병수로 계산하면 돼요.\n\n포토리뷰를 써야 받는 사은품은\n기본 병수와 따로 적어두면 옵션끼리 비교하기 쉬워요.\n\n15병 구성이 마음에 들었다면,\n아래에서 현재 판매 여부와 내 계정에 적용되는 쿠폰·카드 혜택을 함께 확인해 보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1137228939\n\n#셀폰즈 #셀폰즈녹는실 #셀폰즈앰플 #녹는실앰플 #리프팅앰플마스크 #앰플마스크 #셀폰즈한정판 #오렌지에디션 #셀폰즈VIP #셀폰즈후기 #셀폰즈가격 #셀폰즈최저가 #셀폰즈할인 #앰플가격비교 #홈케어화장품", "keyword": "셀폰즈", "name": "셀폰즈"}, "1xtj": {"html": "<div style=\"font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif; color:#222222;\"><h1 align=\"center\" style=\"margin:10px 0 22px; text-align:center; line-height:1.5; font-size:24px; font-weight:700; color:#111111; word-break:keep-all;\">AHC 2026 풀리프트 아이크림 VIP 구성 비교, 16만 9천 원에 살 만할까?<\/h1>\n<p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">AHC 2026 최신상 풀리프트 아이크림 VIP 구성은<br>GS샵 방송 안내에서 169,000원으로 표시됐어요.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">같은 방송의 109,000원 기본 구성과 비교해,<br>6만 원을 더 낼 만한지<br>사용 부위와 구성품 기준으로 살펴봤어요.<\/blockquote><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(썸네일)<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">1. VIP 구성, 캡처크림 2종 옵션부터 확인하세요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지1)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이번에 비교한 상품은 GS샵의<br>풀리프트 아이크림 VIP 구성 · 캡처크림 2종이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">같은 VIP 이름으로 PDRN 앰플 2종이 들어간 상품도 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">검색하다 비슷한 상품이 나오면,<br>상품명 끝에 붙은 추가 구성까지 확인해야<br>원하는 옵션을 고를 수 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">풀리프트 아이크림 포 페이스는<br>미백·주름개선 이중기능성 화장품으로 안내돼요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">판매 페이지에는 눈가에 소량을 바르는 방법과<br>스킨케어 마지막 단계에 얼굴 전체에 펴 바르는 방법이<br>함께 나와 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">구매 전 캡처크림 2종 옵션이 맞는지,<br>아이크림은 용량별로 몇 개가 들어가는지 확인해 보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1103222351\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1103222351<\/a><\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">2. 얼굴까지 바르는 분과 눈가에만 쓰는 분<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지2)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">이미 이 제품을 쓰고 있고 얼굴 전체에도 자주 바른다면,<br>한 번에 여러 개를 챙기는 VIP 구성을 비교해 볼 만해요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">눈가에만 조금씩 바르거나 처음 구매한다면<br>한 통을 얼마나 오래 쓰는지가 더 중요한 기준이에요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">화장대에 쓰던 크림이 남아 있다면<br>캡처크림까지 개봉할 시점도 생각해 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">구매 후기는 별점보다<br>제형과 사용 상황이 구체적인 글을 먼저 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">아침에 쓸 거라면 선크림이나 베이스를 덧발랐을 때<br>밀림이 있었는지,<br>저녁에 쓸 거라면 바른 뒤 눈가에 남는 느낌과 향이<br>어땠는지가 참고하기 좋아요.<\/p><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">3. VIP와 기본 구성, 6만 원 차이는 이렇게 비교해요<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지3)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">VIP 구성 169,000원<br>기본 구성 109,000원<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">두 옵션 모두 GS샵 방송 안내에<br>캡처크림 2종·무료배송으로 표시돼요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">두 상품에 캡처크림 2종이 표시돼 있으니,<br>비교할 때는 추가 6만 원으로<br>아이크림 본품이 얼마나 늘어나는지부터 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">방송 안내에서 아이크림의 용량별 수량까지는<br>확인하기 어려웠어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">상세 구성표에서 본품·휴대용·체험분을 구분하고,<br>본품 위주로 쓸 거라면 본품 총용량을 기준으로 비교하면 됩니다.<\/p><blockquote style=\"margin:26px auto; padding:16px 20px; border-top:2px solid #333; border-bottom:2px solid #333; max-width:520px; text-align:center; font-size:16px; font-weight:600; line-height:1.9; color:#111; word-break:keep-all;\">처음 써보거나 눈가 위주라면 10만 9천 원 기본 구성부터,<br>얼굴 전체에 꾸준히 쓰고 추가 수량도 소진할 수 있다면<br>VIP 구성까지 비교해 보세요.<\/blockquote><hr style=\"width:120px; border:none; border-top:2px solid #d0d5dd; margin:38px auto 12px;\"><h2 align=\"center\" style=\"margin:42px 0 20px; text-align:center; line-height:1.7; font-size:21px; font-weight:700; color:#111111; word-break:keep-all;\">4. 방송 표시가와 최종 결제금액 확인하기<\/h2><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\">(이미지4)<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">2026년 12월 3일 확인 기준, GS샵은<br>12월 4일 금요일 오후 12시 35분 방송을 안내하고 있어요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">VIP 구성 표시가는 169,000원이며,<br>판매 페이지에는 방송 중 구매 가능으로 표시돼요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">다른 방송이나 판매처와 비교할 때는<br>캡처크림 2종 포함 여부와<br>아이크림 본품 총용량을 먼저 맞춰 보세요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">같은 구성이라면 쿠폰과 카드 할인을 적용한 뒤<br>결제창에 표시되는 최종 금액으로 비교하면 돼요.<\/p><p align=\"center\" style=\"margin:22px 0; text-align:center; line-height:2.1; font-size:16px; color:#222222; word-break:keep-all;\">VIP로 마음이 기울었다면<br>선택한 옵션이 캡처크림 2종 VIP 구성인지,<br>결제할 때 실제 적용되는 혜택이 얼마인지 확인해 보세요.<\/p><p align=\"center\" style=\"margin:30px 0; text-align:center; line-height:2.0; font-size:15px; color:#8a9099; word-break:keep-all;\"><a href=\"https://m.gsshop.com/prd/prd.gs?prdid=1103222351\" style=\"color:#0052cc; text-decoration:underline; word-break:break-all;\">https://m.gsshop.com/prd/prd.gs?prdid=1103222351<\/a><\/p><p align=\"center\" style=\"margin:40px 0 10px; text-align:center; font-size:13px; line-height:2.0; color:#5b6470; word-break:keep-all;\">#AHC아이크림 #AHC풀리프트아이크림 #AHC2026아이크림 #풀리프트아이크림 #아이크림포페이스 #AHC아이크림VIP #AHCVIP구성 #캡처크림2종 #AHC아이크림후기 #아이크림비교 #AHC아이크림가격 #AHC할인 #AHC최저가확인 #홈쇼핑아이크림 #GS샵AHC<\/p><\/div>", "text": "AHC 2026 풀리프트 아이크림 VIP 구성 비교, 16만 9천 원에 살 만할까?\n\nAHC 2026 최신상 풀리프트 아이크림 VIP 구성은\nGS샵 방송 안내에서 169,000원으로 표시됐어요.\n\n같은 방송의 109,000원 기본 구성과 비교해,\n6만 원을 더 낼 만한지\n사용 부위와 구성품 기준으로 살펴봤어요.\n\n(썸네일)\n\n1. VIP 구성, 캡처크림 2종 옵션부터 확인하세요\n\n(이미지1)\n\n이번에 비교한 상품은 GS샵의\n풀리프트 아이크림 VIP 구성 · 캡처크림 2종이에요.\n\n같은 VIP 이름으로 PDRN 앰플 2종이 들어간 상품도 있어요.\n\n검색하다 비슷한 상품이 나오면,\n상품명 끝에 붙은 추가 구성까지 확인해야\n원하는 옵션을 고를 수 있어요.\n\n풀리프트 아이크림 포 페이스는\n미백·주름개선 이중기능성 화장품으로 안내돼요.\n\n판매 페이지에는 눈가에 소량을 바르는 방법과\n스킨케어 마지막 단계에 얼굴 전체에 펴 바르는 방법이\n함께 나와 있어요.\n\n구매 전 캡처크림 2종 옵션이 맞는지,\n아이크림은 용량별로 몇 개가 들어가는지 확인해 보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1103222351\n\n2. 얼굴까지 바르는 분과 눈가에만 쓰는 분\n\n(이미지2)\n\n이미 이 제품을 쓰고 있고 얼굴 전체에도 자주 바른다면,\n한 번에 여러 개를 챙기는 VIP 구성을 비교해 볼 만해요.\n\n눈가에만 조금씩 바르거나 처음 구매한다면\n한 통을 얼마나 오래 쓰는지가 더 중요한 기준이에요.\n\n화장대에 쓰던 크림이 남아 있다면\n캡처크림까지 개봉할 시점도 생각해 보세요.\n\n구매 후기는 별점보다\n제형과 사용 상황이 구체적인 글을 먼저 보세요.\n\n아침에 쓸 거라면 선크림이나 베이스를 덧발랐을 때\n밀림이 있었는지,\n저녁에 쓸 거라면 바른 뒤 눈가에 남는 느낌과 향이\n어땠는지가 참고하기 좋아요.\n\n3. VIP와 기본 구성, 6만 원 차이는 이렇게 비교해요\n\n(이미지3)\n\nVIP 구성 169,000원\n기본 구성 109,000원\n\n두 옵션 모두 GS샵 방송 안내에\n캡처크림 2종·무료배송으로 표시돼요.\n\n두 상품에 캡처크림 2종이 표시돼 있으니,\n비교할 때는 추가 6만 원으로\n아이크림 본품이 얼마나 늘어나는지부터 보세요.\n\n방송 안내에서 아이크림의 용량별 수량까지는\n확인하기 어려웠어요.\n\n상세 구성표에서 본품·휴대용·체험분을 구분하고,\n본품 위주로 쓸 거라면 본품 총용량을 기준으로 비교하면 됩니다.\n\n처음 써보거나 눈가 위주라면 10만 9천 원 기본 구성부터,\n얼굴 전체에 꾸준히 쓰고 추가 수량도 소진할 수 있다면\nVIP 구성까지 비교해 보세요.\n\n4. 방송 표시가와 최종 결제금액 확인하기\n\n(이미지4)\n\n2026년 12월 3일 확인 기준, GS샵은\n12월 4일 금요일 오후 12시 35분 방송을 안내하고 있어요.\n\nVIP 구성 표시가는 169,000원이며,\n판매 페이지에는 방송 중 구매 가능으로 표시돼요.\n\n다른 방송이나 판매처와 비교할 때는\n캡처크림 2종 포함 여부와\n아이크림 본품 총용량을 먼저 맞춰 보세요.\n\n같은 구성이라면 쿠폰과 카드 할인을 적용한 뒤\n결제창에 표시되는 최종 금액으로 비교하면 돼요.\n\nVIP로 마음이 기울었다면\n선택한 옵션이 캡처크림 2종 VIP 구성인지,\n결제할 때 실제 적용되는 혜택이 얼마인지 확인해 보세요.\n\nhttps://m.gsshop.com/prd/prd.gs?prdid=1103222351\n\n#AHC아이크림 #AHC풀리프트아이크림 #AHC2026아이크림 #풀리프트아이크림 #아이크림포페이스 #AHC아이크림VIP #AHCVIP구성 #캡처크림2종 #AHC아이크림후기 #아이크림비교 #AHC아이크림가격 #AHC할인 #AHC최저가확인 #홈쇼핑아이크림 #GS샵AHC", "keyword": "AHC 아이크림", "name": "AHC 아이크림"}};
+
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(msg, kind){
+  toastEl.textContent = msg;
+  toastEl.className = 'on' + (kind ? ' ' + kind : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.className = ''; }, 2600);
+}
+
+async function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(t);
+    return;
+  }
+  legacyCopy(t);
+}
+
+function legacyCopy(t){
+  const ta = document.createElement('textarea');
+  ta.value = t;
+  ta.style.cssText = 'position:fixed;top:-2000px;left:-2000px;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+}
+
+/* 서식 있는 원고: text/html + text/plain 동시 복사 */
+async function copyRich(key){
+  const d = DATA[key];
+  if (!d) return false;
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){
+    try{
+      const item = new ClipboardItem({
+        'text/html': new Blob([d.html], {type: 'text/html'}),
+        'text/plain': new Blob([d.text], {type: 'text/plain'})
+      });
+      await navigator.clipboard.write([item]);
+      return true;
+    }catch(err){ /* 권한·포커스 문제면 아래 폴백 */ }
+  }
+  // 폴백: contenteditable + execCommand (서식 유지)
+  const box = document.createElement('div');
+  box.contentEditable = 'true';
+  box.innerHTML = d.html;
+  box.style.cssText = 'position:fixed;top:-3000px;left:-3000px;width:600px;opacity:0';
+  document.body.appendChild(box);
+  const r = document.createRange();
+  r.selectNodeContents(box);
+  const s = window.getSelection();
+  s.removeAllRanges();
+  s.addRange(r);
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  s.removeAllRanges();
+  document.body.removeChild(box);
+  return ok;
+}
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act, key = btn.dataset.key;
+
+  if (act === 'copy'){
+    e.preventDefault();
+    const label = btn.innerHTML;
+    btn.disabled = true;
+    const ok = await copyRich(key);
+    btn.disabled = false;
+    if (ok){
+      btn.classList.add('done');
+      btn.innerHTML = '<span class="ico">✅</span> 복사 완료!';
+      toast('복사 완료! 스마트에디터 본문에서 ⌘V 하세요', 'ok');
+      setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = label; }, 2400);
+    }else{
+      toast('복사가 막혔습니다. 주소창을 한 번 클릭한 뒤 다시 눌러주세요', 'err');
+    }
+  }
+
+  if (act === 'bc'){
+    e.preventDefault();
+    const d = DATA[key];
+    // 팝업 차단을 피하려고 먼저 연다
+    window.open('https://brandconnect.naver.com/', '_blank', 'noopener');
+    try{
+      await copyText(d.keyword);
+      toast('「' + d.keyword + '」 복사 완료 — 브랜드커넥트 검색창에 ⌘V', 'ok');
+    }catch(err){
+      toast('검색어를 복사하지 못했습니다: ' + d.keyword, 'err');
+    }
+  }
+});
+
+/* 미리보기는 펼칠 때 처음 한 번만 렌더 (페이지 용량 절약) */
+document.addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.open) return;
+  const box = d.querySelector('.pv-render');
+  if (box && !box.dataset.filled){
+    box.innerHTML = DATA[d.dataset.key].html;
+    box.dataset.filled = '1';
+  }
+}, true);
+</script>
+</body>
+</html>
