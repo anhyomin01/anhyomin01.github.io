@@ -275,6 +275,15 @@ a:hover { text-decoration: underline; }
   display: grid; place-items: center;
 }
 
+/* 홀수 개일 때 마지막 카드는 가로형으로 (테마의 list layout) */
+@media (min-width: 641px) {
+  .post-card.is-wide { grid-column: 1 / -1; flex-direction: row; }
+  .post-card.is-wide .thumb { width: 44%; flex: none; aspect-ratio: auto; min-height: 210px; }
+  .post-card.is-wide .body { justify-content: center; padding: 22px 26px; }
+  .post-card.is-wide h3 { font-size: 19.5px; }
+  .post-card.is-wide .excerpt { -webkit-line-clamp: 3; font-size: 14px; }
+}
+
 /* ---------- 페이지네이션 ---------- */
 .pagination { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 34px 0 4px; flex-wrap: wrap; }
 .pagination a, .pagination span {

@@ -328,8 +328,9 @@ def sidebar(toc=False, rel=''):
         parts += [widget_search(), widget_popular(), widget_recent(), widget_cats(), widget_ad(), widget_tags()]
     return '<aside class="sidebar">' + ''.join(parts) + '</aside>'
 
-def post_card(p):
-    return f'''<article class="post-card"{(' data-cat="%s"' % p['cat'])}>
+def post_card(p, wide=False):
+    cls = 'post-card is-wide' if wide else 'post-card'
+    return f'''<article class="{cls}"{(' data-cat="%s"' % p['cat'])}>
   <a class="thumb" href="{p['slug']}" tabindex="-1" aria-hidden="true">
     {badge(p['cat'], True)}
     <img src="{p['img']}" alt="{p['alt']}" loading="lazy">
@@ -379,10 +380,17 @@ def rebase(doc, prefix):
 
 # --------------------------------------------------------------------------- pages
 def build_home():
-    per_page = 2
     ordered = [p for p in POSTS if not p.get('featured')]
     featured = [p for p in POSTS if p.get('featured')][0]
-    chunks = [ordered[i:i + per_page] for i in range(0, len(ordered), per_page)]
+    # 1페이지는 카드 3개, 이후 페이지는 2개씩 (7편 → 1·2·3페이지)
+    sizes, rest = [3], len(ordered) - 3
+    while rest > 0:
+        sizes.append(min(2, rest))
+        rest -= 2
+    chunks, i = [], 0
+    for n in sizes:
+        chunks.append(ordered[i:i + n])
+        i += n
     total = len(chunks)
 
     for idx, chunk in enumerate(chunks, start=1):
@@ -418,7 +426,11 @@ def build_home():
         else:
             h.append(f'<div class="sec-head"><h2>글 목록 &middot; {idx}페이지</h2><a class="more" href="../category.html">전체 글 보기 &rsaquo;</a></div>')
 
-        h.append('<div class="post-grid">' + ''.join(post_card(p) for p in chunk) + '</div>')
+        cards = []
+        for i, p in enumerate(chunk):
+            wide = (len(chunk) % 2 == 1 and i == len(chunk) - 1)
+            cards.append(post_card(p, wide))
+        h.append('<div class="post-grid">' + ''.join(cards) + '</div>')
 
         # 페이지네이션
         def page_href(n):
