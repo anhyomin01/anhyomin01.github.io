@@ -4,6 +4,7 @@
 결제·도메인·호스팅 없이 GitHub Pages에 올려 폰에서 직접 눌러볼 수 있습니다.
 
 - 실제 배포 주소: **https://anhyomin01.github.io/haiyahi-preview/**
+- 배포 위치: `anhyomin01.github.io` 저장소의 `haiyahi-preview/` 폴더 (GitHub Pages 자동 빌드)
 - 대상 도메인: `haiyahi.com` (미구매)
 
 ## 페이지
@@ -66,6 +67,25 @@ python3 _src/check2.py         # 링크·레이아웃·계산기 자체 검수 (
 5. 목차 플러그인(예: Easy Table of Contents)으로 사이드 목차 재현
 6. 애드센스 승인 후 광고 코드 삽입 (`<!-- AdSense 광고 슬롯 -->` 위치)
 7. 검색 노출: 이 미리보기는 `robots.txt`로 수집을 막아 두었으므로, 실제 사이트에서만 색인을 허용
+
+## 배포·수정 방법
+
+```bash
+# 이 폴더를 고친 뒤
+cd /workspace/tmp/haiyahi-deploy && git pull --rebase origin main
+python3 - <<'PY'
+import shutil, pathlib
+src = pathlib.Path('/workspace/web-tools/haiyahi-wordpress-preview')
+dst = pathlib.Path('/workspace/tmp/haiyahi-deploy/haiyahi-preview')
+shutil.rmtree(dst)
+shutil.copytree(src, dst, ignore=lambda d, n: [x for x in n if x in ('.git','__pycache__') or pathlib.Path(d).name=='shots'])
+PY
+git add -A && git commit -m "haiyahi-preview 갱신" && git push origin main
+```
+
+> GitHub 연동(Pickle 앱)에는 저장소 생성 권한이 없어 `haiyahi-preview` 저장소를 새로 만들지 못했습니다.
+> 그래서 이미 Pages가 켜져 있는 `anhyomin01.github.io` 저장소의 하위 폴더로 배포했고, 주소는 처음 계획한
+> `https://anhyomin01.github.io/haiyahi-preview/` 그대로입니다. 따로 저장소를 만들면 폴더만 옮기면 됩니다.
 
 ## 남은 것
 
