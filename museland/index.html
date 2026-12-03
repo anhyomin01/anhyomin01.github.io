@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>뮤즈랜드 · Muse Land</title>
+<meta name="description" content="크림색 캐릭터와 함께 노는 멀티플레이 놀이터. 링크만 열면 바로 입장, 닉네임만 입력하면 돼요.">
+<meta property="og:title" content="🧸 뮤즈랜드 · Muse Land">
+<meta property="og:description" content="귀여운 캐릭터들이 모여 노는 실시간 놀이터. 링크만 열면 바로 입장!">
+<meta property="og:image" content="avatar.jpg">
+<meta name="theme-color" content="#fdf6ec">
+<style>
+  :root{
+    --cream:#fdf6ec; --ink:#4a3f35; --soft:#8c7b6b;
+    --mint:#bfe8d4; --peach:#ffd9c6; --sky:#cfe4ff; --lilac:#ded3f7;
+    --card:#fffdf9;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--cream); color:var(--ink); overflow:hidden;
+    overscroll-behavior:none;
+  }
+  #app{position:fixed; inset:0; display:flex; flex-direction:column}
+  header{
+    flex:0 0 auto; display:flex; align-items:center; gap:8px;
+    padding:10px 14px calc(8px); background:linear-gradient(#fffdf9,#fdf6ec);
+    border-bottom:1px solid #efe4d3; z-index:5;
+  }
+  .brand{font-weight:800; font-size:16px; letter-spacing:-.3px}
+  .brand small{font-weight:600; color:var(--soft); font-size:11px; margin-left:4px}
+  .status{margin-left:auto; display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--soft);
+    background:#fff8ee; border:1px solid #efe4d3; padding:4px 9px; border-radius:99px; white-space:nowrap}
+  #dot{width:7px;height:7px;border-radius:50%;background:#d9cfc2}
+  #dot.on{background:#57c98b; box-shadow:0 0 0 3px #57c98b22}
+  #dot.off{background:#e08b7a}
+  #stage{position:relative; flex:1 1 auto; overflow:hidden; background:#e9f6e4; touch-action:none}
+  canvas{display:block; width:100%; height:100%}
+  #hint{
+    position:absolute; left:50%; top:10px; transform:translateX(-50%);
+    background:#fffdf9dd; border:1px solid #efe4d3; color:var(--soft);
+    font-size:11.5px; padding:5px 12px; border-radius:99px; pointer-events:none;
+    transition:opacity .6s; white-space:nowrap; backdrop-filter:blur(4px);
+  }
+  #chatbar{
+    flex:0 0 auto; display:flex; gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:#fffdf9; border-top:1px solid #efe4d3; z-index:5;
+  }
+  #chatinput{
+    flex:1; min-width:0; border:1px solid #e7dac6; background:#fffdf8; border-radius:14px;
+    padding:11px 14px; font-size:14px ; color:var(--ink); outline:none; font-family:inherit;
+  }
+  #chatinput:focus{border-color:#cbb99f; background:#fff}
+  #send{
+    flex:0 0 auto; border:0; border-radius:14px; padding:0 16px; font-size:14px; font-weight:700;
+    background:#8fc7a8; color:#fff; font-family:inherit;
+  }
+  #send:active{transform:scale(.97)}
+  /* join overlay */
+  .overlay{
+    position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 0%, #fff8ec 0%, #f4e8d6 60%, #eddfc9 100%);
+    padding:20px;
+  }
+  .card{
+    width:100%; max-width:360px; background:var(--card); border-radius:26px; padding:22px 20px;
+    box-shadow:0 18px 40px #b39b7a33, 0 2px 0 #fff inset; text-align:center;
+  }
+  .card img.hero{width:112px; height:auto; display:block; margin:0 auto 6px; filter:drop-shadow(0 8px 14px #d9c3a555)}
+  .card h1{font-size:20px; margin:2px 0 4px; letter-spacing:-.5px}
+  .card p.sub{margin:0 0 16px; font-size:12.5px; color:var(--soft); line-height:1.6}
+  .card input{
+    width:100%; border:1px solid #e7dac6; background:#fffdf8; border-radius:14px;
+    padding:13px 14px; font-size:15px; text-align:center; outline:none; font-family:inherit; color:var(--ink);
+  }
+  .card input:focus{border-color:#cbb99f; background:#fff}
+  .card button.go{
+    width:100%; margin-top:10px; border:0; border-radius:14px; padding:14px; font-size:15px; font-weight:800;
+    background:#8fc7a8; color:#fff; font-family:inherit; box-shadow:0 6px 0 #79b494;
+  }
+  .card button.go:active{transform:translateY(2px); box-shadow:0 4px 0 #79b494}
+  .card .fineprint{margin-top:12px; font-size:10.5px; color:#b3a493; line-height:1.6}
+  .toast{
+    position:absolute; left:50%; bottom:76px; transform:translateX(-50%);
+    background:#4a3f35e0; color:#fff; font-size:12px; padding:8px 14px; border-radius:99px;
+    opacity:0; transition:opacity .3s; pointer-events:none; z-index:30; white-space:nowrap;
+  }
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">🧸 뮤즈랜드<small>Muse Land</small></div>
+    <div class="status"><span id="dot"></span><span id="statusText">연결 중…</span><span id="people"></span></div>
+  </header>
+
+  <div id="stage">
+    <canvas id="world"></canvas>
+    <div id="hint">화면을 끌거나 방향키로 걸어보세요</div>
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <div id="chatbar">
+    <input id="chatinput" placeholder="한마디 남겨보세요" maxlength="60" autocomplete="off">
+    <button id="send">보내기</button>
+  </div>
+
+  <div class="overlay" id="join">
+    <div class="card">
+      <img class="hero" src="avatar.jpg" alt="크림색 캐릭터">
+      <h1>뮤즈랜드</h1>
+      <p class="sub">크림이와 친구들이 노는 놀이터에<br>같은 링크로 들어온 사람들과 함께 놀아요.</p>
+      <input id="nick" maxlength="10" placeholder="닉네임을 적어주세요" autocomplete="off">
+      <button class="go" id="enter">놀이터 들어가기</button>
+      <div class="fineprint">닉네임만 받아요. 개인정보 입력 없음 · 로그인 없음</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
+<script>
+/* =========================================================
+   뮤즈랜드 — Muse Land
+   실시간 멀티플레이 놀이터 (MQTT over WSS, 계정 없음)
+   ========================================================= */
+(function(){
+"use strict";
+
+const ROOM = "museland-main-7fq2xk9d";
+const TOPIC = "museland/v1/" + ROOM;
+const BROKERS = [
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt"
+];
+const WORLD = {w:1600, h:1100};
+const SPEED = 225;          // px/sec
+const SEND_HZ = 5;          // 초당 상태 전송 횟수
+
+const NAMES_BAD = ["씨발","시발","병신","좆","지랄","엿먹","fuck","섹스","자지"];
+
+/* ---------- 상태 ---------- */
+let me = {
+  id: (sessionStorage.getItem("ml_pid") || (Math.random().toString(36).slice(2,10))),
+  name: "", x: WORLD.w*0.5, y: WORLD.h*0.62, vx:0, vy:0, dir:1, moving:false,
+  hue: 0, joined:false
+};
+sessionStorage.setItem("ml_pid", me.id);
+
+const peers = new Map();     // id -> {x,y,tx,ty,name,dir,moving,hue,seen,bubble}
+const bubbles = new Map();   // id -> {text, until}
+let chatLines = [];
+let connected = false, brokerIdx = 0, client = null, latency = null;
+let camera = {x: me.x, y: me.y};
+let lastState = 0, lastPublish = 0, lastChat = 0;
+let keys = Object.create(null);
+let pointer = {active:false, tx:0, ty:0};
+let now = 0;
+
+const canvas = document.getElementById("world");
+const ctx = canvas.getContext("2d");
+const statusText = document.getElementById("statusText");
+const dot = document.getElementById("dot");
+const peopleEl = document.getElementById("people");
+const chatlog = null;
+
+/* ---------- 유틸 ---------- */
+function rnd(a,b){return a + Math.random()*(b-a);}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function roundRect(g,x,y,w,h,r){
+  g.beginPath();
+  g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 1800);
+}
+function cleanName(s){
+  return (s||"").replace(/[<>&"'`]/g,"").replace(/\s+/g," ").trim().slice(0,10);
+}
+function hasBad(s){
+  const low = (s||"").toLowerCase();
+  return NAMES_BAD.some(w=>low.includes(w));
+}
+
+/* ---------- 캐릭터 색 ---------- */
+const PALETTES = [
+  {hood:"#efe2c6", hood2:"#e5d5b3", face:"#fbead2", accent:"#7ba7e0"}, // 크림(나)
+  {hood:"#bfe8d4", hood2:"#a9d6c1", face:"#f7f1e3", accent:"#7ba7e0"},
+  {hood:"#ffd9c6", hood2:"#f5c3ac", face:"#fdf1e4", accent:"#e0a07b"},
+  {hood:"#cfe4ff", hood2:"#b4cfee", face:"#f6f4ee", accent:"#7ba7e0"},
+  {hood:"#ded3f7", hood2:"#c6b9e8", face:"#f7f1e8", accent:"#a58fd8"},
+  {hood:"#fff2b8", hood2:"#efdf9c", face:"#fdf7e6", accent:"#d8b45f"},
+  {hood:"#f7cfe0", hood2:"#e9b4cb", face:"#fdf0f4", accent:"#d687ab"}
+];
+
+/* ---------- 맵 오브젝트 ---------- */
+const OBJ = {
+  pond:   {x: 380, y: 330, rx: 175, ry: 118},
+  slide:  {x: 1180, y: 300},
+  swing:  {x: 820, y: 250},
+  bench:  {x: 640, y: 760},
+  fountain:{x: 800, y: 600},
+  tent:   {x: 300, y: 760},
+  trees: [
+    {x:110,y:150,s:1.1},{x:250,y:120,s:.9},{x:520,y:140,s:1.0},
+    {x:980,y:130,s:.95},{x:1330,y:170,s:1.15},{x:1480,y:420,s:1.0},
+    {x:120,y:520,s:1.0},{x:220,y:980,s:1.05},{x:560,y:1000,s:.9},
+    {x:1050,y:980,s:1.1},{x:1420,y:900,s:1.0},{x:1480,y:720,s:.85},
+    {x:700,y:160,s:.8},{x:1240,y:560,s:.9}
+  ],
+  flowers: [
+    {x:470,y:900},{x:497,y:915},{x:520,y:893},{x:900,y:880},{x:925,y:900},
+    {x:1350,y:330},{x:1372,y:350},{x:180,y:300},{x:205,y:318},{x:760,y:420},
+    {x:1080,y:760},{x:1102,y:782}
+  ]
+};
+
+/* ---------- NPC 친구들 (모든 화면에서 같은 자리로 보이도록 시간 기반) ---------- */
+const NPCS = [
+  {name:"물방울", pal:2, cx:640, cy:470, ax:150, ay:90, sx:.00024, sy:.00031, ph:0.0},
+  {name:"여우",   pal:3, cx:1000,cy:640, ax:120, ay:70, sx:.00019, sy:.00027, ph:2.1},
+  {name:"곰돌이", pal:4, cx:520, cy:880, ax:110, ay:60, sx:.00022, sy:.00018, ph:4.2}
+];
+
+/* ---------- 캔버스 크기 ---------- */
+let VW=0, VH=0, DPR=1;
+function resize(){
+  const st = document.getElementById("stage").getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio||1, 2);
+  VW = st.width; VH = st.height;
+  canvas.width = Math.round(VW*DPR);
+  canvas.height = Math.round(VH*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+window.addEventListener("resize", resize);
+
+/* =========================================================
+   그리기
+   ========================================================= */
+function drawGround(t){
+  // 잔디
+  const g = ctx.createLinearGradient(0,0,0,VH);
+  g.addColorStop(0,"#dff1d2"); g.addColorStop(1,"#cfe9c0");
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,VW,VH);
+
+  ctx.save();
+  ctx.translate(-camera.x + VW/2, -camera.y + VH/2);
+
+  // 잔디 반점
+  ctx.fillStyle = "#c9e6b8";
+  for(let i=0;i<180;i++){
+    const x = (i*137.5)%WORLD.w, y = ((i*271.3)%WORLD.h);
+    ctx.beginPath(); ctx.ellipse(x,y, 26+ (i%5)*7, 12+(i%4)*5, (i%7)*0.4, 0, 7); ctx.fill();
+  }
+
+  // 산책로
+  ctx.strokeStyle = "#f3e5c8"; ctx.lineWidth = 96; ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(90, 950); ctx.bezierCurveTo(420, 900, 520, 640, 800, 620);
+  ctx.bezierCurveTo(1090, 600, 1180, 830, 1520, 760);
+  ctx.stroke();
+  ctx.strokeStyle = "#efdcb8"; ctx.lineWidth = 96; ctx.globalAlpha=.35;
+  ctx.setLineDash([34,26]); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
+
+  // 연못
+  const p = OBJ.pond;
+  ctx.fillStyle = "#bfe3f2";
+  ctx.beginPath(); ctx.ellipse(p.x,p.y,p.rx,p.ry,0,0,7); ctx.fill();
+  ctx.fillStyle = "#a8d6ea";
+  ctx.beginPath(); ctx.ellipse(p.x,p.y+8,p.rx*.86,p.ry*.8,0,0,7); ctx.fill();
+  // 물결
+  ctx.strokeStyle = "#ffffff88"; ctx.lineWidth=2.5;
+  for(let k=0;k<3;k++){
+    const off = Math.sin(t*0.0012 + k)*10;
+    ctx.beginPath();
+    ctx.ellipse(p.x - 40 + k*40, p.y - 18 + off*0.4, 34, 9, 0, 0, Math.PI*2);
+    ctx.stroke();
+  }
+  // 연못 테두리
+  ctx.strokeStyle = "#e6f4d9"; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.ellipse(p.x,p.y,p.rx+2,p.ry+2,0,0,7); ctx.stroke();
+
+  // 꽃
+  for(const f of OBJ.flowers){
+    const wob = Math.sin(t*0.002 + f.x)*1.5;
+    ctx.fillStyle = "#8fce8f";
+    ctx.fillRect(f.x-1.5, f.y-12+wob, 3, 14);
+    const petal = ["#ffd0dd","#ffe6a8","#d9cdf7","#ffd9c0"][f.x%4];
+    ctx.fillStyle = petal;
+    for(let i=0;i<5;i++){
+      const a = i*Math.PI*2/5;
+      ctx.beginPath(); ctx.arc(f.x+Math.cos(a)*5, f.y-14+wob+Math.sin(a)*5, 4, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = "#fff2a8";
+    ctx.beginPath(); ctx.arc(f.x, f.y-14+wob, 3, 0, 7); ctx.fill();
+  }
+
+  // 오브젝트(뒤쪽)
+  drawTent(OBJ.tent.x, OBJ.tent.y);
+  drawSlide(OBJ.slide.x, OBJ.slide.y, t);
+  drawSwing(OBJ.swing.x, OBJ.swing.y, t);
+  drawFountain(OBJ.fountain.x, OBJ.fountain.y, t);
+  drawBench(OBJ.bench.x, OBJ.bench.y);
+
+  // 나무(뒤)
+  for(const tr of OBJ.trees) drawTree(tr.x, tr.y, tr.s);
+
+  ctx.restore();
+}
+
+function drawTree(x,y,s){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.globalAlpha=.16; ctx.fillStyle="#4d6b45";
+  ctx.beginPath(); ctx.ellipse(0,4,42,14,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle="#a9855f"; ctx.fillRect(-7,-34,14,40);
+  const blobs=[[0,-64,44],[-30,-48,32],[30,-48,32],[0,-40,34]];
+  for(const [bx,by,br] of blobs){
+    ctx.fillStyle="#a9d59a"; ctx.beginPath(); ctx.arc(bx,by,br,0,7); ctx.fill();
+    ctx.fillStyle="#bfe3ad"; ctx.beginPath(); ctx.arc(bx-6,by-8,br*.65,0,7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawSlide(x,y,t){
+  ctx.save(); ctx.translate(x,y);
+  ctx.globalAlpha=.15; ctx.fillStyle="#4d6b45";
+  ctx.beginPath(); ctx.ellipse(0,6,70,18,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  // 사다리
+  ctx.strokeStyle="#c9a97f"; ctx.lineWidth=7;
+  ctx.beginPath(); ctx.moveTo(-46,-4); ctx.lineTo(-46,-92); ctx.moveTo(-26,-4); ctx.lineTo(-26,-92); ctx.stroke();
+  for(let i=0;i<4;i++){
+    ctx.beginPath(); ctx.moveTo(-46,-20-i*20); ctx.lineTo(-26,-20-i*20); ctx.stroke();
+  }
+  // 미끄럼판
+  ctx.fillStyle="#ffb9c6";
+  ctx.beginPath(); ctx.moveTo(-26,-92); ctx.lineTo(30,-92); ctx.lineTo(70,0); ctx.lineTo(6,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ffd0d9";
+  ctx.beginPath(); ctx.moveTo(-20,-88); ctx.lineTo(24,-88); ctx.lineTo(60,-6); ctx.lineTo(8,-6); ctx.closePath(); ctx.fill();
+  // 그네/손잡이
+  ctx.fillStyle="#8fc7a8"; ctx.beginPath(); ctx.arc(-30,-98,8,0,7); ctx.fill();
+  ctx.restore();
+}
+
+function drawSwing(x,y,t){
+  ctx.save(); ctx.translate(x,y);
+  ctx.globalAlpha=.14; ctx.fillStyle="#4d6b45";
+  ctx.beginPath(); ctx.ellipse(0,6,80,16,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  ctx.strokeStyle="#c9a97f"; ctx.lineWidth=8; ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-58,0); ctx.lineTo(0,-104); ctx.lineTo(58,0); ctx.stroke();
+  const a = Math.sin(t*0.0016)*0.28;
+  ctx.save(); ctx.translate(0,-104); ctx.rotate(a);
+  ctx.strokeStyle="#b99a74"; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(-6,0); ctx.lineTo(-6,76); ctx.moveTo(6,0); ctx.lineTo(6,76); ctx.stroke();
+  ctx.fillStyle="#a8c8f0"; roundRect(ctx,-20,74,40,9,4); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+}
+
+function drawFountain(x,y,t){
+  ctx.save(); ctx.translate(x,y);
+  ctx.globalAlpha=.15; ctx.fillStyle="#4d6b45";
+  ctx.beginPath(); ctx.ellipse(0,8,64,20,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle="#dcecf7"; ctx.beginPath(); ctx.ellipse(0,0,58,26,0,0,7); ctx.fill();
+  ctx.fillStyle="#c6e0f2"; ctx.beginPath(); ctx.ellipse(0,-2,46,18,0,0,7); ctx.fill();
+  ctx.fillStyle="#e8f3fb"; ctx.beginPath(); ctx.ellipse(0,-6,14,70,0,0,7); ctx.fill();
+  // 물줄기
+  for(let i=0;i<7;i++){
+    const ph = t*0.003 + i;
+    const dx = Math.sin(ph)*16*(i%2?-1:1);
+    const dy = -70 - (Math.cos(ph)*12);
+    ctx.fillStyle="#ffffffcc";
+    ctx.beginPath(); ctx.arc(dx, dy, 3.2, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawBench(x,y){
+  ctx.save(); ctx.translate(x,y);
+  ctx.globalAlpha=.14; ctx.fillStyle="#4d6b45";
+  ctx.beginPath(); ctx.ellipse(0,6,46,12,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle="#c9a97f"; roundRect(ctx,-44,-26,88,10,4); ctx.fill();
+  roundRect(ctx,-44,-8,88,10,4); ctx.fill();
+  ctx.fillStyle="#a9855f"; ctx.fillRect(-38,-6,6,14); ctx.fillRect(32,-6,6,14);
+  ctx.restore();
+}
+
+function drawTent(x,y){
+  ctx.save(); ctx.translate(x,y);
+  ctx.globalAlpha=.14; ctx.fillStyle="#4d6b45";
+  ctx.beginPath(); ctx.ellipse(0,6,62,16,0,0,7); ctx.fill(); ctx.globalAlpha=1;
+  ctx.fillStyle="#ffd9c6";
+  ctx.beginPath(); ctx.moveTo(-58,0); ctx.lineTo(0,-72); ctx.lineTo(58,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#ffe9dc";
+  ctx.beginPath(); ctx.moveTo(-30,0); ctx.lineTo(0,-72); ctx.lineTo(0,0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle="#e8b7a0"; ctx.beginPath(); ctx.arc(0,-72,5,0,7); ctx.fill();
+  ctx.restore();
+}
+
+/* 캐릭터 그리기 */
+function drawBuddy(cx, cy, pal, opt){
+  const t = opt.t, moving = opt.moving, dir = opt.dir||1;
+  const bob = moving ? Math.abs(Math.sin(t*0.012))*5 : Math.sin(t*0.0016)*1.4;
+  const y = cy - bob;
+  const s = opt.scale || 1;
+
+  ctx.save();
+  ctx.translate(cx, y);
+  ctx.scale(s*dir, s);
+
+  // 그림자
+  ctx.save();
+  ctx.globalAlpha=.16; ctx.fillStyle="#3d5540";
+  ctx.beginPath(); ctx.ellipse(0, 34 + bob, 26, 8, 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  // 솜털 몸통
+  ctx.fillStyle = pal.hood;
+  for(let i=0;i<20;i++){
+    const a = i/20*Math.PI*2;
+    const rx = 28 + Math.sin(i*2.3)*3, ry = 32 + Math.cos(i*1.7)*3;
+    ctx.beginPath();
+    ctx.arc(Math.cos(a)*rx*0.78, Math.sin(a)*ry*0.76 - 2, 8, 0, 7);
+    ctx.fill();
+  }
+  ctx.beginPath(); ctx.ellipse(0, -2, 29, 33, 0, 0, 7); ctx.fill();
+
+  // 후드 그늘
+  ctx.fillStyle = pal.hood2;
+  ctx.beginPath(); ctx.ellipse(0, 6, 24, 24, 0, 0, Math.PI); ctx.fill();
+
+  // 얼굴
+  ctx.fillStyle = pal.face;
+  ctx.beginPath(); ctx.ellipse(0, -10, 20, 21, 0, 0, 7); ctx.fill();
+
+  // 후드 테두리(이마 털)
+  ctx.strokeStyle = pal.hood;
+  ctx.lineWidth = 7; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.ellipse(0,-10,20,21,0, Math.PI*1.08, Math.PI*1.92); ctx.stroke();
+
+  // 볼
+  ctx.fillStyle = "#f6b7a8"; ctx.globalAlpha = .55;
+  ctx.beginPath(); ctx.arc(-11,-4,4.2,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(11,-4,4.2,0,7); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // 눈
+  ctx.fillStyle = "#3a3026";
+  const blink = (Math.sin(t*0.0009 + (opt.seed||0)) > 0.986);
+  if(blink){
+    ctx.lineWidth=1.8; ctx.strokeStyle="#3a3026";
+    ctx.beginPath(); ctx.moveTo(-9.5,-9); ctx.lineTo(-3.5,-9); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(3.5,-9); ctx.lineTo(9.5,-9); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.arc(-6.5,-9,2.7,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(6.5,-9,2.7,0,7); ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath(); ctx.arc(-5.6,-10,1,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(7.4,-10,1,0,7); ctx.fill();
+  }
+
+  // 입
+  ctx.strokeStyle="#3a3026"; ctx.lineWidth=1.6; ctx.lineCap="round";
+  ctx.beginPath(); ctx.arc(0,-2.5,3.4, 0.25*Math.PI, 0.75*Math.PI); ctx.stroke();
+
+  // 봉투
+  ctx.save();
+  ctx.translate(0, 18);
+  ctx.rotate(-0.04);
+  ctx.fillStyle = pal.accent;
+  roundRect(ctx, -15, -10, 30, 21, 3.5); ctx.fill();
+  ctx.fillStyle = "#ffffff88";
+  ctx.beginPath(); ctx.moveTo(-15,-10); ctx.lineTo(0,2); ctx.lineTo(15,-10); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#ffffffdd";
+  ctx.beginPath(); ctx.arc(0, 4, 4.2, 0, 7); ctx.fill();
+  ctx.fillStyle = pal.accent;
+  ctx.beginPath(); ctx.arc(0, 4, 2.6, 0, 7); ctx.fill();
+  ctx.restore();
+
+  ctx.restore();
+
+  // 이름표
+  if(opt.name){
+    ctx.save();
+    ctx.font = "600 11px -apple-system,'Malgun Gothic',system-ui,sans-serif";
+    ctx.textAlign = "center";
+    const w = ctx.measureText(opt.name).width + 16;
+    const ny = y - 52;
+    ctx.fillStyle = opt.me ? "#4a3f35e8" : "#ffffffdd";
+    roundRect(ctx, cx - w/2, ny, w, 18, 9); ctx.fill();
+    ctx.fillStyle = opt.me ? "#fff" : "#5c5145";
+    ctx.fillText(opt.name, cx, ny + 13);
+    ctx.restore();
+  }
+}
+
+function drawBubble(cx, cy, text){
+  ctx.save();
+  ctx.font = "600 12px -apple-system,'Malgun Gothic',system-ui,sans-serif";
+  const maxW = 168;
+  const words = text.split(" ");
+  const lines = []; let line = "";
+  for(const w of words){
+    const test = line ? line+" "+w : w;
+    if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = w; }
+    else line = test;
+  }
+  if(line) lines.push(line);
+  const widths = lines.map(l=>ctx.measureText(l).width);
+  const bw = Math.max(...widths) + 20;
+  const bh = lines.length*15 + 14;
+  const by = cy - 78 - bh;
+  ctx.fillStyle="#ffffffef";
+  ctx.strokeStyle="#e7dac6"; ctx.lineWidth=1.5;
+  roundRect(ctx, cx-bw/2, by, bw, bh, 12); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx-6, by+bh); ctx.lineTo(cx, by+bh+7); ctx.lineTo(cx+6, by+bh); ctx.closePath();
+  ctx.fillStyle="#ffffffef"; ctx.fill();
+  ctx.fillStyle="#4a3f35"; ctx.textAlign="center";
+  lines.forEach((l,i)=> ctx.fillText(l, cx, by + 18 + i*15));
+  ctx.restore();
+}
+
+/* =========================================================
+   루프
+   ========================================================= */
+let last = performance.now();
+function frame(ts){
+  const dt = Math.min((ts-last)/1000, 0.05); last = ts; now = ts;
+
+  update(dt);
+  render(ts);
+  requestAnimationFrame(frame);
+}
+
+function update(dt){
+  // 입력 → 속도
+  let ix = 0, iy = 0;
+  if(keys["ArrowLeft"]||keys["a"]||keys["A"]) ix -= 1;
+  if(keys["ArrowRight"]||keys["d"]||keys["D"]) ix += 1;
+  if(keys["ArrowUp"]||keys["w"]||keys["W"]) iy -= 1;
+  if(keys["ArrowDown"]||keys["s"]||keys["S"]) iy += 1;
+
+  if(pointer.active){
+    const dx = pointer.tx - me.x, dy = pointer.ty - me.y;
+    const d = Math.hypot(dx,dy);
+    if(d > 14){ ix += dx/d; iy += dy/d; }
+  }
+  const len = Math.hypot(ix,iy);
+  if(len > 0.001){ ix/=len; iy/=len; }
+
+  const nx = me.x + ix*SPEED*dt;
+  const ny = me.y + iy*SPEED*dt;
+  if(!blocked(nx, me.y)) me.x = clamp(nx, 40, WORLD.w-40);
+  if(!blocked(me.x, ny)) me.y = clamp(ny, 60, WORLD.h-30);
+
+  me.moving = len > 0.01;
+  if(ix !== 0) me.dir = ix > 0 ? 1 : -1;
+
+  // 카메라
+  camera.x = lerp(camera.x, me.x, Math.min(1, dt*6));
+  camera.y = lerp(camera.y, me.y, Math.min(1, dt*6));
+
+  // 원격 보간
+  const t = performance.now();
+  for(const [id,p] of peers){
+    p.x = lerp(p.x, p.tx, Math.min(1, dt*8));
+    p.y = lerp(p.y, p.ty, Math.min(1, dt*8));
+    p.moving = Math.hypot(p.tx-p.x, p.ty-p.y) > 1.2;
+    if(t - p.seen > 8000) peers.delete(id);
+  }
+
+  // 상태 전송
+  if(connected && t - lastPublish > 1000/SEND_HZ){
+    lastPublish = t;
+    publish({t:"s", id:me.id, n:me.name, x:Math.round(me.x), y:Math.round(me.y), d:me.dir, m:me.moving?1:0});
+  }
+
+  // 핑(지연 측정)
+  if(connected && t - (me._lastPing||0) > 5000){
+    me._lastPing = t;
+    publish({t:"p", id:me.id, ts:Date.now()});
+  }
+
+  // 인원 표시
+  const live = [...peers.values()].filter(p=>performance.now()-p.seen<8000);
+  peopleEl.textContent = "· " + (1 + live.length) + "명";
+}
+
+function blocked(x,y){
+  const p = OBJ.pond;
+  const dx = (x-p.x)/(p.rx+8), dy = (y-p.y)/(p.ry+8);
+  if(dx*dx+dy*dy < 1) return true;
+  for(const tr of OBJ.trees){
+    if(Math.hypot(x-tr.x, y-tr.y) < 26*tr.s) return true;
+  }
+  if(Math.hypot(x-OBJ.fountain.x, y-OBJ.fountain.y) < 48) return true;
+  if(Math.hypot(x-OBJ.bench.x, y-OBJ.bench.y) < 38) return true;
+  return false;
+}
+
+function render(t){
+  ctx.clearRect(0,0,VW,VH);
+  drawGround(t);
+
+  ctx.save();
+  ctx.translate(-camera.x + VW/2, -camera.y + VH/2);
+
+  // NPC + 원격 + 나 (y 정렬)
+  const drawables = [];
+
+  NPCS.forEach((n,i)=>{
+    const x = n.cx + Math.sin(t*n.sx + n.ph)*n.ax;
+    const y = n.cy + Math.cos(t*n.sy + n.ph*1.7)*n.ay;
+    drawables.push({y, fn:()=>{
+      drawBuddy(x, y, PALETTES[n.pal], {t, moving:true, dir:1, name:n.name, me:false, scale:.92, seed:i*3});
+    }});
+  });
+
+  for(const [id,p] of peers){
+    drawables.push({y:p.y, fn:()=>{
+      const pal = PALETTES[(p.hue||1) % PALETTES.length];
+      drawBuddy(p.x, p.y, pal, {t, moving:p.moving, dir:p.dir||1, name:p.name, me:false, seed:id.length});
+      const b = bubbles.get(id);
+      if(b && b.until > performance.now()) drawBubble(p.x, p.y, b.text);
+    }});
+  }
+
+  drawables.push({y:me.y, fn:()=>{
+    drawBuddy(me.x, me.y, PALETTES[0], {t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0});
+    const b = bubbles.get("me");
+    if(b && b.until > performance.now()) drawBubble(me.x, me.y, b.text);
+  }});
+
+  drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
+
+  ctx.restore();
+}
+
+/* =========================================================
+   네트워크
+   ========================================================= */
+function setStatus(state, text){
+  connected = state === "on";
+  dot.className = state;
+  statusText.textContent = text;
+}
+
+function connect(){
+  const url = BROKERS[brokerIdx % BROKERS.length];
+  setStatus("", "연결 중…");
+  try{
+    client = mqtt.connect(url, {
+      clientId: "ml_" + me.id + "_" + Math.random().toString(16).slice(2,6),
+      clean: true,
+      keepalive: 30,
+      reconnectPeriod: 3000,
+      connectTimeout: 8000,
+      will: {topic: TOPIC, payload: JSON.stringify({t:"bye", id:me.id, n:me.name}), qos:0, retain:false}
+    });
+  }catch(e){
+    setStatus("off", "연결 실패");
+    return;
+  }
+
+  client.on("connect", ()=>{
+    setStatus("on", "연결됨");
+    client.subscribe(TOPIC, {qos:0});
+    publish({t:"hello", id:me.id, n:me.name});
+    publish({t:"s", id:me.id, n:me.name, x:Math.round(me.x), y:Math.round(me.y), d:1, m:0});
+  });
+
+  client.on("reconnect", ()=> setStatus("", "다시 연결 중…"));
+  client.on("close", ()=> { if(connected) setStatus("off","연결 끊김"); });
+  client.on("error", (e)=>{
+    console.warn("mqtt error", e && e.message);
+  });
+  client.on("message", (topic, payload)=>{
+    if(topic !== TOPIC) return;
+    let m; try{ m = JSON.parse(payload.toString()); }catch(_){ return; }
+    handle(m);
+  });
+
+  // 브로커 폴백
+  setTimeout(()=>{
+    if(!connected && brokerIdx < BROKERS.length-1){
+      brokerIdx++;
+      try{ client && client.end(true); }catch(_){}
+      connect();
+    }
+  }, 9000);
+}
+
+function publish(obj){
+  if(!client || !connected) return;
+  try{ client.publish(TOPIC, JSON.stringify(obj), {qos:0}); }catch(_){}
+}
+
+function handle(m){
+  if(!m || !m.t) return;
+  if(m.id === me.id){
+    if(m.t === "p"){
+      latency = Date.now() - m.ts;
+      if(latency >= 0 && latency < 60000){
+        statusText.textContent = "연결됨 · " + latency + "ms";
+      }
+    }
+    return;
+  }
+  if(m.t === "bye"){
+    peers.delete(m.id); return;
+  }
+  if(m.t === "hello"){
+    publish({t:"hi", id:me.id, n:me.name});
+    return;
+  }
+  if(m.t === "hi"){
+    if(!peers.has(m.id)){
+      peers.set(m.id, newPeer(m));
+    }
+    return;
+  }
+  if(m.t === "c"){
+    const p = peers.get(m.id) || (peers.set(m.id, newPeer(m)), peers.get(m.id));
+    p.name = m.n || p.name; p.seen = performance.now();
+    bubbles.set(m.id, {text:String(m.m).slice(0,80), until: performance.now()+6000});
+    return;
+  }
+  if(m.t === "s"){
+    let p = peers.get(m.id);
+    if(!p){ p = newPeer(m); peers.set(m.id, p); }
+    p.tx = m.x; p.ty = m.y; p.name = m.n || p.name;
+    p.dir = m.d || 1; p.seen = performance.now();
+    if(!p.init){ p.x = m.x; p.y = m.y; p.init = true; }
+  }
+}
+
+function newPeer(m){
+  return {
+    x: m.x ?? WORLD.w/2, y: m.y ?? WORLD.h/2,
+    tx: m.x ?? WORLD.w/2, ty: m.y ?? WORLD.h/2,
+    name: cleanName(m.n) || "친구",
+    dir:1, moving:false, seen: performance.now(),
+    hue: (m.id ? m.id.charCodeAt(0) : 1) % PALETTES.length || 1,
+    init:false
+  };
+}
+
+/* =========================================================
+   입력
+   ========================================================= */
+window.addEventListener("keydown", e=>{
+  if(e.target && e.target.tagName === "INPUT") return;
+  keys[e.key] = true;
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key)) e.preventDefault();
+});
+window.addEventListener("keyup", e=>{ keys[e.key] = false; });
+
+const stage = document.getElementById("stage");
+function toWorld(clientX, clientY){
+  const r = stage.getBoundingClientRect();
+  return {
+    x: clientX - r.left - VW/2 + camera.x,
+    y: clientY - r.top - VH/2 + camera.y
+  };
+}
+stage.addEventListener("pointerdown", e=>{
+  if(e.target.closest("#hint")) return;
+  stage.setPointerCapture(e.pointerId);
+  const w = toWorld(e.clientX, e.clientY);
+  pointer.active = true; pointer.tx = w.x; pointer.ty = w.y;
+  hideHint();
+});
+stage.addEventListener("pointermove", e=>{
+  if(!pointer.active) return;
+  const w = toWorld(e.clientX, e.clientY);
+  pointer.tx = w.x; pointer.ty = w.y;
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>
+  stage.addEventListener(ev, ()=>{ pointer.active = false; })
+);
+
+let hintHidden = false;
+function hideHint(){
+  if(hintHidden) return;
+  hintHidden = true;
+  const h = document.getElementById("hint");
+  h.style.opacity = "0";
+  setTimeout(()=>h.remove(), 700);
+}
+
+/* 채팅 */
+const chatInput = document.getElementById("chatinput");
+function sendChat(){
+  const raw = chatInput.value.trim();
+  if(!raw) return;
+  if(hasBad(raw)){ toast("사용할 수 없는 표현이 있어요"); return; }
+  const t = Date.now();
+  if(t - lastChat < 800){ toast("조금 천천히 보내주세요"); return; }
+  if(!connected){ toast("아직 연결 중이에요"); return; }
+  lastChat = t;
+  const msg = raw.slice(0,60);
+  publish({t:"c", id:me.id, n:me.name, m:msg});
+  bubbles.set("me", {text:msg, until: performance.now()+6000});
+  chatInput.value = "";
+  hideHint();
+}
+document.getElementById("send").addEventListener("click", sendChat);
+chatInput.addEventListener("keydown", e=>{ if(e.key === "Enter") sendChat(); });
+chatInput.addEventListener("focus", hideHint);
+
+/* 입장 */
+document.getElementById("enter").addEventListener("click", ()=>{
+  const v = cleanName(document.getElementById("nick").value);
+  if(v.length < 1){ toast("닉네임을 한 글자 이상 적어주세요"); return; }
+  if(hasBad(v)){ toast("사용할 수 없는 표현이 있어요"); return; }
+  me.name = v;
+  localStorage.setItem("ml_nick", v);
+  document.getElementById("join").style.display = "none";
+  me.joined = true;
+  connect();
+  setTimeout(hideHint, 6000);
+});
+document.getElementById("nick").addEventListener("keydown", e=>{
+  if(e.key === "Enter") document.getElementById("enter").click();
+});
+
+/* 시작 */
+const savedNick = localStorage.getItem("ml_nick");
+if(savedNick) document.getElementById("nick").value = savedNick;
+resize();
+requestAnimationFrame(frame);
+
+// 화면 밖으로 나갈 때 알림
+window.addEventListener("beforeunload", ()=>{
+  if(connected) publish({t:"bye", id:me.id, n:me.name});
+});
+
+// 디버그용(검증 시 상태 확인)
+window.MUSELAND = {
+  state(){ return {
+    connected, latency, me:{name:me.name,x:Math.round(me.x),y:Math.round(me.y)},
+    peers:[...peers.entries()].map(([id,p])=>({id, name:p.name, x:Math.round(p.x), y:Math.round(p.y), age:Math.round(performance.now()-p.seen)}))
+  };},
+  say(m){ chatInput.value = m; sendChat(); },
+  move(x,y){ me.x = x; me.y = y; },
+  broker(){ return BROKERS[brokerIdx % BROKERS.length]; }
+};
+})();
+</script>
+</body>
+</html>
