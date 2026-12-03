@@ -97,9 +97,7 @@
   .chip.blog{color:#bde9d9;background:rgba(55,211,155,.1);border-color:rgba(55,211,155,.26)}
 
   /* ── 버튼 ── */
-  .actions{display:grid;grid-template-columns:1fr;gap:9px}
-  @media(min-width:760px){.actions{grid-template-columns:1fr 1fr}
-    .actions .btn.ghost{grid-column:1/-1}}
+  .actions{display:flex;flex-direction:column;gap:9px}
   .btn{
     display:flex;align-items:center;justify-content:center;gap:8px;
     padding:12px 14px;border-radius:11px;font-size:13.5px;font-weight:800;
@@ -107,7 +105,8 @@
     text-align:center;
   }
   .btn .ico{font-size:14px}
-  .btn small{display:block;font-size:11px;font-weight:600;opacity:.72;letter-spacing:0}
+  .btn .lbl{display:flex;flex-direction:column;align-items:center;line-height:1.25}
+  .btn small{display:block;font-size:11px;font-weight:600;opacity:.72;letter-spacing:0;margin-top:1px}
   .btn.primary{background:linear-gradient(180deg,#4a95ff,#2f74dd);color:#fff;
     box-shadow:0 6px 16px rgba(47,116,221,.32)}
   .btn.primary:hover{filter:brightness(1.08)}
@@ -229,16 +228,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1bnk">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1bnk">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1bnk">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
@@ -280,16 +279,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1WNm">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1WNm">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1WNm">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
@@ -331,16 +330,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1rGM">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1rGM">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1rGM">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
@@ -382,16 +381,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1xtj">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1xtj">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1xtj">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
@@ -437,16 +436,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1R4_">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1R4_">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1R4_">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
@@ -488,16 +487,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1W5J">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1W5J">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1W5J">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
@@ -539,16 +538,16 @@
 
       <div class="actions">
         <button class="btn primary" data-act="copy" data-key="1-0R">
-          <span class="ico">📋</span> 원고 서식 그대로 복사
+          <span class="ico">📋</span><span class="lbl">원고 서식 그대로 복사</span>
         </button>
         <a class="btn bc" href="https://brandconnect.naver.com/" target="_blank" rel="noopener"
            data-act="bc" data-key="1-0R">
-          <span class="ico">🔍</span> 브랜드커넥트 검색
-          <small>상품명 복사 + 열기</small>
+          <span class="ico">🔍</span>
+          <span class="lbl">브랜드커넥트 검색<small>상품명 복사 + 새 탭 열기</small></span>
         </a>
         <a class="btn ghost" href="cta_btn.png" download="cta_btn.png"
            data-act="cta" data-key="1-0R">
-          <span class="ico">🖼️</span> 파란 버튼 받기
+          <span class="ico">🖼️</span><span class="lbl">파란 버튼 받기 (cta_btn.png)</span>
         </a>
       </div>
 
