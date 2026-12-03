@@ -1,2 +1,14 @@
+# 뮤즈가이드 (Meta Muse 한국 가이드)
+# DOMAIN PLACEHOLDER: https://anhyomin01.github.io/metamuse-guide — 도메인 확정 후 swap-domain.sh 로 일괄 치환하세요.
+
 User-agent: *
-Disallow: /
+Allow: /
+
+# 광고 크롤러
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://anhyomin01.github.io/metamuse-guide/sitemap.xml

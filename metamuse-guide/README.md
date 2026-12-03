@@ -15,7 +15,7 @@
 |---|---|
 | `index.html` | 메인 허브 + 가입 준비 체크리스트 + 48시간 타이머 + 토큰 계산기 |
 | `guide-what-is-muse.html` | 메타뮤즈란? 기능·요금제·한국 출시 현황 |
-| `guide-korea-signup.html` | 한국 가입 5단계, 대기 명단 우회 원리, 위험 |
+| `guide-korea-signup.html` | 가입 방법 — 지원 7개국 공식 5단계, 한국 출시 전 준비 4가지 |
 | `guide-age-verification.html` | 나이 확인(카드 $1·인스타·페북·신분증)과 복구 순서 |
 | `guide-invite-code.html` | 초대코드 10억 토큰, 48시간, 실패 메시지 |
 | `guide-how-to-use.html` | 첫 세팅, 커넥터, 예약 작업, 요청문 6가지 |

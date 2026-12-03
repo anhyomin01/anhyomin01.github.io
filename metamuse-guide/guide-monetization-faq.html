@@ -6,7 +6,7 @@
 <title>메타뮤즈 오류 해결 총정리 (429·약관·코드 메뉴) & AI 에이전트 활용 팁 | 뮤즈가이드</title>
 <meta name="description" content="메타뮤즈에서 자주 나는 오류를 증상별로 정리했습니다. 429 Too many attempts, 약관 동의 무한 반복, 초대코드 메뉴 안 보임, 국가 미지원, 구독 해지까지. 마지막에 AI 에이전트를 개인 프로젝트에 활용하는 현실적인 팁을 담았습니다.">
 <meta name="keywords" content="메타뮤즈 오류, 429 too many attempts, 뮤즈 약관 오류, 초대코드 메뉴 없음, 뮤즈 구독 해지, AI 에이전트 활용">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex, nofollow">
 <meta name="author" content="뮤즈가이드 편집팀">
 <meta name="theme-color" content="#0b1224">
 <!-- DOMAIN PLACEHOLDER: https://anhyomin01.github.io/metamuse-guide — ./swap-domain.sh 로 일괄 치환 -->
@@ -29,7 +29,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "메타뮤즈에서 429 Too many attempts 오류가 났습니다.", "acceptedAnswer": { "@type": "Answer", "text": "짧은 시간에 같은 동작을 반복해 사기 의심 플래그가 붙은 상태입니다. 최소 몇 시간, 가능하면 24시간 기다린 뒤 정보를 고치고 한 번만 다시 시도하세요. 같은 카드로 연속 재시도하면 잠금이 길어질 수 있습니다." } },
     { "@type": "Question", "name": "초대 코드 사용 메뉴가 보이지 않습니다.", "acceptedAnswer": { "@type": "Answer", "text": "가입 후 48시간이 지났거나 이미 코드를 등록한 경우입니다. 48시간이 지나면 그 계정에서는 다시 넣을 수 없습니다. 사용량 화면의 추가 토큰에서 잔액을 확인하세요." } },
-    { "@type": "Question", "name": "약관 동의 화면이 계속 반복됩니다.", "acceptedAnswer": { "@type": "Answer", "text": "지역 확인이나 나이 확인이 완료되지 않아 앞 단계로 되돌아가는 경우가 많습니다. VPN 연결 상태를 확인하고 페이지를 새로고침한 뒤, 나이 확인을 먼저 끝내세요. 반복 클릭은 429 오류를 부를 수 있습니다." } }
+    { "@type": "Question", "name": "약관 동의 화면이 계속 반복됩니다.", "acceptedAnswer": { "@type": "Answer", "text": "나이 확인이 끝나지 않아 앞 단계로 되돌아가는 경우가 많습니다. 나이 확인을 먼저 끝내고 페이지를 새로고침하세요. 반복 클릭은 429 오류를 부를 수 있습니다." } }
   ]
 }
 </script>
@@ -47,7 +47,7 @@
     <nav class="nav" id="nav" aria-label="주 메뉴">
       <a href="index.html">홈</a>
       <a href="guide-what-is-muse.html">뮤즈란?</a>
-      <a href="guide-korea-signup.html">한국 가입</a>
+      <a href="guide-korea-signup.html">가입 방법</a>
       <a href="guide-age-verification.html">나이 확인</a>
       <a href="guide-invite-code.html">초대코드</a>
       <a href="guide-how-to-use.html">활용법</a>
@@ -81,6 +81,13 @@
 
   <div class="wrap">
     <article class="article-body" id="article">
+      <div class="callout callout--info">
+        <b class="h">30초 요약</b>
+        <p>· “안 돼요”의 90%는 <strong>같은 동작을 반복한 것</strong>입니다. 먼저 멈추세요.</p>
+        <p>· 429(Too many attempts)는 <strong>하루 쉬면</strong> 대부분 풀립니다.</p>
+        <p>· 초대 코드 메뉴가 없다면 <strong>48시간이 지났거나 이미 넣은 것</strong>입니다.</p>
+      </div>
+
       <nav class="toc" aria-label="목차">
         <b>이 글의 목차</b>
         <ol>
@@ -111,7 +118,7 @@
             <tr><td>약관 동의가 계속 반복</td><td>나이 확인 미완료</td><td>나이 확인 먼저, 새로고침</td></tr>
             <tr><td>채팅창 “Connecting…”</td><td>패널 초기화 지연</td><td>PC 웹에서 텍스트로 한 번 대화</td></tr>
             <tr><td>초대 코드 메뉴 없음</td><td>48시간 경과 / 이미 사용</td><td>사용량에서 잔액 확인</td></tr>
-            <tr><td>국가 미지원 안내</td><td>지역 확인 실패</td><td>접속 환경·쿠키 점검(2편)</td></tr>
+            <tr><td>국가 미지원 안내</td><td>아직 서비스 국가가 아님</td><td>출시 대기·대기 명단(2편)</td></tr>
             <tr><td>스토어로 자동 이동</td><td>모바일 앱 유도</td><td>데스크톱 사이트 모드</td></tr>
             <tr><td>카드 인증 반복 거절</td><td>명의·청구지 불일치</td><td>3편 복구 순서</td></tr>
             <tr><td>토큰이 줄었는데 작업이 없음</td><td>백그라운드 작업·새로고침</td><td>활동 기록 확인</td></tr>
@@ -127,13 +134,12 @@
       <ul>
         <li>카드 인증 실패 후 같은 카드로 5~10회 연속 재시도</li>
         <li>새로고침을 반복하며 같은 단계를 여러 번 제출</li>
-        <li>같은 IP에서 여러 계정으로 가입 시도</li>
-        <li>VPN 서버를 수시로 바꾸며 재접속</li>
+        <li>같은 기기·브라우저에서 여러 계정으로 가입 시도</li>
       </ul>
 
       <h3>해결 순서</h3>
       <div class="step"><span class="n">1</span><div class="c"><b>즉시 멈춘다</b><p>더 누르면 잠금이 길어집니다. 창을 닫고 최소 몇 시간, 가능하면 24시간 둡니다.</p></div></div>
-      <div class="step"><span class="n">2</span><div class="c"><b>원인을 고친다</b><p>카드 명의·청구지, 이메일 인증, VPN 연결 상태를 점검합니다. 고치지 않고 다시 시도하면 같은 결과입니다.</p></div></div>
+      <div class="step"><span class="n">2</span><div class="c"><b>원인을 고친다</b><p>카드 명의·청구지, 이메일 인증, 입력한 정보를 점검합니다.<br>고치지 않고 다시 시도하면 같은 결과입니다.</p></div></div>
       <div class="step"><span class="n">3</span><div class="c"><b>한 번만 시도한다</b><p>시크릿 창에서 새로 시작하고, 실패하면 그날은 그만둡니다.</p></div></div>
 
       <div class="callout callout--warn">
@@ -144,13 +150,16 @@
       <h2 id="s3"><span class="h-num">03</span>약관 오류·무한 로딩·Connecting</h2>
 
       <h3>약관 동의 화면이 계속 돌아올 때</h3>
-      <p>‘Muse 시작하기 → 계속’을 눌러도 같은 화면이 반복된다면, 대개 <strong>앞 단계가 완료되지 않은 상태</strong>입니다. 특히 나이 확인이 끝나지 않았는데 약관 화면으로 되돌아오는 경우가 있습니다. 나이 확인을 먼저 끝내고, 그래도 반복되면 VPN 연결을 확인한 뒤 새로고침하세요.</p>
+      <p>‘Muse 시작하기 → 계속’을 눌러도 같은 화면이 반복된다면, 대개 <strong>앞 단계가 완료되지 않은 상태</strong>입니다.</p>
+      <p>특히 나이 확인이 끝나지 않았는데 약관 화면으로 되돌아오는 경우가 있습니다.<br>나이 확인을 먼저 끝내고, 그래도 반복되면 새로고침하거나 시크릿 창에서 다시 열어 보세요.</p>
 
       <h3>“Something went wrong”</h3>
-      <p>원인을 알려주지 않는 범용 오류입니다. 순서대로 확인하세요. ① VPN 연결 상태 ② 브라우저 확장 프로그램(광고 차단·번역기) 끄기 ③ 시크릿 창 ④ 다른 브라우저 ⑤ 30분 대기 후 재시도. 번역 확장 프로그램이 폼 제출을 방해하는 사례가 종종 있습니다.</p>
+      <p>원인을 알려주지 않는 범용 오류입니다. 순서대로 확인하세요.</p>
+      <p>① 인터넷 연결 ② 광고 차단·번역 확장 프로그램 끄기 ③ 시크릿 창 ④ 다른 브라우저 ⑤ 30분 뒤 재시도.<br>번역 확장 프로그램이 폼 제출을 방해하는 경우가 종종 있습니다.</p>
 
       <h3>채팅창이 “Connecting…”에서 멈출 때</h3>
-      <p>가입은 됐는데 대화 패널이 연결되지 않는 상태입니다. 한 사용자 기록에서는 앱 패널이 계속 Connecting이었지만, <strong>PC의 muse.ai 텍스트 채팅</strong>으로 “안녕”을 보내자 즉시 응답이 왔고 그 뒤 패널도 Connected로 바뀌었습니다. 앱을 지웠다 깔기보다 웹에서 한 번 대화해 보는 쪽이 빠릅니다.</p>
+      <p>가입은 됐는데 대화 패널이 연결되지 않는 상태입니다.</p>
+      <p>한 사용자 기록에서는 앱 패널이 계속 Connecting이었지만, <strong>PC의 muse.ai 텍스트 채팅</strong>으로 “안녕”을 보내자 즉시 응답이 왔고 그 뒤 패널도 Connected로 바뀌었습니다. 앱을 지웠다 깔기보다 웹에서 한 번 대화해 보는 쪽이 빠릅니다.</p>
 
       <h2 id="s4"><span class="h-num">04</span>초대코드 메뉴가 안 보일 때</h2>
 
@@ -172,7 +181,9 @@
       <h2 id="s5"><span class="h-num">05</span>국가 미지원·앱스토어 이동</h2>
 
       <h3>“현재 국가 또는 지역에서 이용할 수 없습니다”</h3>
-      <p>지역 확인에서 막힌 것입니다. VPN만 켠다고 항상 풀리지는 않습니다. 브라우저 쿠키, 로그인된 계정의 국가, 기기 위치 서비스, 언어 설정이 함께 작용합니다. <a href="guide-korea-signup.html">2편</a>의 준비물과 5단계를 순서대로 확인하세요.</p>
+      <p>이 안내는 설정 오류가 아닙니다. <strong>아직 서비스 제공 국가가 아니라는 뜻</strong>입니다.</p>
+      <p>한국은 2026년 12월 3일 기준 제공 국가 목록에 없습니다.<br>대기 명단에 등록해 두고 공식 출시를 기다리는 것이 정석입니다.</p>
+      <p>접속 국가를 바꾸는 비공식 우회 접속은 Meta 약관상 제한될 수 있어, 이 사이트는 그 방법을 안내하지 않습니다. <a href="guide-korea-signup.html">2편</a>에 상황별로 해 둘 준비를 정리했습니다.</p>
 
       <h3>muse.ai를 열면 플레이스토어가 열림</h3>
       <p>모바일 브라우저가 앱 설치를 유도하는 화면입니다. 크롬 오른쪽 위 ⋮ → <strong>데스크톱 사이트</strong>를 켜고 주소를 다시 입력하면 웹 화면이 나옵니다. 가입이 끝난 뒤에는 이 설정을 꺼도 됩니다.</p>
@@ -249,7 +260,7 @@
         </details>
         <details>
           <summary>계정이 정지됐다면 풀 수 있나요?</summary>
-          <div class="a"><p>Meta 계정 상태 페이지에서 이의를 제기할 수 있습니다. 다만 지역 우회가 원인이면 해제가 어려울 수 있습니다. 이 사이트는 정지 우회 방법을 안내하지 않습니다.</p></div>
+          <div class="a"><p>Meta 계정 상태 페이지에서 이의를 제기할 수 있습니다.<br>다만 서비스 제공 국가와 다른 곳에서 접속한 것이 원인이면 해제가 어려울 수 있습니다.</p><p>이 사이트는 정지 우회 방법을 안내하지 않습니다.</p></div>
         </details>
         <details>
           <summary>같은 오류가 계속되면 언제 포기해야 하나요?</summary>
@@ -292,7 +303,7 @@
       <h4>가이드</h4>
       <ul>
         <li><a href="guide-what-is-muse.html">메타뮤즈란?</a></li>
-        <li><a href="guide-korea-signup.html">한국 가입 방법</a></li>
+        <li><a href="guide-korea-signup.html">가입 방법</a></li>
         <li><a href="guide-age-verification.html">나이 확인</a></li>
         <li><a href="guide-invite-code.html">초대코드 10억 토큰</a></li>
         <li><a href="guide-how-to-use.html">첫 세팅·활용법</a></li>
