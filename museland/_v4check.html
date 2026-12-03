@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>museland v4 check</title>
+<style>
+  html,body{margin:0;height:100%;background:#0f1512;display:flex;align-items:center;justify-content:center}
+  iframe{display:block;border:0}
+</style></head>
+<body>
+<iframe id="f" title="museland"></iframe>
+<script>
+window.__ERR = [];
+var p = new URLSearchParams(location.search);
+var w = Math.min(parseInt(p.get('w')||'1280',10)||1280, 1900);
+var h = Math.min(parseInt(p.get('h')||'800',10)||800, 2000);
+var f = document.getElementById('f');
+f.style.width = w+'px'; f.style.height = h+'px';
+f.src = './index.html?embed='+w+'x'+h+'&r='+Date.now();
+f.addEventListener('load', function(){
+  try{
+    var win = f.contentWindow;
+    win.addEventListener('error', function(e){ window.__ERR.push('err:'+(e.message||e)); });
+    var ce = win.console.error;
+    win.console.error = function(){ window.__ERR.push('console:'+[].join.call(arguments,' ')); ce.apply(win.console, arguments); };
+  }catch(e){ window.__ERR.push('hookfail:'+e.message); }
+});
+</script>
+</body></html>
