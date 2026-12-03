@@ -585,8 +585,10 @@ function update(dt){
     if(t - p.seen > 8000) peers.delete(id);
   }
 
-  // 상태 전송
-  if(connected && t - lastPublish > 1000/SEND_HZ){
+  // 상태 전송 (사람이 많거나 탭이 가려지면 횹수를 줄임)
+  const peerCount = peers.size;
+  const hz = document.hidden ? 0.5 : (peerCount > 8 ? 3 : SEND_HZ);
+  if(connected && t - lastPublish > 1000/hz){
     lastPublish = t;
     publish({t:"s", id:me.id, n:me.name, x:Math.round(me.x), y:Math.round(me.y), d:me.dir, m:me.moving?1:0});
   }
