@@ -393,6 +393,7 @@ sessionStorage.setItem("ml_pid", me.id);
 
 const peers = new Map();     // id -> {x,y,tx,ty,name,dir,moving,hue,desk,chair,seen,bubble}
 const bubbles = new Map();   // id -> {text, until}
+const helloSeen = new Set(); // 입장 알림 중복 방지
 const faces = new Map();     // id -> {url, img, ready}  (다른 사람 얼굴 캐시)
 let myFace = null;           // 내 얼굴 이미지 레코드
 let chatLog = [];          // 채팅 기록(최대 80)
@@ -1902,11 +1903,15 @@ function handle(m){
   }
   if(m.t === "bye"){
     const gone = peers.get(m.id);
-    peers.delete(m.id); faces.delete(m.id);
+    peers.delete(m.id); faces.delete(m.id); helloSeen.delete(m.id);
     if(gone) addLog({kind:"notice", ts:Date.now(), text:gone.name + " 님이 나갔어요"});
     return;
   }
   if(m.t === "hello"){
+    if(!helloSeen.has(m.id)){
+      helloSeen.add(m.id);
+      addLog({kind:"notice", ts:Date.now(), text:(cleanName(m.n) || "친구") + " 님이 들어왔어요"});
+    }
     publish({t:"hi", id:me.id, n:me.name, h:me.hue, sit: me.sit?1:0,
       fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
       fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null});
@@ -1920,7 +1925,10 @@ function handle(m){
     applyFurniture(m.id, m.fd, m.fc);
     const pp = peers.get(m.id);
     if(pp && m.sit != null) pp.sit = m.sit?1:0;
-    if(fresh) addLog({kind:"notice", ts:Date.now(), text:(pp?pp.name:"친구") + " 님이 들어왔어요"});
+    if(fresh && !helloSeen.has(m.id)){
+      helloSeen.add(m.id);
+      addLog({kind:"notice", ts:Date.now(), text:(pp?pp.name:"친구") + " 님이 들어왔어요"});
+    }
     if(me.faceImg) setTimeout(()=>sendFace(true), 600);   // 새로 온 사람에게 내 얼굴
     return;
   }
