@@ -727,6 +727,12 @@ function seatList(){
   return a;
 }
 function seatFootY(seat){ return seat.y - (seat.bench ? 16 : 18); }
+function benchUnder(x, y){
+  for(const b of [OBJ.bench, OBJ.bench2]){
+    if(Math.abs(x - b.x) < 60 && Math.abs(y - (b.y - 16)) < 26) return b;
+  }
+  return null;
+}
 function nearestSeat(maxD){
   const lim = maxD || 96;
   let best = null, bd = 1e9;
@@ -1214,14 +1220,19 @@ function drawFountain(x,y,t){
   ctx.restore();
 }
 
-function drawBench(x,y){
+function drawBenchSlats(x,y){
   ctx.save(); ctx.translate(x,y);
-  softShadow(50, 13, .42);
   ctx.fillStyle="#6d5a42"; roundRect(ctx,-44,-26,88,10,4); ctx.fill();
   roundRect(ctx,-44,-8,88,10,4); ctx.fill();
   ctx.fillStyle="rgba(226,196,150,.16)"; roundRect(ctx,-44,-26,88,3,2); ctx.fill();
   ctx.fillStyle="#4a3f30"; ctx.fillRect(-38,-6,6,14); ctx.fillRect(32,-6,6,14);
   ctx.restore();
+}
+function drawBench(x,y){
+  ctx.save(); ctx.translate(x,y);
+  softShadow(50, 13, .42);
+  ctx.restore();
+  drawBenchSlats(x,y);
 }
 
 function drawTent(x,y){
@@ -1747,6 +1758,10 @@ function render(t){
         seed:(id.charCodeAt(0)||0)%7, face: faces.get(id)
       });
       if(p.sit && p.chair) drawWoodChairFront(p.chair.x, p.chair.y, 1.12);
+      if(p.sit && !p.chair){
+        const bb = benchUnder(p.x, p.y);
+        if(bb) drawBenchSlats(bb.x, bb.y);
+      }
       const b = bubbles.get(id);
       if(b && b.until > performance.now()) drawBubble(p.x, p.y - CHAR_H - 32, b.text);
     }});
@@ -1761,6 +1776,7 @@ function render(t){
       t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0, face: myFace, sit: me.sit
     });
     if(me.sit && me._seat && !me._seat.bench) drawWoodChairFront(me._seat.x, me._seat.y, 1.12);
+    if(me.sit && me._seat && me._seat.bench) drawBenchSlats(me._seat.x, me._seat.y);
     const b = bubbles.get("me");
     if(b && b.until > performance.now()) drawBubble(me.x, me.y - CHAR_H - 32, b.text);
   }});
