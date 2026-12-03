@@ -277,18 +277,18 @@ const PATH = (()=>{
 /* 바닥 디테일(한 번만 계산) */
 const MOSS = (()=>{
   const a=[];
-  for(let i=0;i<70;i++){
+  for(let i=0;i<90;i++){
     a.push({x: ha(i*1.7)*WORLD.w, y: ha(i*3.1)*WORLD.h,
-            rx: 90+ha(i*5.3)*180, ry: 55+ha(i*7.9)*120,
-            r: ha(i*11.3)*Math.PI, al: .05+ha(i*13.7)*.10});
+            rx: 55+ha(i*5.3)*110, ry: 34+ha(i*7.9)*70,
+            r: ha(i*11.3)*Math.PI, al: .018+ha(i*13.7)*.045});
   }
   return a;
 })();
 const TUFTS = (()=>{
   const a=[];
-  for(let i=0;i<520;i++){
+  for(let i=0;i<700;i++){
     a.push({x: ha(i*2.3+7)*WORLD.w, y: ha(i*4.7+3)*WORLD.h,
-            h: 6+ha(i*6.1)*10, w: 3+ha(i*8.3)*3, al:.10+ha(i*9.7)*.16,
+            h: 4+ha(i*6.1)*6, w: 2+ha(i*8.3)*2, al:.05+ha(i*9.7)*.07,
             ph: ha(i*12.1)*6.28});
   }
   return a;
@@ -373,10 +373,10 @@ function drawGround(t){
     ctx.beginPath(); ctx.ellipse(m.x,m.y,m.rx*0.62,m.ry*0.62,m.r,0,7); ctx.fill();
   });
 
-  // 풀포기
-  ctx.strokeStyle = "#5f8168"; ctx.lineWidth = 1.6; ctx.lineCap="round";
+  // 풀포기 (작은 점묘)
+  ctx.strokeStyle = "#6b8f74"; ctx.lineWidth = 1.4; ctx.lineCap="round";
   TUFTS.forEach(f=>{
-    const w = Math.sin(t*0.0009 + f.ph)*1.2;
+    const w = Math.sin(t*0.0009 + f.ph)*0.8;
     ctx.globalAlpha = f.al;
     ctx.beginPath();
     ctx.moveTo(f.x, f.y);
@@ -515,10 +515,10 @@ function drawMat(x,y){
   ctx.save(); ctx.translate(x,y);
   softShadow(60, 16, .40);
   const g = ctx.createLinearGradient(0,-30,0,28);
-  g.addColorStop(0,"#8d6b62"); g.addColorStop(1,"#6d5049");
+  g.addColorStop(0,"#7a5c55"); g.addColorStop(1,"#5b443e");
   ctx.fillStyle=g;
   ctx.beginPath(); ctx.moveTo(-52,-26); ctx.lineTo(52,-26); ctx.lineTo(62,26); ctx.lineTo(-62,26); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle="rgba(240,214,190,.22)"; ctx.lineWidth=1.6;
+  ctx.strokeStyle="rgba(226,198,178,.14)"; ctx.lineWidth=1.4;
   for(let i=-2;i<=2;i++){ ctx.beginPath(); ctx.moveTo(i*20,-26); ctx.lineTo(i*24,26); ctx.stroke(); }
   for(const ry of [-14,0,14]){ ctx.beginPath(); ctx.moveTo(-56,ry); ctx.lineTo(56,ry); ctx.stroke(); }
   ctx.fillStyle="#a9855f"; roundRect(ctx,-13,-46,26,20,7); ctx.fill();
@@ -673,6 +673,14 @@ function drawBuddy(cx, cy, idx, opt){
   const k = 1 - Math.min(bob/(H*0.55), .22);
   ctx.scale(k, k);
   softShadow(H*0.30, H*0.085, .52);
+  ctx.restore();
+
+  /* 은은한 따뜻한 빛무리 — 어두운 배경에서 포근하게 떠 보이도록 */
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = 0.07 + (moving ? 0.02 : 0);
+  const gr = H*0.62;
+  ctx.drawImage(GLOW, cx-gr, cy-H*0.55-gr, gr*2, gr*2);
   ctx.restore();
 
   /* 스프라이트 */
