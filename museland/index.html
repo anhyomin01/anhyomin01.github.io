@@ -154,6 +154,85 @@
   }
   .card button.go:active{transform:translateY(2px); box-shadow:0 4px 0 #8a6236}
   .card .fineprint{margin-top:12px; font-size:10.5px; color:#82907f; line-height:1.6}
+  /* ---------- v5: 앉기 버튼 ---------- */
+  #sitBtn{
+    position:absolute; left:12px; bottom:12px; z-index:14; display:none; align-items:center; gap:6px;
+    border:1px solid #4d5f52; background:linear-gradient(180deg,#38473d,#232e28); color:#ffe0b2;
+    font-family:inherit; font-size:13px; font-weight:800; letter-spacing:-.2px;
+    padding:10px 15px; border-radius:14px; cursor:pointer;
+    box-shadow:0 8px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(210,230,210,.10);
+    animation:pop .18s ease-out;
+  }
+  #sitBtn.show{display:inline-flex}
+  #sitBtn:active{transform:scale(.94)}
+
+  /* ---------- v5: 채팅 기록 ---------- */
+  .hudbtn .badge{
+    position:absolute; right:-4px; top:-4px; min-width:17px; height:17px; border-radius:9px;
+    background:#e0aa64; color:#22180e; font-size:10px; font-weight:800; line-height:17px;
+    padding:0 4px; display:none; box-shadow:0 0 0 2px #232e28; text-align:center;
+  }
+  .hudbtn .badge.on{display:block}
+  #chatPanel{
+    position:absolute; top:160px; right:10px; width:254px; max-width:calc(100% - 20px);
+    max-height:220px; z-index:15; display:none; flex-direction:column;
+    background:rgba(22,30,25,.87); border:1px solid #46564b; border-radius:18px; overflow:hidden;
+    box-shadow:0 18px 40px rgba(3,8,6,.6), inset 0 1px 0 rgba(150,180,155,.12);
+    backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);
+  }
+  #chatPanel.show{display:flex; animation:pop .16s ease-out}
+  #chatPanel .phead{margin:0; padding:9px 8px 7px 12px; border-bottom:1px solid #36443a}
+  #chatList{
+    flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin;
+    padding:7px 10px 9px; display:flex; flex-direction:column; gap:5px;
+  }
+  .cmsg{font-size:12px; line-height:1.45; color:#e9dfcd; word-break:break-word}
+  .cmsg .cn{font-weight:800; color:#f2c68f; margin-right:4px}
+  .cmsg.me .cn{color:#9fd6b0}
+  .cmsg .ct{font-size:10px; color:#7f8f83; margin-right:4px}
+  .cmsg.notice{font-size:11px; color:#87978b; opacity:.7}
+  .cempty{font-size:11.5px; color:#7f8f83; text-align:center; padding:16px 0}
+
+  /* ---------- v5: 얼굴 크롭 ---------- */
+  #crop{
+    position:absolute; inset:0; z-index:40; display:none; align-items:center; justify-content:center;
+    background:rgba(8,13,10,.85); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); padding:16px;
+  }
+  #crop.show{display:flex}
+  .cropcard{
+    width:100%; max-width:336px; background:linear-gradient(180deg,#313d36,#28332d);
+    border:1px solid #45564b; border-radius:22px; padding:14px 14px 16px; text-align:center;
+    box-shadow:0 20px 50px rgba(3,8,6,.72), inset 0 1px 0 rgba(150,180,155,.12);
+  }
+  .cropcard .phead{margin-bottom:10px}
+  #cropCanvas{
+    width:100%; max-width:286px; aspect-ratio:1/1; display:block; margin:0 auto;
+    border-radius:16px; background:#161e1a; touch-action:none; cursor:grab;
+    box-shadow:inset 0 0 0 1px rgba(120,150,128,.18);
+  }
+  #cropCanvas:active{cursor:grabbing}
+  .cropzoom{display:flex; align-items:center; gap:9px; margin:12px 2px 2px; color:#9fb0a2; font-size:11px; font-weight:700}
+  .cropzoom span{flex:0 0 auto}
+  #cropZoom{flex:1; min-width:0; accent-color:#d9a462; height:20px}
+  .cropbtns{display:flex; gap:8px; margin-top:10px}
+  .cropbtns .mini{padding:10px 14px; flex:0 0 auto}
+  .cropgo{
+    flex:1; border:0; border-radius:12px; padding:11px 12px; font-family:inherit; font-size:13px; font-weight:800;
+    background:linear-gradient(180deg,#dca967,#bd8649); color:#22180e; box-shadow:0 3px 0 #8a6236; cursor:pointer;
+  }
+  .cropgo:active{transform:translateY(1px); box-shadow:0 2px 0 #8a6236}
+  .capline{margin:9px 0 0; font-size:10.5px; color:#82907f; line-height:1.5}
+
+  /* ---------- v5: 방 나누기 ---------- */
+  .card .roombox{margin-top:11px; text-align:left}
+  .card input.room{padding:11px 12px; font-size:12.5px; text-align:left; border-radius:12px}
+  .card .roomlink{
+    margin-top:7px; width:100%; border:1px solid #3d4c42; background:#26312b; color:#b7c5b9;
+    border-radius:11px; padding:9px; font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer;
+  }
+  .card .roomlink:active{transform:translateY(1px)}
+  #roomTag{font-size:10.5px; color:#f2c68f; font-weight:700}
+
   .toast{
     position:absolute; left:50%; bottom:76px; transform:translateX(-50%);
     background:rgba(12,18,15,.92); color:#f0e7d7; border:1px solid #3a473e;
@@ -167,19 +246,21 @@
 <div id="app">
   <header>
     <div class="brand">🧸 뮤즈랜드<small>Muse Land</small></div>
-    <div class="status"><span id="dot"></span><span id="statusText">연결 중…</span><span id="people"></span><span id="lat"></span></div>
+    <div class="status"><span id="dot"></span><span id="statusText">연결 중…</span><span id="people"></span><span id="roomTag"></span><span id="lat"></span></div>
   </header>
 
   <div id="stage">
     <canvas id="world"></canvas>
     <div id="hint">끌어서 걷기 · 🎒 가방에서 가구 펼치기</div>
     <div class="hud">
+      <button class="hudbtn" id="btnChat" aria-label="채팅 기록" title="채팅 기록">💬<span class="badge" id="chatBadge">0</span></button>
       <button class="hudbtn" id="btnBag" aria-label="가방" title="가방">🎒<span class="pip" id="bagPip"></span></button>
       <button class="hudbtn" id="btnStyle" aria-label="캐릭터 꾸미기" title="캐릭터 꾸미기">🎨</button>
     </div>
 
     <div class="panel" id="bagPanel">
       <div class="phead"><span>🎒 가방</span><button class="pclose" data-close="bagPanel" aria-label="닫기">✕</button></div>
+      <button class="item" id="itemSet"><span class="ic">🪵</span>책상·의자 세트<span class="st">펴고 앉기</span></button>
       <button class="item" id="itemChair" data-item="chair"><span class="ic">🪑</span>나무의자<span class="st">펼치기</span></button>
       <button class="item" id="itemDesk" data-item="desk"><span class="ic">🪵</span>나무책상<span class="st">펼치기</span></button>
       <button class="item all" id="itemAll"><span class="ic">🧺</span>모두 접기</button>
@@ -197,6 +278,13 @@
         </div>
       </div>
     </div>
+
+    <div class="panel" id="chatPanel">
+      <div class="phead"><span>💬 채팅 기록</span><button class="pclose" data-close="chatPanel" aria-label="닫기">✕</button></div>
+      <div id="chatList"></div>
+    </div>
+
+    <button id="sitBtn" type="button">🪑 앉기</button>
 
     <div class="toast" id="toast"></div>
   </div>
@@ -223,6 +311,10 @@
           </div>
         </div>
       </div>
+      <div class="roombox">
+        <input id="roomName" class="room" maxlength="20" placeholder="방 이름 (선택 · 팀원끼리는 같은 이름)" autocomplete="off">
+        <button class="roomlink" id="roomCopy" type="button">🔗 방 링크 복사</button>
+      </div>
       <button class="go" id="enter">놀이터 들어가기</button>
       <div class="fineprint">닉네임만 받아요 · 얼굴 사진을 넣으면 같이 노는 사람 화면에도 보여요</div>
     </div>
@@ -230,6 +322,19 @@
 </div>
 
 <input type="file" id="faceFile" accept="image/*" hidden>
+
+<div id="crop" role="dialog" aria-label="얼굴 사진 맞추기">
+  <div class="cropcard">
+    <div class="phead"><span>📷 얼굴 사진 맞추기</span><button class="pclose" id="cropX" aria-label="닫기">✕</button></div>
+    <canvas id="cropCanvas" width="286" height="286"></canvas>
+    <div class="cropzoom"><span>🔍 크기</span><input type="range" id="cropZoom" min="1" max="3.4" step="0.01" value="1"></div>
+    <div class="cropbtns">
+      <button class="mini ghost" id="cropCancel" type="button">취소</button>
+      <button class="cropgo" id="cropApply" type="button">적용하기</button>
+    </div>
+    <p class="capline">사진을 끌어서 옮기고, 원 안에 얼굴을 맞춰주세요</p>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
 <script>
@@ -240,8 +345,18 @@
 (function(){
 "use strict";
 
-const ROOM = "museland-main-7fq2xk9d";
-const TOPIC = "museland/v1/" + ROOM;
+/* ---------- 방(팀) 나누기 ---------- */
+const DEFAULT_ROOM = "museland-main-7fq2xk9d";
+const ROOM_NAME = (new URLSearchParams(location.search).get("room") || "").trim().slice(0, 20);
+function roomTopicFor(name){
+  const s = String(name || "").trim();
+  if(!s) return "museland/v1/" + DEFAULT_ROOM;      // 기존 기본방 100% 호환
+  let h = 0x811c9dc5;                                // FNV-1a → ASCII 토픽
+  for(const ch of s){ h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return "museland/v1/room-" + h.toString(36);
+}
+let ROOM_NOW = ROOM_NAME;
+let TOPIC = roomTopicFor(ROOM_NOW);
 const BROKERS = [
   "wss://broker.emqx.io:8084/mqtt",
   "wss://broker.hivemq.com:8884/mqtt"
@@ -271,6 +386,7 @@ let me = {
   hue: clamp(parseInt(localStorage.getItem("ml_hue")||"0",10)||0, 0, 4),
   faceImg: null,
   desk: null, chair: null,      // {x,y} | null — 내가 펼친 가구
+  sit: 0, _seat: null,          // 앉은 상태 · 앉은 자리 {x,y,bench}
   joined:false
 };
 sessionStorage.setItem("ml_pid", me.id);
@@ -279,7 +395,8 @@ const peers = new Map();     // id -> {x,y,tx,ty,name,dir,moving,hue,desk,chair,
 const bubbles = new Map();   // id -> {text, until}
 const faces = new Map();     // id -> {url, img, ready}  (다른 사람 얼굴 캐시)
 let myFace = null;           // 내 얼굴 이미지 레코드
-let chatLines = [];
+let chatLog = [];          // 채팅 기록(최대 80)
+let chatUnread = 0;
 let connected = false, brokerIdx = 0, client = null, latency = null;
 let camera = {x: me.x, y: me.y};
 let lastState = 0, lastPublish = 0, lastChat = 0, lastFaceSent = 0;
@@ -377,19 +494,43 @@ function encodeFace(img){
   }
   return best;
 }
+/* 사진을 고르면 바로 저장하지 않고 원형 얼굴 크롭 모달로 넘긴다 */
 function processFaceFile(file){
   if(!file) return;
   if(!/^image\//.test(file.type||"")){ toast("사진 파일을 골라주세요"); return; }
-  if(file.size > 15*1024*1024){ toast("사진이 너무 커요 (15MB 이하)"); return; }
+  if(file.size > 20*1024*1024){ toast("사진이 너무 커요 (20MB 이하)"); return; }
+  openCrop(file);
+}
+
+/* ---------- 원형 얼굴 크롭 모달 (드래그 + 줌) ---------- */
+const cropEl = document.getElementById("crop");
+const cropCanvas = document.getElementById("cropCanvas");
+const cropCtx = cropCanvas.getContext("2d");
+const cropZoomEl = document.getElementById("cropZoom");
+const CROP_S = 286;            // 캔버스 좌표 기준 한 변
+const CROP_R = CROP_S * 0.415;  // 가이드 원 반지름
+let cropState = null;
+let cropDrag = null;
+
+function sizeCropCanvas(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  cropCanvas.width = Math.round(CROP_S*dpr);
+  cropCanvas.height = Math.round(CROP_S*dpr);
+  cropCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function openCrop(file){
   const fr = new FileReader();
   fr.onload = ()=>{
     const im = new Image();
     im.onload = ()=>{
-      const url = encodeFace(im);
-      if(!url){ toast("사진을 변환하지 못했어요"); return; }
-      setMyFace(url);
-      sendFace(true);
-      toast("얼굴을 내 사진으로 바꿨어요");
+      const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+      if(!iw || !ih){ toast("사진을 읽을 수 없어요"); return; }
+      cropState = {img:im, iw, ih, zoom:1, ox:0, oy:-CROP_R*0.06, base:(CROP_R*2)/Math.min(iw,ih)};
+      cropZoomEl.value = "1";
+      sizeCropCanvas();
+      clampCrop(); cropDraw();
+      cropEl.classList.add("show");
+      hideHint();
     };
     im.onerror = ()=> toast("사진을 읽을 수 없어요");
     im.src = String(fr.result);
@@ -397,6 +538,112 @@ function processFaceFile(file){
   fr.onerror = ()=> toast("사진을 읽을 수 없어요");
   fr.readAsDataURL(file);
 }
+function clampCrop(){
+  if(!cropState) return;
+  const s = cropState.base*cropState.zoom;
+  const mx = Math.max(0, (cropState.iw*s)/2 - CROP_R);
+  const my = Math.max(0, (cropState.ih*s)/2 - CROP_R);
+  cropState.ox = clamp(cropState.ox, -mx, mx);
+  cropState.oy = clamp(cropState.oy, -my, my);
+}
+function cropDraw(){
+  if(!cropState) return;
+  const S = CROP_S, R = CROP_R;
+  cropCtx.clearRect(0,0,S,S);
+  cropCtx.fillStyle = "#161e1a";
+  cropCtx.fillRect(0,0,S,S);
+  const s = cropState.base*cropState.zoom;
+  const dw = cropState.iw*s, dh = cropState.ih*s;
+  const dx = S/2 + cropState.ox - dw/2, dy = S/2 + cropState.oy - dh/2;
+  cropCtx.imageSmoothingEnabled = true; cropCtx.imageSmoothingQuality = "high";
+  // 사진 → 바깥 어둡게 → 원 안만 다시 밝게
+  cropCtx.drawImage(cropState.img, dx, dy, dw, dh);
+  cropCtx.fillStyle = "rgba(9,14,11,.70)";
+  cropCtx.fillRect(0,0,S,S);
+  cropCtx.save();
+  cropCtx.beginPath(); cropCtx.arc(S/2,S/2,R,0,7); cropCtx.clip();
+  cropCtx.drawImage(cropState.img, dx, dy, dw, dh);
+  cropCtx.restore();
+  // 가이드 원 + 얼굴 위치 십자선
+  cropCtx.strokeStyle = "rgba(255,224,178,.92)"; cropCtx.lineWidth = 2.4;
+  cropCtx.beginPath(); cropCtx.arc(S/2,S/2,R,0,7); cropCtx.stroke();
+  cropCtx.strokeStyle = "rgba(255,238,206,.20)"; cropCtx.lineWidth = 1;
+  cropCtx.beginPath();
+  cropCtx.moveTo(S/2-R*0.5,S/2); cropCtx.lineTo(S/2+R*0.5,S/2);
+  cropCtx.moveTo(S/2,S/2-R*0.5); cropCtx.lineTo(S/2,S/2+R*0.5);
+  cropCtx.stroke();
+}
+function closeCrop(){
+  cropEl.classList.remove("show");
+  cropState = null; cropDrag = null;
+}
+function applyCrop(){
+  if(!cropState){ closeCrop(); return; }
+  const R = CROP_R, s = cropState.base*cropState.zoom;
+  const srcX = cropState.iw/2 - (cropState.ox + R)/s;
+  const srcY = cropState.ih/2 - (cropState.oy + R)/s;
+  const srcW = (2*R)/s;
+  const out = document.createElement("canvas");
+  out.width = out.height = 64;
+  const g = out.getContext("2d");
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  g.drawImage(cropState.img, srcX, srcY, srcW, srcW, 0, 0, 64, 64);
+  g.globalCompositeOperation = "destination-in";
+  g.beginPath(); g.arc(32,32,32,0,7); g.fill();
+  g.globalCompositeOperation = "source-over";
+  let best = "";
+  for(const type of ["image/webp","image/jpeg"]){
+    for(let q=0.82; q>=0.30; q-=0.08){
+      const url = out.toDataURL(type, q);
+      if(!best) best = url;
+      if(url.length <= FACE_MAXLEN){ best = url; break; }
+    }
+    if(best && best.length <= FACE_MAXLEN) break;
+  }
+  setMyFace(best);
+  sendFace(true);
+  closeCrop();
+  toast("얼굴 사진을 맞춰 넣었어요");
+}
+function cropPointerPos(e){
+  const r = cropCanvas.getBoundingClientRect();
+  const k = CROP_S / (r.width || CROP_S);
+  return {x:(e.clientX - r.left)*k, y:(e.clientY - r.top)*k};
+}
+cropCanvas.addEventListener("pointerdown", e=>{
+  if(!cropState) return;
+  e.preventDefault();
+  try{ cropCanvas.setPointerCapture(e.pointerId); }catch(_){}
+  cropDrag = {cx:e.clientX, cy:e.clientY, ox:cropState.ox, oy:cropState.oy};
+});
+cropCanvas.addEventListener("pointermove", e=>{
+  if(!cropDrag || !cropState) return;
+  e.preventDefault();
+  const r = cropCanvas.getBoundingClientRect();
+  const k = CROP_S / (r.width || CROP_S);
+  cropState.ox = cropDrag.ox + (e.clientX - cropDrag.cx)*k;
+  cropState.oy = cropDrag.oy + (e.clientY - cropDrag.cy)*k;
+  clampCrop(); cropDraw();
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>
+  cropCanvas.addEventListener(ev, ()=>{ cropDrag = null; })
+);
+cropCanvas.addEventListener("wheel", e=>{
+  if(!cropState) return;
+  e.preventDefault();
+  const next = clamp(cropState.zoom * (e.deltaY > 0 ? 0.94 : 1.06), 1, 3.4);
+  cropState.zoom = next; cropZoomEl.value = String(next);
+  clampCrop(); cropDraw();
+}, {passive:false});
+cropZoomEl.addEventListener("input", ()=>{
+  if(!cropState) return;
+  cropState.zoom = clamp(parseFloat(cropZoomEl.value)||1, 1, 3.4);
+  clampCrop(); cropDraw();
+});
+document.getElementById("cropApply").addEventListener("click", applyCrop);
+document.getElementById("cropCancel").addEventListener("click", closeCrop);
+document.getElementById("cropX").addEventListener("click", closeCrop);
+cropEl.addEventListener("pointerdown", e=>{ if(e.target === cropEl) closeCrop(); });
 
 /* ---------- 가방 · 가구 ---------- */
 function syncFurnitureUI(){
@@ -409,6 +656,11 @@ function syncFurnitureUI(){
 function placeFurniture(kind){
   const dir = me.dir || 1;
   const baseY = clamp(me.y + 34, 90, WORLD.h - 30);
+  if(kind !== "chair" && kind !== "desk" && kind !== "all") return;
+  // 내가 앉은 의자를 걷으면 먼저 일어난다
+  if(me.sit && me._seat && ((me.chair && me._seat.x === me.chair.x && me._seat.y === me.chair.y) || kind === "all")){
+    standUp();
+  }
   if(kind === "chair"){
     if(me.chair){ me.chair = null; }
     else {
@@ -436,6 +688,104 @@ function placeFurniture(kind){
             : kind === "chair" ? (me.chair ? "나무의자를 펼쳤어요" : "나무의자를 접었어요")
             : (me.desk ? "나무책상을 펼쳤어요" : "나무책상을 접었어요");
   toast(msg);
+}
+
+/* ---------- 책상·의자 세트 · 의자에 앉기 ---------- */
+const sitBtn = document.getElementById("sitBtn");
+const SET_CHAIR_GAP = 62;      // 세트: 의자는 책상 바로 뒤(위쪽)에 맞물린다
+
+function placeSet(){
+  if(me.desk && me.chair){            // 세트가 펼쳐져 있으면 접기
+    if(me.sit) standUp();
+    me.desk = null; me.chair = null;
+    syncFurnitureUI(); publishState();
+    toast("책상·의자 세트를 접었어요");
+    return;
+  }
+  const dir = me.dir || 1;
+  const dx = Math.round(clamp(me.x + 52*dir, 110, WORLD.w - 110));
+  const dy = Math.round(clamp(me.y - 4, 130, WORLD.h - 40));
+  me.desk  = {x:dx, y:dy};
+  me.chair = {x:dx, y:dy - SET_CHAIR_GAP};
+  me._deskAt = performance.now(); me._chairAt = performance.now();
+  syncFurnitureUI(); publishState();
+  sitAt({x:dx, y:dy - SET_CHAIR_GAP});
+  toast("책상·의자 세트를 펼치고 앉았어요");
+}
+
+function seatList(){
+  const a = [];
+  if(me.chair) a.push({x:me.chair.x, y:me.chair.y});
+  for(const p of peers.values()){
+    if(p.chair) a.push({x:p.chair.x, y:p.chair.y, peer:true});
+  }
+  if(typeof OBJ !== "undefined"){
+    a.push({x:OBJ.bench.x,  y:OBJ.bench.y,  bench:true});
+    a.push({x:OBJ.bench2.x, y:OBJ.bench2.y, bench:true});
+  }
+  return a;
+}
+function seatFootY(seat){ return seat.y - (seat.bench ? 16 : 18); }
+function nearestSeat(maxD){
+  const lim = maxD || 96;
+  let best = null, bd = 1e9;
+  for(const s of seatList()){
+    const d = Math.hypot(me.x - s.x, me.y - seatFootY(s));
+    if(d < bd){ bd = d; best = s; }
+  }
+  return bd <= lim ? best : null;
+}
+function sitAt(seat){
+  if(!seat) return;
+  me.sit = 1;
+  me._seat = {x:seat.x, y:seat.y, bench:!!seat.bench};
+  me.x = seat.x;
+  me.y = seatFootY(seat);
+  me.moving = false;
+  pointer.active = false;
+  syncSitUI();
+  publishState();
+}
+function standUp(){
+  if(!me.sit) return;
+  const s = me._seat;
+  me.sit = 0; me._seat = null;
+  if(s){
+    let tx = s.x, ty = s.y + (s.bench ? 34 : 22);
+    // 내 책상·의자 세트면 책상 옆으로 비켜 서서 세트가 보이게
+    if(me.desk && Math.abs(me.desk.x - s.x) < 4){
+      const dir = me.dir || 1;
+      tx = s.x + 92*dir;
+      ty = s.y + 40;
+    }
+    me.x = clamp(tx, 40, WORLD.w - 40);
+    me.y = clamp(ty, 60, WORLD.h - 30);
+  }
+  syncSitUI();
+  publishState();
+}
+function toggleSit(){
+  if(me.sit){ standUp(); toast("일어났어요"); return; }
+  const s = nearestSeat(120);
+  if(!s){ toast("의자 근처로 가면 앉을 수 있어요"); return; }
+  sitAt(s);
+  toast(s.bench ? "벤치에 앉았어요" : "의자에 앉았어요");
+}
+function syncSitUI(){
+  if(!sitBtn) return;
+  const can = !!me.sit || !!nearestSeat(96);
+  sitBtn.classList.toggle("show", !!(can && me.joined));
+  sitBtn.textContent = me.sit ? "🧍 일어나기" : "🪑 앉기";
+}
+function chairAtWorld(wx, wy){
+  for(const s of seatList()){
+    if(s.bench){
+      if(Math.abs(wx - s.x) <= 52 && Math.abs(wy - s.y) <= 30) return s;
+    } else if(Math.abs(wx - s.x) <= 38 && wy >= s.y - 84 && wy <= s.y + 8){
+      return s;
+    }
+  }
+  return null;
 }
 
 /* ---------- 3D 스프라이트 ---------- */
@@ -896,7 +1246,7 @@ function woodGrad(y0, y1, a, b, c){
   return g;
 }
 
-function drawWoodChair(x, y, k){
+function drawWoodChairBack(x, y, k){
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
   softShadow(40, 12, .44);
 
@@ -916,15 +1266,12 @@ function drawWoodChair(x, y, k){
   roundRect(ctx,-21,-72,42,4,2); ctx.fill();
   ctx.strokeStyle = "rgba(62,38,20,.38)"; ctx.lineWidth = 1.3;
   for(let i=1;i<=2;i++){ ctx.beginPath(); ctx.moveTo(-21+i*14,-68); ctx.lineTo(-21+i*14,-44); ctx.stroke(); }
+  ctx.restore();
+}
 
-  // 좌판
-  ctx.fillStyle = woodGrad(-42,-24,"#c79865","#ab7c4e","#84592f");
-  roundRect(ctx,-33,-42,66,16,7); ctx.fill();
-  ctx.fillStyle = "rgba(255,230,186,.22)";
-  roundRect(ctx,-33,-42,66,4,2); ctx.fill();
-  // 좌판 앞 두께
-  ctx.fillStyle = "#6d4a2c";
-  roundRect(ctx,-31,-27,62,7,3); ctx.fill();
+/* 좌판·앞다리 — 앉았을 때 캐릭터 앞쪽에 그려 허벅지에 걸치게 */
+function drawWoodChairFront(x, y, k){
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
 
   // 앞쪽 다리
   ctx.fillStyle = woodGrad(-26,0,"#84582f","#6d4a2c","#553a24");
@@ -932,10 +1279,30 @@ function drawWoodChair(x, y, k){
   ctx.fillStyle = "rgba(246,206,152,.16)";
   ctx.fillRect(-28,-24,2,25); ctx.fillRect(21,-24,2,25);
 
+  // 좌판 밑 두께
+  ctx.fillStyle = "#6d4a2c";
+  roundRect(ctx,-31,-27,62,7,3); ctx.fill();
+
+  // 좌판
+  ctx.fillStyle = woodGrad(-42,-24,"#c79865","#ab7c4e","#84592f");
+  roundRect(ctx,-33,-42,66,16,7); ctx.fill();
+  // 방석 (책상과 한 눈에 구분되는 천 색)
+  ctx.fillStyle = "#a87478";
+  roundRect(ctx,-30,-45,60,9,4.5); ctx.fill();
+  ctx.fillStyle = "rgba(255,226,206,.30)";
+  roundRect(ctx,-30,-45,60,3,1.5); ctx.fill();
+  ctx.fillStyle = "rgba(70,36,38,.18)";
+  roundRect(ctx,-30,-38,60,2,1); ctx.fill();
+
   // 나뭇결
   ctx.strokeStyle = "rgba(60,38,20,.20)"; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(-26,-36); ctx.lineTo(24,-37.5); ctx.moveTo(-26,-32); ctx.lineTo(24,-33); ctx.stroke();
   ctx.restore();
+}
+
+function drawWoodChair(x, y, k){
+  drawWoodChairBack(x, y, k);
+  drawWoodChairFront(x, y, k);
 }
 
 function drawWoodDesk(x, y, k, t){
@@ -1110,7 +1477,8 @@ function drawRipples(){
 
 /* 캐릭터 — 3D 스프라이트 */
 function drawBuddy(cx, cy, idx, opt){
-  const t = opt.t, moving = opt.moving, dir = opt.dir||1;
+  const t = opt.t, moving = opt.moving && !opt.sit, dir = opt.dir||1;
+  const sitting = !!opt.sit;
   const seed = opt.seed||0;
   const H = CHAR_H * (opt.scale || 1);
   const img = SPRITES[idx] || SPRITES[0];
@@ -1118,7 +1486,8 @@ function drawBuddy(cx, cy, idx, opt){
   const w = (img && img.ready) ? H * img.width / img.height : H * 0.86;
   const step = Math.sin(t*0.0175 + seed);           // 보폭 위상 (빠릿한 잔걸음)
   const lift = Math.abs(step);
-  const bob = moving
+  const bob = sitting ? 0
+      : moving
       ? lift*bobA
       : (Math.sin(t*0.0014 + seed) + 1) * 0.5 * bobA;
   const y = cy - bob;
@@ -1144,7 +1513,7 @@ function drawBuddy(cx, cy, idx, opt){
     ctx.save();
     ctx.translate(cx, y);
     ctx.scale(dir, 1);
-    const tilt = moving ? step*0.070 : Math.sin(t*0.0014 + seed)*0.010;
+    const tilt = moving ? step*0.070 : (sitting ? 0 : Math.sin(t*0.0014 + seed)*0.010);
     ctx.rotate(tilt);
     if(moving){
       // 발이 닿을 때 살짝 찌그러지는 스쿼시 → 쫀득한 걸음
@@ -1268,6 +1637,9 @@ function update(dt){
   const len = Math.hypot(ix,iy);
   if(len > 0.001){ ix/=len; iy/=len; }
 
+  // 앉은 채로 움직이면 자동으로 일어난다
+  if(me.sit && len > 0.01) standUp();
+
   const nx = me.x + ix*SPEED*dt;
   const ny = me.y + iy*SPEED*dt;
   if(!blocked(nx, me.y)) me.x = clamp(nx, 40, WORLD.w-40);
@@ -1321,6 +1693,9 @@ function update(dt){
   // 인원 표시
   const live = [...peers.values()].filter(p=>performance.now()-p.seen<8000);
   peopleEl.textContent = "· " + (1 + live.length) + "명";
+
+  // 앉기 버튼 상태(가벼운 주기 갱신)
+  if(t - (me._sitUI||0) > 250){ me._sitUI = t; syncSitUI(); }
 }
 
 function blocked(x,y){
@@ -1362,25 +1737,29 @@ function render(t){
 
   for(const [id,p] of peers){
     if(p.desk)  drawables.push({y:p.desk.y,  fn:()=>drawWoodDesk(p.desk.x, p.desk.y, popScale(p._deskAt), t)});
-    if(p.chair) drawables.push({y:p.chair.y, fn:()=>drawWoodChair(p.chair.x, p.chair.y, popScale(p._chairAt))});
+    if(p.chair && !p.sit) drawables.push({y:p.chair.y, fn:()=>drawWoodChair(p.chair.x, p.chair.y, popScale(p._chairAt))});
     drawables.push({y:p.y, fn:()=>{
       const pal = (p.hue||1) % SPRITES.length;
+      if(p.sit && p.chair) drawWoodChairBack(p.chair.x, p.chair.y, 1.12);
       drawBuddy(p.x, p.y, pal, {
-        t, moving:p.moving, dir:p.dir||1, name:p.name, me:false,
+        t, moving:p.moving, dir:p.dir||1, name:p.name, me:false, sit:p.sit,
         seed:(id.charCodeAt(0)||0)%7, face: faces.get(id)
       });
+      if(p.sit && p.chair) drawWoodChairFront(p.chair.x, p.chair.y, 1.12);
       const b = bubbles.get(id);
       if(b && b.until > performance.now()) drawBubble(p.x, p.y - CHAR_H - 32, b.text);
     }});
   }
 
   if(me.desk)  drawables.push({y:me.desk.y,  fn:()=>drawWoodDesk(me.desk.x, me.desk.y, popScale(me._deskAt), t)});
-  if(me.chair) drawables.push({y:me.chair.y, fn:()=>drawWoodChair(me.chair.x, me.chair.y, popScale(me._chairAt))});
+  if(me.chair && !me.sit) drawables.push({y:me.chair.y, fn:()=>drawWoodChair(me.chair.x, me.chair.y, popScale(me._chairAt))});
 
   drawables.push({y:me.y, fn:()=>{
+    if(me.sit && me._seat && !me._seat.bench) drawWoodChairBack(me._seat.x, me._seat.y, 1.12);
     drawBuddy(me.x, me.y, me.hue % SPRITES.length, {
-      t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0, face: myFace
+      t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0, face: myFace, sit: me.sit
     });
+    if(me.sit && me._seat && !me._seat.bench) drawWoodChairFront(me._seat.x, me._seat.y, 1.12);
     const b = bubbles.get("me");
     if(b && b.until > performance.now()) drawBubble(me.x, me.y - CHAR_H - 32, b.text);
   }});
@@ -1422,11 +1801,12 @@ function setStatus(state, text){
 /* ---------- 메시지 ---------- */
 function stateMsg(){
   return {t:"s", id:me.id, n:me.name, x:Math.round(me.x), y:Math.round(me.y), d:me.dir, m:me.moving?1:0, h:me.hue,
+    sit: me.sit?1:0,
     fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
     fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null};
 }
 function helloMsg(){
-  return {t:"hello", id:me.id, n:me.name, h:me.hue,
+  return {t:"hello", id:me.id, n:me.name, h:me.hue, sit: me.sit?1:0,
     fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
     fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null};
 }
@@ -1521,19 +1901,26 @@ function handle(m){
     return;
   }
   if(m.t === "bye"){
-    peers.delete(m.id); faces.delete(m.id); return;
+    const gone = peers.get(m.id);
+    peers.delete(m.id); faces.delete(m.id);
+    if(gone) addLog({kind:"notice", ts:Date.now(), text:gone.name + " 님이 나갔어요"});
+    return;
   }
   if(m.t === "hello"){
-    publish({t:"hi", id:me.id, n:me.name, h:me.hue,
+    publish({t:"hi", id:me.id, n:me.name, h:me.hue, sit: me.sit?1:0,
       fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
       fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null});
     if(me.faceImg) setTimeout(()=>sendFace(true), 350);
     return;
   }
   if(m.t === "hi"){
-    if(!peers.has(m.id)) peers.set(m.id, newPeer(m));
+    const fresh = !peers.has(m.id);
+    if(fresh) peers.set(m.id, newPeer(m));
     if(m.h != null) applyHueToPeer(m.id, m.h);
     applyFurniture(m.id, m.fd, m.fc);
+    const pp = peers.get(m.id);
+    if(pp && m.sit != null) pp.sit = m.sit?1:0;
+    if(fresh) addLog({kind:"notice", ts:Date.now(), text:(pp?pp.name:"친구") + " 님이 들어왔어요"});
     if(me.faceImg) setTimeout(()=>sendFace(true), 600);   // 새로 온 사람에게 내 얼굴
     return;
   }
@@ -1547,7 +1934,9 @@ function handle(m){
   if(m.t === "c"){
     const p = peers.get(m.id) || (peers.set(m.id, newPeer(m)), peers.get(m.id));
     p.name = m.n || p.name; p.seen = performance.now();
-    bubbles.set(m.id, {text:String(m.m).slice(0,80), until: performance.now()+6000});
+    const txt = String(m.m).slice(0,80);
+    bubbles.set(m.id, {text:txt, until: performance.now()+6000});
+    addLog({kind:"chat", ts:Date.now(), name:p.name || "친구", text:txt, mine:false});
     return;
   }
   if(m.t === "s"){
@@ -1555,6 +1944,7 @@ function handle(m){
     if(!p){ p = newPeer(m); peers.set(m.id, p); }
     p.tx = m.x; p.ty = m.y; p.name = m.n || p.name;
     p.dir = m.d || 1; p.seen = performance.now();
+    p.sit = m.sit?1:0;
     if(m.h != null) p.hue = clamp(m.h|0, 0, HUES.length-1);
     applyFurniture(m.id, m.fd, m.fc);
     if(!p.init){ p.x = m.x; p.y = m.y; p.init = true; }
@@ -1576,6 +1966,7 @@ function newPeer(m){
          : ((m.id ? m.id.charCodeAt(0) : 1) % SPRITES.length || 1),
     desk: Array.isArray(m.fd) && m.fd.length===2 ? {x:m.fd[0], y:m.fd[1]} : null,
     chair: Array.isArray(m.fc) && m.fc.length===2 ? {x:m.fc[0], y:m.fc[1]} : null,
+    sit: m.sit ? 1 : 0,
     init:false
   };
 }
@@ -1599,11 +1990,28 @@ function toWorld(clientX, clientY){
   };
 }
 stage.addEventListener("pointerdown", e=>{
-  if(e.target.closest(".hud, .panel, #hint")) return;
+  if(e.target.closest(".hud, .panel, #hint, #sitBtn, #chatPanel")) return;
   closePanels();
-  stage.setPointerCapture(e.pointerId);
   const w = toWorld(e.clientX, e.clientY);
-  pointer.active = true; pointer.down = true; pointer.tx = w.x; pointer.ty = w.y;
+
+  // 의자를 콕 찍으면 앉기 / 일어나기
+  const seat = chairAtWorld(w.x, w.y);
+  if(seat){
+    if(me.sit && me._seat && Math.hypot(me._seat.x - seat.x, me._seat.y - seat.y) < 4){
+      standUp(); toast("일어났어요");
+    } else if(Math.hypot(me.x - seat.x, me.y - seatFootY(seat)) < 320){
+      sitAt(seat); toast(seat.bench ? "벤치에 앉았어요" : "의자에 앉았어요");
+    } else {
+      toast("의자 가까이에서 앉을 수 있어요");
+    }
+    ripples.push({x:seat.x, y:seatFootY(seat), t0:performance.now()});
+    hideHint();
+    return;
+  }
+
+  stage.setPointerCapture(e.pointerId);
+  const w2 = toWorld(e.clientX, e.clientY);
+  pointer.active = true; pointer.down = true; pointer.tx = w2.x; pointer.ty = w2.y;
   ripples.push({x:w.x, y:w.y, t0:performance.now()});
   spawnDust(w.x, w.y, 3);
   hideHint();
@@ -1640,12 +2048,73 @@ function sendChat(){
   const msg = raw.slice(0,60);
   publish({t:"c", id:me.id, n:me.name, m:msg});
   bubbles.set("me", {text:msg, until: performance.now()+6000});
+  addLog({kind:"chat", ts:t, name: me.name || "나", text:msg, mine:true});
   chatInput.value = "";
   hideHint();
 }
 document.getElementById("send").addEventListener("click", sendChat);
 chatInput.addEventListener("keydown", e=>{ if(e.key === "Enter") sendChat(); });
 chatInput.addEventListener("focus", hideHint);
+
+/* ---------- 채팅 기록 (접었다 펴는 전체 채팅창) ---------- */
+const chatPanel = document.getElementById("chatPanel");
+const chatListEl = document.getElementById("chatList");
+const chatBadge = document.getElementById("chatBadge");
+
+function timeStr(ts){
+  const d = new Date(ts || Date.now());
+  return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+}
+function syncBadge(){
+  if(!chatBadge) return;
+  chatBadge.textContent = chatUnread > 9 ? "9+" : String(chatUnread);
+  chatBadge.classList.toggle("on", chatUnread > 0);
+}
+function addLog(entry){
+  chatLog.push(entry);
+  if(chatLog.length > 80) chatLog.splice(0, chatLog.length - 80);   // 최대 80개 보관
+  renderLog();
+  if(entry.kind === "chat" && !entry.mine && !chatPanel.classList.contains("show")){
+    chatUnread = Math.min(99, chatUnread + 1);
+    syncBadge();
+  }
+}
+function renderLog(){
+  if(!chatListEl) return;
+  const atBottom = chatListEl.scrollHeight - chatListEl.scrollTop - chatListEl.clientHeight < 34;
+  chatListEl.innerHTML = "";
+  if(!chatLog.length){
+    const e = document.createElement("div");
+    e.className = "cempty"; e.textContent = "아직 나눈 대화가 없어요";
+    chatListEl.appendChild(e);
+  }
+  for(const it of chatLog){
+    const row = document.createElement("div");
+    if(it.kind === "chat"){
+      row.className = "cmsg" + (it.mine ? " me" : "");
+      const cn = document.createElement("span"); cn.className = "cn"; cn.textContent = it.name;
+      const ct = document.createElement("span"); ct.className = "ct"; ct.textContent = timeStr(it.ts);
+      const tx = document.createElement("span"); tx.textContent = it.text;
+      row.appendChild(cn); row.appendChild(ct); row.appendChild(tx);
+    } else {
+      row.className = "cmsg notice";
+      row.textContent = timeStr(it.ts) + " · " + it.text;
+    }
+    chatListEl.appendChild(row);
+  }
+  if(atBottom || !chatPanel.classList.contains("show")) chatListEl.scrollTop = chatListEl.scrollHeight;
+}
+function toggleChat(open){
+  const willOpen = open == null ? !chatPanel.classList.contains("show") : !!open;
+  if(willOpen){
+    closePanels();
+    chatPanel.classList.add("show");
+    chatUnread = 0; syncBadge();
+    renderLog();
+    chatListEl.scrollTop = chatListEl.scrollHeight;
+  } else chatPanel.classList.remove("show");
+  document.getElementById("btnChat").classList.toggle("on", willOpen);
+}
 
 /* ---------- HUD · 가방 · 꾸미기 ---------- */
 const bagPanel = document.getElementById("bagPanel");
@@ -1660,6 +2129,8 @@ function syncHud(){
 function closePanels(){
   bagPanel.classList.remove("show");
   stylePanel.classList.remove("show");
+  chatPanel.classList.remove("show");
+  document.getElementById("btnChat").classList.remove("on");
   syncHud();
 }
 function togglePanel(p){
@@ -1671,10 +2142,16 @@ function togglePanel(p){
 
 document.getElementById("btnBag").addEventListener("click", ()=> togglePanel(bagPanel));
 document.getElementById("btnStyle").addEventListener("click", ()=> togglePanel(stylePanel));
-document.querySelectorAll(".pclose").forEach(b=> b.addEventListener("click", closePanels));
+document.getElementById("btnChat").addEventListener("click", ()=> toggleChat());
+document.querySelectorAll(".pclose").forEach(b=> b.addEventListener("click", e=>{
+  const target = b.getAttribute("data-close");
+  if(target === "chatPanel") toggleChat(false); else closePanels();
+}));
+document.getElementById("itemSet").addEventListener("click", ()=> placeSet());
 document.getElementById("itemChair").addEventListener("click", ()=> placeFurniture("chair"));
 document.getElementById("itemDesk").addEventListener("click", ()=> placeFurniture("desk"));
 document.getElementById("itemAll").addEventListener("click", ()=> placeFurniture("all"));
+sitBtn.addEventListener("click", toggleSit);
 window.addEventListener("keydown", e=>{ if(e.key === "Escape") closePanels(); });
 
 function buildChips(el){
@@ -1741,6 +2218,17 @@ document.getElementById("enter").addEventListener("click", ()=>{
   if(hasBad(v)){ toast("사용할 수 없는 표현이 있어요"); return; }
   me.name = v;
   localStorage.setItem("ml_nick", v);
+
+  // 방 이름(선택) — 입력했으면 그 방으로, 비어 있으면 기존 기본방 그대로
+  const roomInput = document.getElementById("roomName");
+  const wanted = roomInput ? String(roomInput.value || "").trim().slice(0,20) : "";
+  if(wanted !== ROOM_NOW){
+    setRoom(wanted);
+  }
+  try{ localStorage.setItem("ml_room", ROOM_NOW); }catch(_){}
+  const tag = document.getElementById("roomTag");
+  if(tag) tag.textContent = ROOM_NOW ? "· #" + ROOM_NOW : "";
+
   // 겹치지 않게 조금 떨어진 자리에서 시작
   const ang = Math.random()*Math.PI*2, rad = 70 + Math.random()*90;
   me.x = clamp(WORLD.w*0.5 + Math.cos(ang)*rad, 60, WORLD.w-60);
@@ -1749,12 +2237,40 @@ document.getElementById("enter").addEventListener("click", ()=>{
   document.getElementById("join").style.display = "none";
   me.joined = true;
   connect();
-  syncHud();
+  syncHud(); syncSitUI();
   setTimeout(hideHint, 6000);
 });
 document.getElementById("nick").addEventListener("keydown", e=>{
   if(e.key === "Enter") document.getElementById("enter").click();
 });
+
+/* ---------- 방(팀) 링크 ---------- */
+function setRoom(name){
+  ROOM_NOW = String(name || "").trim().slice(0,20);
+  TOPIC = roomTopicFor(ROOM_NOW);
+  peers.clear(); faces.clear(); bubbles.clear();
+}
+(function initRoomUI(){
+  const box = document.getElementById("roomName");
+  if(box) box.value = ROOM_NAME || "";
+  const copyBtn = document.getElementById("roomCopy");
+  if(copyBtn) copyBtn.addEventListener("click", async ()=>{
+    const name = String(box && box.value || "").trim().slice(0,20);
+    const base = location.origin + location.pathname;
+    const url = name ? base + "?room=" + encodeURIComponent(name) : base;
+    try{
+      await navigator.clipboard.writeText(url);
+      toast(name ? "‘" + name + "’ 방 링크를 복사했어요" : "기본 방 링크를 복사했어요");
+    }catch(_){
+      const ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("방 링크를 복사했어요"); }
+      catch(e2){ toast(url); }
+      ta.remove();
+    }
+  });
+})();
 
 /* 시작 */
 const savedNick = localStorage.getItem("ml_nick");
@@ -1770,11 +2286,12 @@ window.addEventListener("beforeunload", ()=>{
 // 디버그용(검증 시 상태 확인)
 window.MUSELAND = {
   state(){ return {
-    connected, latency,
-    me:{name:me.name,x:Math.round(me.x),y:Math.round(me.y),hue:me.hue,
+    connected, latency, room: ROOM_NOW, topic: TOPIC,
+    me:{name:me.name,x:Math.round(me.x),y:Math.round(me.y),hue:me.hue, sit:me.sit,
+        seat:me._seat ? {x:me._seat.x, y:me._seat.y, bench:!!me._seat.bench} : null,
         face:!!me.faceImg, faceLen:(me.faceImg||"").length,
         desk:me.desk, chair:me.chair},
-    peers:[...peers.entries()].map(([id,p])=>({id, name:p.name, x:Math.round(p.x), y:Math.round(p.y),
+    peers:[...peers.entries()].map(([id,p])=>({id, name:p.name, x:Math.round(p.x), y:Math.round(p.y), sit:p.sit||0,
         hue:p.hue, face:faces.has(id), desk:p.desk||null, chair:p.chair||null,
         age:Math.round(performance.now()-p.seen)}))
   };},
@@ -1784,6 +2301,19 @@ window.MUSELAND = {
   sprites(){ return SPRITES.map(s=>({src:s.src, ready:s.ready, w:s.naturalWidth, h:s.naturalHeight})); },
   hue(i){ setHue(i); },
   place(kind){ placeFurniture(kind); },
+  placeSet(){ placeSet(); },
+  sit(){ toggleSit(); },
+  sitAt(x,y){ sitAt({x,y}); },
+  stand(){ standUp(); },
+  seats(){ return seatList().map(s=>({x:s.x,y:s.y,bench:!!s.bench})); },
+  nearestSeat(r){ const s = nearestSeat(r); return s ? {x:s.x,y:s.y,bench:!!s.bench} : null; },
+  sitBtn(){ return {shown: sitBtn.classList.contains("show"), text: sitBtn.textContent}; },
+  chatLog(){ return chatLog.map(c=>({kind:c.kind, name:c.name||"", text:c.text||"", ts:c.ts})); },
+  chatOpen(v){ if(v === undefined) return chatPanel.classList.contains("show"); toggleChat(v); return chatPanel.classList.contains("show"); },
+  chatUnread(){ return chatUnread; },
+  room(){ return ROOM_NOW; },
+  cropOpen(){ return cropEl.classList.contains("show"); },
+  msg(m){ handle(m); },
   clearFurniture(){ placeFurniture("all"); },
   setFaceUrl(u){ setMyFace(u); sendFace(true); },
   face(){ return me.faceImg; }
