@@ -67,7 +67,7 @@
     background:#e0aa64; box-shadow:0 0 0 2px #232e28; opacity:0; transition:opacity .15s}
   .hudbtn .pip.on{opacity:1}
   .panel{
-    position:absolute; top:108px; right:10px; width:212px; z-index:15; display:none;
+    position:absolute; top:218px; right:10px; width:212px; z-index:15; display:none;
     background:linear-gradient(180deg,#303d35,#242e28); border:1px solid #46564b;
     border-radius:20px; padding:12px 12px 13px;
     box-shadow:0 18px 40px rgba(3,8,6,.6), inset 0 1px 0 rgba(150,180,155,.12);
@@ -131,16 +131,16 @@
   .card{
     width:100%; max-width:360px; max-height:100%; overflow-y:auto;
     background:linear-gradient(180deg,#313d36,#28332d);
-    border:1px solid #3d4b41; border-radius:26px; padding:22px 20px;
+    border:1px solid #3d4b41; border-radius:26px; padding:18px 20px 16px;
     box-shadow:0 18px 44px rgba(3,8,6,.6), inset 0 1px 0 rgba(120,150,128,.16); text-align:center;
     scrollbar-width:thin;
   }
-  .card .pick{margin-top:15px; text-align:left}
-  .card .chips{gap:6px; margin-bottom:10px}
-  .card .chip{aspect-ratio:1/1.25; border-radius:11px}
+  .card .pick{margin-top:12px; text-align:left}
+  .card .chips{gap:7px; margin-bottom:7px}
+  .card .picklabel{margin:0 0 5px}
   .card img.hero{width:118px; height:auto; display:block; margin:0 auto 4px; filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
   .card h1{font-size:20px; margin:2px 0 4px; letter-spacing:-.5px; color:#f8f1e5}
-  .card p.sub{margin:0 0 16px; font-size:12.5px; color:#a7b5a9; line-height:1.6}
+  .card p.sub{margin:0 0 12px; font-size:12.5px; color:#a7b5a9; line-height:1.6}
   .card input{
     width:100%; border:1px solid #3f4d44; background:#2a352f; border-radius:14px;
     padding:13px 14px; font-size:15px; text-align:center; outline:none; font-family:inherit; color:#f3eadc;
@@ -166,6 +166,59 @@
   #sitBtn.show{display:inline-flex}
   #sitBtn:active{transform:scale(.94)}
 
+  /* ---------- v6: 정권찌르기 · 알람 ---------- */
+  #punchBtn{
+    position:absolute; right:12px; bottom:12px; z-index:14; display:none;
+    width:74px; height:74px; border-radius:24px; border:1px solid #7a4f33;
+    background:radial-gradient(120% 120% at 32% 18%, #52351f 0%, #33200f 55%, #241609 100%);
+    color:#ffd9a1; font-family:inherit; padding:0; cursor:pointer;
+    align-items:center; justify-content:center; flex-direction:column; gap:0;
+    box-shadow:0 10px 24px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,170,.16);
+    transition:transform .1s, box-shadow .15s, opacity .15s;
+  }
+  #punchBtn.show{display:flex}
+  #punchBtn .pi{font-size:29px; line-height:1.05; transform:translateY(1px)}
+  #punchBtn .pl{font-size:9.5px; font-weight:800; letter-spacing:.5px; color:#ffcf95; margin-top:1px}
+  #punchBtn:active{transform:scale(.92)}
+  #punchBtn.cool{opacity:.55}
+  #punchBtn.fire{box-shadow:0 0 0 3px rgba(255,150,60,.35), 0 10px 24px rgba(0,0,0,.55)}
+  #hitBadge{
+    position:absolute; right:14px; bottom:94px; z-index:14; display:none;
+    background:rgba(42,18,13,.88); border:1px solid #7d3b2c; color:#ffd0c0;
+    font-size:11px; font-weight:800; padding:5px 9px; border-radius:11px;
+    box-shadow:0 6px 18px rgba(0,0,0,.5); white-space:nowrap;
+  }
+  #hitBadge.show{display:block}
+  #hitBadge.pulse{animation:hitPulse .5s ease-out}
+  @keyframes hitPulse{
+    0%{transform:scale(1)} 30%{transform:scale(1.22); box-shadow:0 0 0 4px rgba(255,110,70,.35)}
+    100%{transform:scale(1)}
+  }
+  #alarmBanner{
+    position:absolute; left:50%; top:10px; z-index:36; transform:translate(-50%,-180%);
+    display:flex; align-items:center; gap:9px; max-width:calc(100% - 24px);
+    padding:11px 16px; border-radius:16px; border:1px solid #ff8a6a;
+    background:linear-gradient(180deg,#c22e22,#8d1a12); color:#fff3ec;
+    font-size:12.5px; font-weight:800; line-height:1.35; text-align:left;
+    box-shadow:0 14px 34px rgba(60,0,0,.55), inset 0 1px 0 rgba(255,200,180,.35);
+    transition:transform .32s cubic-bezier(.2,1.4,.4,1); pointer-events:none;
+  }
+  #alarmBanner.show{transform:translate(-50%,0); animation:alarmPulse .7s ease-in-out infinite alternate}
+  #alarmBanner .aic{font-size:20px; line-height:1}
+  @keyframes alarmPulse{
+    from{box-shadow:0 14px 34px rgba(60,0,0,.55), 0 0 0 0 rgba(255,110,80,.55)}
+    to{box-shadow:0 14px 34px rgba(60,0,0,.55), 0 0 0 9px rgba(255,110,80,0)}
+  }
+  /* ---------- v6: 옷 색 고르기 ---------- */
+  .chips{margin-bottom:9px; gap:7px}
+  .chips .chip{aspect-ratio:1/1; flex:0 0 auto; width:27px; height:27px; border-radius:8px}
+  .card .chips{gap:8px}
+  .card .chips .chip{width:30px; height:30px; border-radius:9px}
+  .panel .picklabel{margin:0 0 6px}
+  .panel .picklabel:not(:first-of-type){margin-top:10px}
+  .charprev{display:block; margin:0 auto 2px; filter:drop-shadow(0 12px 20px rgba(0,0,0,.5))}
+  .note{font-size:10px; color:#8b9b8e; line-height:1.5; margin:9px 0 0; text-align:left}
+
   /* ---------- v5: 채팅 기록 ---------- */
   .hudbtn .badge{
     position:absolute; right:-4px; top:-4px; min-width:17px; height:17px; border-radius:9px;
@@ -174,7 +227,7 @@
   }
   .hudbtn .badge.on{display:block}
   #chatPanel{
-    position:absolute; top:160px; right:10px; width:254px; max-width:calc(100% - 20px);
+    position:absolute; top:218px; right:10px; width:254px; max-width:calc(100% - 20px);
     max-height:220px; z-index:15; display:none; flex-direction:column;
     background:rgba(22,30,25,.87); border:1px solid #46564b; border-radius:18px; overflow:hidden;
     box-shadow:0 18px 40px rgba(3,8,6,.6), inset 0 1px 0 rgba(150,180,155,.12);
@@ -251,11 +304,12 @@
 
   <div id="stage">
     <canvas id="world"></canvas>
-    <div id="hint">끌어서 걷기 · 🎒 가방에서 가구 펼치기</div>
+    <div id="hint">끌어서 걷기 · 👊 정권 · 🎒 가방</div>
     <div class="hud">
       <button class="hudbtn" id="btnChat" aria-label="채팅 기록" title="채팅 기록">💬<span class="badge" id="chatBadge">0</span></button>
       <button class="hudbtn" id="btnBag" aria-label="가방" title="가방">🎒<span class="pip" id="bagPip"></span></button>
       <button class="hudbtn" id="btnStyle" aria-label="캐릭터 꾸미기" title="캐릭터 꾸미기">🎨</button>
+      <button class="hudbtn" id="btnBell" aria-label="알람 알림" title="10방 알람 알림">🔔<span class="pip" id="bellPip"></span></button>
     </div>
 
     <div class="panel" id="bagPanel">
@@ -268,8 +322,14 @@
 
     <div class="panel" id="stylePanel">
       <div class="phead"><span>🎨 캐릭터 꾸미기</span><button class="pclose" data-close="stylePanel" aria-label="닫기">✕</button></div>
-      <div class="picklabel"><span>털 색</span><b class="huename">크림</b></div>
-      <div class="chips" id="styleChips"></div>
+      <div class="picklabel"><span>상의</span><b class="topname">레고 레드</b></div>
+      <div class="chips six" id="topChips"></div>
+      <div class="picklabel"><span>하의</span><b class="botname">네이비</b></div>
+      <div class="chips five" id="botChips"></div>
+      <div class="picklabel"><span>피부</span><b class="skinname">레고 옐로</b></div>
+      <div class="chips four" id="skinChips"></div>
+      <div class="picklabel"><span>머리</span><b class="hairname">블랙</b></div>
+      <div class="chips four" id="hairChips"></div>
       <div class="facerow">
         <div class="faceprev" id="styleFacePrev"><span>🙂</span></div>
         <div class="facebtns">
@@ -277,6 +337,7 @@
           <button class="mini ghost" id="styleFaceClear" hidden>기본 얼굴</button>
         </div>
       </div>
+      <p class="note">👊 정권 10방을 맞으면 🔔 브라우저 알림으로 알려드려요. 알림을 허용하면 창을 내려놔도 폰·PC로 와요.</p>
     </div>
 
     <div class="panel" id="chatPanel">
@@ -285,6 +346,12 @@
     </div>
 
     <button id="sitBtn" type="button">🪑 앉기</button>
+
+    <div id="alarmBanner" role="alert"><span class="aic">👊</span><span id="alarmText"></span></div>
+    <div id="hitBadge">💥 0/10</div>
+    <button id="punchBtn" type="button" aria-label="정권찌르기" title="정권찌르기 (Space / J)">
+      <span class="pi">👊</span><span class="pl">정권</span>
+    </button>
 
     <div class="toast" id="toast"></div>
   </div>
@@ -296,13 +363,19 @@
 
   <div class="overlay" id="join">
     <div class="card">
-      <img class="hero" src="sprites/muse_cream.png" alt="크림색 3D 캐릭터">
+      <canvas class="charprev" id="joinPreview" width="150" height="184" aria-label="내 레고 캐릭터 미리보기"></canvas>
       <h1>뮤즈랜드</h1>
-      <p class="sub">크림이와 친구들이 노는 놀이터에<br>같은 링크로 들어온 사람들과 함께 놀아요.</p>
+      <p class="sub">레고 친구들과 노는 놀이터에<br>같은 링크로 들어온 사람들과 함께 놀아요.</p>
       <input id="nick" maxlength="10" placeholder="닉네임을 적어주세요" autocomplete="off">
       <div class="pick">
-        <div class="picklabel"><span>털 색 고르기</span><b class="huename">크림</b></div>
-        <div class="chips" id="joinChips"></div>
+        <div class="picklabel"><span>상의</span><b class="topname">레고 레드</b></div>
+        <div class="chips six" id="joinTopChips"></div>
+        <div class="picklabel"><span>하의</span><b class="botname">네이비</b></div>
+        <div class="chips five" id="joinBotChips"></div>
+        <div class="picklabel"><span>피부</span><b class="skinname">레고 옐로</b></div>
+        <div class="chips four" id="joinSkinChips"></div>
+        <div class="picklabel"><span>머리</span><b class="hairname">블랙</b></div>
+        <div class="chips four" id="joinHairChips"></div>
         <div class="facerow">
           <div class="faceprev" id="joinFacePrev"><span>🙂</span></div>
           <div class="facebtns">
@@ -316,7 +389,7 @@
         <button class="roomlink" id="roomCopy" type="button">🔗 방 링크 복사</button>
       </div>
       <button class="go" id="enter">놀이터 들어가기</button>
-      <div class="fineprint">닉네임만 받아요 · 얼굴 사진을 넣으면 같이 노는 사람 화면에도 보여요</div>
+      <div class="fineprint">닉네임만 받아요 · 🔔 알림을 허용하면 창을 내려놔도 정권 10방 알람이 와요</div>
     </div>
   </div>
 </div>
@@ -332,7 +405,7 @@
       <button class="mini ghost" id="cropCancel" type="button">취소</button>
       <button class="cropgo" id="cropApply" type="button">적용하기</button>
     </div>
-    <p class="capline">사진을 끌어서 옮기고, 원 안에 얼굴을 맞춰주세요</p>
+    <p class="capline">사진을 끌어서 옮기고, 레고 머리 원통 안에 얼굴을 맞춰주세요</p>
   </div>
 </div>
 
@@ -366,14 +439,50 @@ let ZOOM = 0.62;            // 화면 배율 (작을수록 넓게 보임)
 const SPEED = 350;          // px/sec — 빠릿한 이동감
 const SEND_HZ = 5;          // 초당 상태 전송 횟수
 const CHAR_H = 106;         // 캐릭터 월드 높이(px)
-const FACE = {cx:0.489, cy:0.365, rx:0.170, ry:0.152};  // 스프라이트 안 얼굴 타원 위치(0~1)
-const HUES = [
-  {name:"크림",   css:"#f1e6cf"},
-  {name:"민트",   css:"#bfe3cf"},
-  {name:"피치",   css:"#f6c6a8"},
-  {name:"스카이", css:"#c2dced"},
-  {name:"라일락", css:"#d9c8ee"}
+
+/* ── v6 레고 팔레트 — 상의 6 · 하의 5 · 피부 4 · 머리 4 ── */
+const TOPS = [
+  {name:"레고 레드",   css:"#d8453a"},
+  {name:"코발트 블루", css:"#2f6fd0"},
+  {name:"레 몬 옐로",  css:"#f2c53d"},
+  {name:"포레스트",   css:"#3f9e63"},
+  {name:"아이보리",   css:"#ece7db"},
+  {name:"코랄",      css:"#e0783c"}
 ];
+const BOTS = [
+  {name:"네이비", css:"#2b3f63"},
+  {name:"그레이", css:"#565f66"},
+  {name:"브라운", css:"#6b4a2f"},
+  {name:"카키",   css:"#6f6b45"},
+  {name:"블랙",   css:"#23262b"}
+];
+const SKINS = [
+  {name:"레고 옐로", css:"#f5cd30"},
+  {name:"라이트",  css:"#f7d6b5"},
+  {name:"탄",      css:"#c68b59"},
+  {name:"브라운",  css:"#8d5524"}
+];
+const HAIRS = [
+  {name:"블랙",   css:"#2a2320"},
+  {name:"브라운", css:"#5b3a22"},
+  {name:"블론드", css:"#c8a04a"},
+  {name:"실버",   css:"#b9bec4"}
+];
+const OUTFIT_KINDS = [
+  {key:"top",  list:TOPS,  cls:"topname",  panel:"topChips",  join:"joinTopChips",  label:"상의"},
+  {key:"bot",  list:BOTS,  cls:"botname",  panel:"botChips",  join:"joinBotChips",  label:"하의"},
+  {key:"skin", list:SKINS, cls:"skinname", panel:"skinChips", join:"joinSkinChips", label:"피부"},
+  {key:"hair", list:HAIRS, cls:"hairname", panel:"hairChips", join:"joinHairChips", label:"머리"}
+];
+function fitOutfit(o){
+  const src = Array.isArray(o) ? {top:o[0],bot:o[1],skin:o[2],hair:o[3]} : (o || {});
+  const pick = (v, list) => { const n = parseInt(v, 10); return clamp(isFinite(n) ? n : 0, 0, list.length-1); };
+  return { top:pick(src.top,TOPS), bot:pick(src.bot,BOTS), skin:pick(src.skin,SKINS), hair:pick(src.hair,HAIRS) };
+}
+function readOutfit(){
+  try{ return fitOutfit(JSON.parse(localStorage.getItem("ml_outfit") || "null")); }
+  catch(_){ return fitOutfit(null); }
+}
 const FACE_MAXLEN = 4200;   // dataURL 문자 수 상한(약 3KB)
 const FACE_EVERY = 8000;    // 얼굴 재전송 주기(ms)
 
@@ -383,10 +492,11 @@ const NAMES_BAD = ["씨발","시발","병신","좆","지랄","엿먹","fuck","�
 let me = {
   id: (sessionStorage.getItem("ml_pid") || (Math.random().toString(36).slice(2,10))),
   name: "", x: WORLD.w*0.5, y: WORLD.h*0.62, vx:0, vy:0, dir:1, moving:false,
-  hue: clamp(parseInt(localStorage.getItem("ml_hue")||"0",10)||0, 0, 4),
+  outfit: readOutfit(),
   faceImg: null,
   desk: null, chair: null,      // {x,y} | null — 내가 펼친 가구
   sit: 0, _seat: null,          // 앉은 상태 · 앉은 자리 {x,y,bench}
+  hits: 0, lastPunch: 0, punchAt: 0, hitAt: 0,
   joined:false
 };
 sessionStorage.setItem("ml_pid", me.id);
@@ -406,7 +516,7 @@ let pointer = {active:false, tx:0, ty:0};
 let now = 0;
 
 const canvas = document.getElementById("world");
-const ctx = canvas.getContext("2d");
+let ctx = canvas.getContext("2d");   // v6: 미리보기 캒버스에도 같은 그리기를 쓰기 위해 let
 const statusText = document.getElementById("statusText");
 const dot = document.getElementById("dot");
 const peopleEl = document.getElementById("people");
@@ -795,21 +905,7 @@ function chairAtWorld(wx, wy){
   return null;
 }
 
-/* ---------- 3D 스프라이트 ---------- */
-const SPRITE_FILES = [
-  "sprites/muse_cream.png",   // 나(크림)
-  "sprites/muse_mint.png",
-  "sprites/muse_peach.png",
-  "sprites/muse_sky.png",
-  "sprites/muse_lilac.png"
-];
-const SPRITES = SPRITE_FILES.map((src)=>{
-  const im = new Image();
-  im.ready = false;
-  im.onload = ()=>{ im.ready = true; };
-  im.src = src;
-  return im;
-});
+/* ---------- v6: 레고 미니피겨는 코드로 그린다 (스프라이트 없음) ---------- */
 
 /* ---------- 맵 오브젝트 ---------- */
 const OBJ = {
@@ -910,9 +1006,9 @@ const FIREFLIES = (()=>{
 
 /* ---------- NPC 친구들 (모든 화면에서 같은 자리로 보이도록 시간 기반) ---------- */
 const NPCS = [
-  {name:"물방울", pal:2, cx:1050, cy:760, ax:190, ay:120, sx:.00024, sy:.00031, ph:0.0},
-  {name:"여우",   pal:3, cx:1660, cy:1040, ax:150, ay:90, sx:.00019, sy:.00027, ph:2.1},
-  {name:"곰돌이", pal:4, cx:850, cy:1450, ax:140, ay:80, sx:.00022, sy:.00018, ph:4.2}
+  {name:"물방울", outfit:{top:1, bot:0, skin:1, hair:3}, cx:1050, cy:760, ax:190, ay:120, sx:.00024, sy:.00031, ph:0.0},
+  {name:"여우",   outfit:{top:5, bot:2, skin:2, hair:1}, cx:1660, cy:1040, ax:150, ay:90, sx:.00019, sy:.00027, ph:2.1},
+  {name:"곰돌이", outfit:{top:4, bot:2, skin:2, hair:1}, cx:850, cy:1450, ax:140, ay:80, sx:.00022, sy:.00018, ph:4.2}
 ];
 
 /* ---------- 캔버스 크기 ---------- */
@@ -1409,34 +1505,61 @@ function popScale(at){
   return 0.6 + 0.4*e + Math.sin(p*Math.PI)*0.06;
 }
 
-/* ---------- 얼굴 합성 (3D 스프라이트 머리 안쪽 타원) ---------- */
-function drawFaceOnSprite(im, w, H){
-  const fx = (FACE.cx - 0.5)*w;
-  const fy = -H + FACE.cy*H;
-  const rx = FACE.rx*w, ry = FACE.ry*H;
-  const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
-  if(!iw || !ih) return;
+/* ---------- v6: 얼굴 사진 → 레고 원통 머리 곡면 매핑 ---------- */
+const FACE_WARP = new WeakMap();   // img -> 캐시된 곡면 캔버스
+const WARP_S = 96;                 // 가로 해상도
+const WARP_TH = 1.02;              // 원통 좌우 최대 각도(rad) ≈ 58도
 
-  // 사진 — 타원에 꽉 차게
-  ctx.save();
-  ctx.beginPath(); ctx.ellipse(fx, fy, rx, ry, 0, 0, 7);
-  ctx.clip();
-  const sc = Math.max((rx*2)/iw, (ry*2)/ih);
-  ctx.drawImage(im, fx - iw*sc/2, fy - ih*sc/2, iw*sc, ih*sc);
-  ctx.restore();
+function warpedFace(img){
+  if(!img) return null;
+  const cached = FACE_WARP.get(img);
+  if(cached) return cached;
+  const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if(!iw || !ih) return null;          // 아직 로드 중이면 다음 프레임에
 
-  // 안쪽 테두리 그림자 (입체감 유지)
-  ctx.save();
-  ctx.beginPath(); ctx.ellipse(fx, fy, rx, ry, 0, 0, 7);
-  ctx.clip();
-  const lw = Math.max(3, w*0.030);
-  ctx.strokeStyle = "rgba(28,18,10,.42)";
-  ctx.lineWidth = lw;
-  ctx.beginPath(); ctx.ellipse(fx, fy, rx + lw*0.40, ry + lw*0.40, 0, 0, 7); ctx.stroke();
-  ctx.strokeStyle = "rgba(255,240,220,.20)";
-  ctx.lineWidth = Math.max(1.2, w*0.013);
-  ctx.beginPath(); ctx.ellipse(fx, fy - ry*0.02, rx, ry, 0, Math.PI*1.06, Math.PI*1.60); ctx.stroke();
-  ctx.restore();
+  // 1) 가운데 정사각 크롭 → 소스
+  const SS = 192;
+  const sq = document.createElement("canvas");
+  sq.width = sq.height = SS;
+  const sg = sq.getContext("2d");
+  sg.imageSmoothingEnabled = true; sg.imageSmoothingQuality = "high";
+  const side = Math.min(iw, ih);
+  sg.drawImage(img, (iw-side)/2, (ih-side)/2, side, side, 0, 0, SS, SS);
+
+  // 2) 세로 스트립(1px) 원통 투영 — sin/cos 왜곡, 중앙 확대·가장자리 압축 + 미세 상하 곡률
+  const W = WARP_S, HH = Math.round(W*0.86);
+  const out = document.createElement("canvas");
+  out.width = W; out.height = HH;
+  const g = out.getContext("2d");
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+  const sinT = Math.sin(WARP_TH);
+  const srcU = (u)=> 0.5 + Math.asin(clamp(u*sinT, -1, 1))/(2*WARP_TH);
+  for(let x=0; x<W; x++){
+    const u0 = (x/W)*2 - 1, u1 = ((x+1)/W)*2 - 1;
+    const s0 = srcU(u0), s1 = srcU(u1);
+    const sw = Math.max(0.5, (s1-s0)*SS);
+    const k = Math.cos(Math.asin(clamp(u0*sinT, -1, 1)) * 0.72);   // 1 → 0.6
+    const fh = SS * (0.90 + 0.10*k);
+    const sy = (SS - fh)/2;
+    g.drawImage(sq, s0*SS, sy, sw, fh, x, 0, 1.35, HH);
+  }
+  // 3) 가장자리 페더 — 플라스틱에 인쇄된 것처럼 부드럽게 사라지게
+  g.globalCompositeOperation = "destination-in";
+  g.save();
+  g.translate(W/2, HH/2);
+  g.scale(W/2, HH/2);
+  const mg = g.createRadialGradient(0,0,0, 0,0,1);
+  mg.addColorStop(0, "rgba(0,0,0,1)");
+  mg.addColorStop(0.72, "rgba(0,0,0,1)");
+  mg.addColorStop(0.90, "rgba(0,0,0,.70)");
+  mg.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = mg;
+  g.beginPath(); g.arc(0,0,1,0,7); g.fill();
+  g.restore();
+  g.globalCompositeOperation = "source-over";
+
+  FACE_WARP.set(img, out);
+  return out;
 }
 
 /* ---------- 먼지 · 탭 물결 이펙트 ---------- */
@@ -1487,32 +1610,375 @@ function drawRipples(){
   }
 }
 
-/* 캐릭터 — 3D 스프라이트 */
-function drawBuddy(cx, cy, idx, opt){
-  const t = opt.t, moving = opt.moving && !opt.sit, dir = opt.dir||1;
-  const sitting = !!opt.sit;
-  const seed = opt.seed||0;
-  const H = CHAR_H * (opt.scale || 1);
-  const img = SPRITES[idx] || SPRITES[0];
-  const bobA = moving ? 6.4 : 1.1;
-  const w = (img && img.ready) ? H * img.width / img.height : H * 0.86;
-  const step = Math.sin(t*0.0175 + seed);           // 보폭 위상 (빠릿한 잔걸음)
-  const lift = Math.abs(step);
-  const bob = sitting ? 0
-      : moving
-      ? lift*bobA
-      : (Math.sin(t*0.0014 + seed) + 1) * 0.5 * bobA;
-  const y = cy - bob;
+/* =========================================================
+   v6 — 레고 미니피겨 (상의·하의·피부·머리 레이어 분리)
+   ========================================================= */
+const LF = {
+  hipBot: 0.330, hipTop: 0.266,
+  torsoTop: 0.618,
+  headBot: 0.634, headTop: 0.900, studTop: 0.946,
+  headW: 0.342,
+  waistW: 0.250, shoulderW: 0.322,
+  legW: 0.112, legGap: 0.018,
+  armW: 0.082, armLen: 0.298, handR: 0.053
+};
 
-  /* 바닥 그림자 */
+/* 둥근 막대(팔다리) — 위·왼쪽이 밝고 아래·오른쪽이 어두운 플라스틱 음영 */
+function limb(x0,y0,x1,y1,w,col){
+  const dx = x1-x0, dy = y1-y0;
+  const horiz = Math.abs(dx) > Math.abs(dy)*0.9;
+  let g;
+  if(horiz){
+    const yc = (y0+y1)/2;
+    g = ctx.createLinearGradient(0, yc-w/2, 0, yc+w/2);
+  } else {
+    const xc = (x0+x1)/2;
+    g = ctx.createLinearGradient(xc-w/2, 0, xc+w/2, 0);
+  }
+  g.addColorStop(0, shade(col, 0.24));
+  g.addColorStop(0.45, col);
+  g.addColorStop(1, shade(col, -0.30));
+  ctx.strokeStyle = g; ctx.lineWidth = w; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke();
+}
+
+/* 레고 C자 손 — 그립 입구가 팔 끝 방향을 향한다 */
+function drawLegoHand(x, y, r, col, ang){
+  const a0 = Math.PI/2 - ang;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.lineWidth = r*0.66; ctx.lineCap = "round";
+  ctx.strokeStyle = shade(col, -0.16);
+  ctx.beginPath(); ctx.arc(0, 0, r*0.66, a0 + 0.72, a0 + Math.PI*2 - 0.72); ctx.stroke();
+  ctx.strokeStyle = shade(col, 0.10);
+  ctx.lineWidth = r*0.40;
+  ctx.beginPath(); ctx.arc(0, 0, r*0.70, a0 + 0.95, a0 + Math.PI*2 - 0.95); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.40)"; ctx.lineWidth = r*0.14;
+  ctx.beginPath(); ctx.arc(0, 0, r*0.42, a0 + Math.PI*0.78, a0 + Math.PI*1.20); ctx.stroke();
+  ctx.restore();
+}
+
+/* 상의(사다리꼴) — 나중에 옷·로고·무늬를 입힐 수 있는 모듈.
+   print: 0 민무늬 · 1 세로줄 · 2 가슴 별 (옷 확장 지점) */
+function drawTorso(cx, yBot, wBot, wTop, h, col, print){
+  const yTop = yBot - h;
+  const xb0 = cx - wBot/2, xb1 = cx + wBot/2;
+  const xt0 = cx - wTop/2, xt1 = cx + wTop/2;
+  const r = Math.min(wBot, wTop)*0.16;
+  ctx.beginPath();
+  ctx.moveTo(xt0 + r, yTop);
+  ctx.lineTo(xt1 - r, yTop);
+  ctx.quadraticCurveTo(xt1, yTop, xt1, yTop + r);
+  ctx.lineTo(xb1, yBot - r);
+  ctx.quadraticCurveTo(xb1, yBot, xb1 - r, yBot);
+  ctx.lineTo(xb0 + r, yBot);
+  ctx.quadraticCurveTo(xb0, yBot, xb0, yBot - r);
+  ctx.lineTo(xt0, yTop + r);
+  ctx.quadraticCurveTo(xt0, yTop, xt0 + r, yTop);
+  ctx.closePath();
+
+  const g = ctx.createLinearGradient(0, yTop, 0, yBot);
+  g.addColorStop(0, shade(col, 0.14));
+  g.addColorStop(0.42, col);
+  g.addColorStop(1, shade(col, -0.20));
+  ctx.fillStyle = g; ctx.fill();
+
+  ctx.save(); ctx.clip();
+  const sg = ctx.createLinearGradient(xb0, 0, xb1, 0);
+  sg.addColorStop(0, "rgba(0,0,0,.34)");
+  sg.addColorStop(0.16, "rgba(0,0,0,.10)");
+  sg.addColorStop(0.34, "rgba(255,255,255,.20)");
+  sg.addColorStop(0.60, "rgba(255,255,255,0)");
+  sg.addColorStop(1, "rgba(0,0,0,.30)");
+  ctx.fillStyle = sg; ctx.fillRect(xb0-2, yTop-2, wBot+4, h+4);
+
+  // 옷깃
+  ctx.strokeStyle = "rgba(0,0,0,.20)";
+  ctx.lineWidth = Math.max(1, h*0.05); ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(cx - wTop*0.26, yTop + h*0.05);
+  ctx.lineTo(cx, yTop + h*0.30);
+  ctx.lineTo(cx + wTop*0.26, yTop + h*0.05);
+  ctx.stroke();
+  // 허리 라인
+  ctx.strokeStyle = "rgba(0,0,0,.12)";
+  ctx.lineWidth = Math.max(1, h*0.035);
+  ctx.beginPath(); ctx.moveTo(xb0, yBot - h*0.11); ctx.lineTo(xb1, yBot - h*0.11); ctx.stroke();
+
+  if(print === 1){
+    ctx.fillStyle = "rgba(255,255,255,.18)";
+    for(let i=-2;i<=2;i++) ctx.fillRect(cx + i*wBot*0.17 - wBot*0.035, yTop, wBot*0.07, h);
+  } else if(print === 2){
+    ctx.fillStyle = "rgba(255,255,255,.26)";
+    const sy0 = yTop + h*0.46, rx = wTop*0.11;
+    ctx.beginPath();
+    for(let i=0;i<10;i++){
+      const a = -Math.PI/2 + i*Math.PI/5, rr = (i%2) ? rx*0.45 : rx;
+      ctx.lineTo(cx + Math.cos(a)*rr, sy0 + Math.sin(a)*rr);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* 다리·골반 — 걷기(앞뒤·위아래 교차) / 앉기(허벅지 앞으로 굽힘) */
+function drawLegs(cx, H, bob, botC, opt){
+  const w = H*LF.legW, gap = H*LF.legGap;
+  const hipB = -(H*LF.hipBot) - bob;
+  const hipT = -(H*LF.hipTop) - bob;
+  const moving = !!opt.moving, sitting = !!opt.sit;
+  const phase = opt.phase || 0;
+
+  if(sitting){
+    for(let i=0;i<2;i++){
+      const lx = (i ? 1 : -1)*(gap/2 + w/2);
+      const kx = lx + H*0.100, ky = hipB + H*0.075;
+      limb(lx, hipB - H*0.010, kx, ky, w*0.98, botC);            // 허벅지
+      limb(kx, ky, kx, ky + H*0.150, w*0.90, botC);              // 정강이
+      ctx.save(); ctx.translate(kx, ky + H*0.150);
+      ctx.fillStyle = shade(botC, -0.34);
+      roundRect(ctx, -w*0.52, -H*0.010, w*1.24, H*0.038, w*0.30); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.12)";
+      roundRect(ctx, -w*0.52, -H*0.010, w*1.24, H*0.010, w*0.14); ctx.fill();
+      ctx.restore();
+    }
+  } else {
+    for(let i=0;i<2;i++){
+      const lx = (i ? 1 : -1)*(gap/2 + w/2);
+      const s = Math.sin(phase + i*Math.PI);
+      const swing = moving ? s*H*0.050 : 0;
+      const lift  = moving ? Math.max(0, s)*H*0.042 : 0;
+      const fx = lx + swing;
+      limb(lx, hipB - H*0.005, fx, -lift - H*0.020, w, botC);
+      ctx.save(); ctx.translate(fx, -lift);
+      ctx.fillStyle = shade(botC, -0.34);
+      roundRect(ctx, -w*0.56, -H*0.030, w*1.30, H*0.032, w*0.26); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.12)";
+      roundRect(ctx, -w*0.56, -H*0.030, w*1.30, H*0.009, w*0.12); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // 골반
+  const hipW = H*0.252;
+  const hg = ctx.createLinearGradient(-hipW/2, 0, hipW/2, 0);
+  hg.addColorStop(0, shade(botC, 0.20));
+  hg.addColorStop(0.45, botC);
+  hg.addColorStop(1, shade(botC, -0.26));
+  ctx.fillStyle = hg;
+  roundRect(ctx, -hipW/2, hipT, hipW, (hipB - hipT) + H*0.014, H*0.020);
+  ctx.fill();
+  ctx.fillStyle = "rgba(0,0,0,.18)";
+  ctx.fillRect(-hipW/2, hipT + H*0.005, hipW, Math.max(1, H*0.008));
+}
+
+/* 팔 — 어깨에서 손까지. ang: 0 = 아래, + = 정면 */
+function drawArmLocal(sx, sy, ang, H, topC, skinC, punch){
+  const len = H*LF.armLen;
+  const ex = sx + Math.sin(ang)*len;
+  const ey = sy + Math.cos(ang)*len;
+  // 어깨(소매)
+  const g = ctx.createRadialGradient(sx - H*0.020, sy - H*0.020, H*0.006, sx, sy, H*0.078);
+  g.addColorStop(0, shade(topC, 0.30));
+  g.addColorStop(1, shade(topC, -0.16));
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(sx, sy, H*0.068, 0, 7); ctx.fill();
+  // 팔
+  limb(sx, sy, ex, ey, H*LF.armW, topC);
+  // 소매 끝 그늘
+  ctx.fillStyle = "rgba(0,0,0,.13)";
+  ctx.beginPath(); ctx.arc(ex, ey, H*0.040, 0, 7); ctx.fill();
+  // 손
+  drawLegoHand(ex + Math.sin(ang)*H*0.026, ey + Math.cos(ang)*H*0.026, H*LF.handR, skinC, ang);
+  if(punch > 0.05){
+    ctx.save();
+    ctx.globalAlpha = 0.13*punch;
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = H*0.022; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawLegoSmile(cx, cy, rx, ry){
+  const ink = "#241c12";
+  ctx.fillStyle = ink;
+  const er = Math.max(1.1, rx*0.125);
+  ctx.beginPath(); ctx.arc(cx - rx*0.40, cy - ry*0.26, er, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx + rx*0.40, cy - ry*0.26, er, 0, 7); ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1.2, rx*0.10); ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(cx, cy + ry*0.02, rx*0.56, 0.36, Math.PI - 0.36); ctx.stroke();
+}
+
+/* 머리 — 원통(머그컵) + 위쪽 스터드. 얼굴 사진은 원통 곡면에 인쇄된 것처럼 */
+function drawHead(cx, H, bob, skinC, hairC, face){
+  const w = H*LF.headW, hw = w/2;
+  const hb = -(H*LF.headBot) - bob;
+  const ht = -(H*LF.headTop) - bob;
+  const h = hb - ht;
+  const rt = hw*0.66, rb = hw*0.40;
+  const sTop = -(H*LF.studTop) - bob;
+
+  const headPath = ()=>{
+    ctx.beginPath();
+    ctx.moveTo(cx - hw, ht + rt);
+    ctx.quadraticCurveTo(cx - hw, ht - h*0.03, cx - hw + rt*0.9, ht - h*0.03);
+    ctx.lineTo(cx + hw - rt*0.9, ht - h*0.03);
+    ctx.quadraticCurveTo(cx + hw, ht - h*0.03, cx + hw, ht + rt);
+    ctx.lineTo(cx + hw, hb - rb*0.7);
+    ctx.quadraticCurveTo(cx + hw, hb, cx + hw - rb*0.8, hb);
+    ctx.lineTo(cx - hw + rb*0.8, hb);
+    ctx.quadraticCurveTo(cx - hw, hb, cx - hw, hb - rb*0.7);
+    ctx.closePath();
+  };
+
+  // 목
+  ctx.fillStyle = shade(skinC, -0.24);
+  roundRect(ctx, cx - H*0.030, hb - H*0.014, H*0.060, H*0.034, H*0.012); ctx.fill();
+
+  // 스터드(머리 위 돌기)
+  const sw = w*0.42;
+  const sg = ctx.createLinearGradient(cx-sw/2, 0, cx+sw/2, 0);
+  sg.addColorStop(0, shade(skinC, 0.12));
+  sg.addColorStop(0.42, shade(skinC, 0.02));
+  sg.addColorStop(1, shade(skinC, -0.30));
+  ctx.fillStyle = sg;
+  ctx.beginPath();
+  ctx.moveTo(cx-sw/2, ht + 1);
+  ctx.lineTo(cx-sw/2, sTop + sw*0.12);
+  ctx.quadraticCurveTo(cx-sw/2, sTop, cx-sw/2 + sw*0.18, sTop);
+  ctx.lineTo(cx+sw/2 - sw*0.18, sTop);
+  ctx.quadraticCurveTo(cx+sw/2, sTop, cx+sw/2, sTop + sw*0.12);
+  ctx.lineTo(cx+sw/2, ht + 1);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = shade(skinC, 0.18);
+  ctx.beginPath(); ctx.ellipse(cx, sTop, sw/2, sw*0.15, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(0,0,0,.12)"; ctx.lineWidth = Math.max(1, H*0.006);
+  ctx.beginPath(); ctx.ellipse(cx, sTop, sw/2, sw*0.15, 0, 0, 7); ctx.stroke();
+
+  // 머리 본체(원통)
+  headPath();
+  const g = ctx.createLinearGradient(cx-hw, 0, cx+hw, 0);
+  g.addColorStop(0, shade(skinC, -0.26));
+  g.addColorStop(0.24, shade(skinC, 0.16));
+  g.addColorStop(0.52, skinC);
+  g.addColorStop(1, shade(skinC, -0.32));
+  ctx.fillStyle = g; ctx.fill();
+  // 머그컵 윗면 테두리
+  ctx.fillStyle = shade(skinC, 0.13);
+  ctx.beginPath(); ctx.ellipse(cx, ht + h*0.045, hw*0.985, h*0.075, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.20)"; ctx.lineWidth = Math.max(1, H*0.006);
+  ctx.beginPath(); ctx.ellipse(cx, ht + h*0.030, hw*0.94, h*0.062, 0, Math.PI*1.05, Math.PI*1.95); ctx.stroke();
+
+  // 얼굴 (사진 or 레고 기본 얼굴)
+  const frx = hw*0.84, fry = frx*0.78;
+  const fcy = ht + h*0.545;
+  const wf = face ? warpedFace(face.img) : null;
+  if(wf){
+    ctx.save();
+    ctx.globalAlpha = 0.97;
+    ctx.drawImage(wf, cx-frx, fcy-fry, frx*2, fry*2);
+    ctx.restore();
+  } else {
+    drawLegoSmile(cx, fcy, frx, fry);
+  }
+
+  // 앞머리
+  ctx.save();
+  headPath(); ctx.clip();
+  const hg2 = ctx.createLinearGradient(cx-hw, ht, cx+hw, ht+h*0.42);
+  hg2.addColorStop(0, shade(hairC, 0.20));
+  hg2.addColorStop(0.55, hairC);
+  hg2.addColorStop(1, shade(hairC, -0.32));
+  ctx.fillStyle = hg2;
+  ctx.beginPath();
+  ctx.moveTo(cx - hw*1.05, ht - h*0.06);
+  ctx.lineTo(cx + hw*1.05, ht - h*0.06);
+  ctx.lineTo(cx + hw*1.05, ht + h*0.27);
+  ctx.quadraticCurveTo(cx + hw*0.52, ht + h*0.19, cx + hw*0.06, ht + h*0.25);
+  ctx.quadraticCurveTo(cx - hw*0.48, ht + h*0.31, cx - hw*1.05, ht + h*0.24);
+  ctx.closePath();
+  ctx.fill();
+  // 머리카락 결
+  ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = Math.max(1, H*0.009);
+  ctx.beginPath();
+  ctx.moveTo(cx - hw*0.74, ht + h*0.17);
+  ctx.quadraticCurveTo(cx - hw*0.28, ht + h*0.06, cx + hw*0.22, ht + h*0.12);
+  ctx.stroke();
+  ctx.strokeStyle = "rgba(0,0,0,.20)";
+  ctx.beginPath();
+  ctx.moveTo(cx + hw*0.30, ht + h*0.03);
+  ctx.quadraticCurveTo(cx + hw*0.62, ht + h*0.14, cx + hw*0.72, ht + h*0.26);
+  ctx.stroke();
+  ctx.restore();
+
+  // 원통 좌우 음영 (얼굴 위에 덮어 같은 플라스틱 재질로)
+  ctx.save();
+  headPath(); ctx.clip();
+  const shg = ctx.createLinearGradient(cx-hw, 0, cx+hw, 0);
+  shg.addColorStop(0, "rgba(48,28,8,.42)");
+  shg.addColorStop(0.14, "rgba(48,28,8,.14)");
+  shg.addColorStop(0.34, "rgba(255,255,255,.10)");
+  shg.addColorStop(0.60, "rgba(255,255,255,0)");
+  shg.addColorStop(0.86, "rgba(36,20,6,.16)");
+  shg.addColorStop(1, "rgba(36,20,6,.46)");
+  ctx.fillStyle = shg; ctx.fillRect(cx-hw-2, ht-h*0.12, w+4, h*1.25);
+  const tg = ctx.createLinearGradient(0, ht - h*0.03, 0, ht + h*0.34);
+  tg.addColorStop(0, "rgba(40,24,8,.24)");
+  tg.addColorStop(1, "rgba(40,24,8,0)");
+  ctx.fillStyle = tg; ctx.fillRect(cx-hw, ht-h*0.05, w, h*0.45);
+  const bg2 = ctx.createLinearGradient(0, hb - h*0.18, 0, hb);
+  bg2.addColorStop(0, "rgba(40,24,8,0)");
+  bg2.addColorStop(1, "rgba(40,24,8,.22)");
+  ctx.fillStyle = bg2; ctx.fillRect(cx-hw, hb-h*0.25, w, h*0.25);
+  ctx.restore();
+
+  // 플라스틱 광택 — 사진과 머리에 같은 빛
+  ctx.save();
+  headPath(); ctx.clip();
+  const gl = ctx.createLinearGradient(cx-hw, ht, cx+hw*0.2, hb);
+  gl.addColorStop(0, "rgba(255,255,255,.30)");
+  gl.addColorStop(0.45, "rgba(255,255,255,.05)");
+  gl.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = gl;
+  ctx.beginPath(); ctx.ellipse(cx - hw*0.45, ht + h*0.36, hw*0.30, h*0.52, -0.12, 0, 7); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.beginPath(); ctx.ellipse(cx - hw*0.56, ht + h*0.17, hw*0.075, h*0.075, 0, 0, 7); ctx.fill();
+  ctx.restore();
+
+  // 테두리
+  headPath();
+  ctx.strokeStyle = "rgba(0,0,0,.15)"; ctx.lineWidth = Math.max(1, H*0.008); ctx.stroke();
+}
+
+/* 레고 미니피겨 한 명 */
+function drawLego(cx, cy, opt){
+  const t = opt.t || 0;
+  const H = CHAR_H * (opt.scale || 1);
+  const dir = opt.dir >= 0 ? 1 : -1;
+  const sitting = !!opt.sit;
+  const moving = !!opt.moving && !sitting;
+  const of = opt.outfit || fitOutfit(null);
+  const topC = TOPS[of.top].css, botC = BOTS[of.bot].css;
+  const skinC = SKINS[of.skin].css, hairC = HAIRS[of.hair].css;
+  const seed = opt.seed || 0;
+  const phase = t*0.0175 + seed*2.3;
+  const step = Math.sin(phase);
+  const bob = sitting ? 0
+            : (moving ? Math.abs(step)*H*0.016
+                      : (Math.sin(t*0.0013 + seed) + 1)*0.5*H*0.007);
+  const punch = clamp(opt.punch || 0, 0, 1);
+  const hit = clamp(opt.hit || 0, 0, 1);
+  const shakeX = hit ? Math.sin(t*0.09)*hit*H*0.035 : 0;
+
+  // 바닥 그림자
   ctx.save();
   ctx.translate(cx, cy + 1);
-  const k = 1 - Math.min(bob/(H*0.55), .22);
+  const k = 1 - Math.min(bob/(H*0.5), .2);
   ctx.scale(k, k);
   softShadow(H*0.30, H*0.085, .52);
   ctx.restore();
 
-  /* 은은한 따뜻한 빛무리 — 어두운 배경에서 포근하게 떠 보이도록 */
+  // 따뜻한 빛무리
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
   ctx.globalAlpha = 0.07 + (moving ? 0.02 : 0);
@@ -1520,38 +1986,58 @@ function drawBuddy(cx, cy, idx, opt){
   ctx.drawImage(GLOW, cx-gr, cy-H*0.55-gr, gr*2, gr*2);
   ctx.restore();
 
-  /* 스프라이트 */
-  if(img && img.ready){
-    ctx.save();
-    ctx.translate(cx, y);
-    ctx.scale(dir, 1);
-    const tilt = moving ? step*0.070 : (sitting ? 0 : Math.sin(t*0.0014 + seed)*0.010);
-    ctx.rotate(tilt);
-    if(moving){
-      // 발이 닿을 때 살짝 찌그러지는 스쿼시 → 쫀득한 걸음
-      const sq = (1 - lift)*0.020;
-      ctx.scale(1 + sq, 1 - sq);
-    }
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(img, -w/2, -H, w, H);
-    if(opt.face && opt.face.ready) drawFaceOnSprite(opt.face.img, w, H);
-    ctx.restore();
-  } else {
-    ctx.save(); ctx.translate(cx, y - H*0.5);
-    ctx.fillStyle = "#e6d8c2";
-    ctx.beginPath(); ctx.ellipse(0,0,H*0.28,H*0.5,0,0,7); ctx.fill();
-    ctx.restore();
-  }
+  ctx.save();
+  ctx.translate(cx + shakeX, cy);
+  ctx.scale(dir, 1);
+  if(punch) ctx.translate(punch*H*0.030, 0);
 
-  /* 이름표 */
+  // 다리·골반(하의)
+  drawLegs(0, H, bob, botC, {moving, sit:sitting, phase, dir});
+
+  // 몸통(상의)
+  const tBot = -(H*LF.hipTop) - bob + H*0.014;
+  const tH = H*(LF.torsoTop - LF.hipTop);
+  drawTorso(0, tBot, H*LF.waistW, H*LF.shoulderW, tH, topC, opt.print || 0);
+
+  // 팔
+  const shY = tBot - tH + H*0.040;
+  const shX = H*0.152;
+  const swingL = moving ? Math.sin(phase + Math.PI)*0.26 : 0;
+  const swingR = moving ? Math.sin(phase)*0.26 : 0;
+  drawArmLocal(-shX, shY, -0.13 + swingL, H, topC, skinC, 0);
+  drawArmLocal( shX, shY,  0.13 + swingR + punch*1.52, H, topC, skinC, punch);
+
+  // 고개
+  drawHead(0, H, bob, skinC, hairC, opt.face);
+
+  ctx.restore();
+}
+
+/* 캐릭터 한 명 + 이름표 + 맞은 횟수 */
+function drawCharacter(cx, cy, opt){
+  const t = opt.t || performance.now();
+  const H = CHAR_H * (opt.scale || 1);
+  let punch = 0;
+  if(opt.punchAt){
+    const d = (performance.now() - opt.punchAt)/1000;
+    if(d >= 0 && d <= 0.36){
+      punch = d < 0.09 ? d/0.09 : (d < 0.17 ? 1 : Math.max(0, 1 - (d-0.17)/0.19));
+    }
+  }
+  let hit = 0;
+  if(opt.hitAt){
+    const d = (performance.now() - opt.hitAt)/380;
+    if(d >= 0 && d < 1) hit = 1 - d;
+  }
+  drawLego(cx, cy, Object.assign({}, opt, {t, punch, hit}));
+
   if(opt.name){
     ctx.save();
     ctx.font = "700 15px -apple-system,'Malgun Gothic','Noto Sans KR',system-ui,sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const tw = ctx.measureText(opt.name).width;
     const pw = tw + 22, ph = 24;
-    const ny = y - H - 24;
+    const ny = cy - H - 27;
     roundRect(ctx, cx - pw/2, ny, pw, ph, 12);
     ctx.fillStyle = opt.me ? "rgba(56,42,24,.82)" : "rgba(17,25,20,.72)";
     ctx.fill();
@@ -1560,6 +2046,23 @@ function drawBuddy(cx, cy, idx, opt){
     ctx.fillStyle = opt.me ? "#ffd7a3" : "#ece3d5";
     ctx.fillText(opt.name, cx, ny + ph/2 + .5);
     ctx.restore();
+
+    // 맞은 횟수 (최근 피격이면 머리 위에 표시)
+    const hits = opt.hits || 0;
+    if(hits > 0 && opt.hitAt && performance.now() - opt.hitAt < 6000){
+      ctx.save();
+      ctx.font = "800 13px -apple-system,'Malgun Gothic','Noto Sans KR',system-ui,sans-serif";
+      const txt = "💥 " + hits + "/10";
+      const w2 = ctx.measureText(txt).width + 16;
+      const y2 = ny - 24;
+      roundRect(ctx, cx - w2/2, y2, w2, 21, 10);
+      ctx.fillStyle = "rgba(120,26,16,.88)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,140,110,.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = "#ffd8c6"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(txt, cx, y2 + 11);
+      ctx.restore();
+    }
   }
 }
 
@@ -1629,6 +2132,7 @@ function frame(ts){
 
   update(dt);
   render(ts);
+  if(!me.joined) drawJoinPreview(ts);
   requestAnimationFrame(frame);
 }
 
@@ -1743,7 +2247,8 @@ function render(t){
     const x = n.cx + Math.sin(t*n.sx + n.ph)*n.ax;
     const y = n.cy + Math.cos(t*n.sy + n.ph*1.7)*n.ay;
     drawables.push({y, fn:()=>{
-      drawBuddy(x, y, n.pal % SPRITES.length, {t, moving:true, dir:1, name:n.name, me:false, scale:1.02, seed:i*3.1});
+      drawCharacter(x, y, {t, moving:true, dir:1, name:n.name, me:false, scale:1.02,
+        seed:i*3.1, outfit:n.outfit});
     }});
   });
 
@@ -1751,11 +2256,11 @@ function render(t){
     if(p.desk)  drawables.push({y:p.desk.y,  fn:()=>drawWoodDesk(p.desk.x, p.desk.y, popScale(p._deskAt), t)});
     if(p.chair && !p.sit) drawables.push({y:p.chair.y, fn:()=>drawWoodChair(p.chair.x, p.chair.y, popScale(p._chairAt))});
     drawables.push({y:p.y, fn:()=>{
-      const pal = (p.hue||1) % SPRITES.length;
       if(p.sit && p.chair) drawWoodChairBack(p.chair.x, p.chair.y, 1.12);
-      drawBuddy(p.x, p.y, pal, {
+      drawCharacter(p.x, p.y, {
         t, moving:p.moving, dir:p.dir||1, name:p.name, me:false, sit:p.sit,
-        seed:(id.charCodeAt(0)||0)%7, face: faces.get(id)
+        seed:(id.charCodeAt(0)||0)%7, face: faces.get(id),
+        outfit:p.outfit, punchAt:p.punchAt, hitAt:p.hitAt, hits:p.hits
       });
       if(p.sit && p.chair) drawWoodChairFront(p.chair.x, p.chair.y, 1.12);
       if(p.sit && !p.chair){
@@ -1772,8 +2277,10 @@ function render(t){
 
   drawables.push({y:me.y, fn:()=>{
     if(me.sit && me._seat && !me._seat.bench) drawWoodChairBack(me._seat.x, me._seat.y, 1.12);
-    drawBuddy(me.x, me.y, me.hue % SPRITES.length, {
-      t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0, face: myFace, sit: me.sit
+    drawCharacter(me.x, me.y, {
+      t, moving:me.moving, dir:me.dir, name:me.name+" (나)", me:true, seed:0,
+      face: myFace, sit: me.sit, outfit: me.outfit,
+      punchAt: me.punchAt, hitAt: me.hitAt, hits: me.hits
     });
     if(me.sit && me._seat && !me._seat.bench) drawWoodChairFront(me._seat.x, me._seat.y, 1.12);
     if(me.sit && me._seat && me._seat.bench) drawBenchSlats(me._seat.x, me._seat.y);
@@ -1782,6 +2289,9 @@ function render(t){
   }});
 
   drawables.sort((a,b)=>a.y-b.y).forEach(d=>d.fn());
+
+  // 정권 충격파
+  drawImpacts(performance.now());
 
   // 걷는 목적지 표시 — 즉각반응하는 링
   if(pointer.active){
@@ -1817,13 +2327,16 @@ function setStatus(state, text){
 
 /* ---------- 메시지 ---------- */
 function stateMsg(){
-  return {t:"s", id:me.id, n:me.name, x:Math.round(me.x), y:Math.round(me.y), d:me.dir, m:me.moving?1:0, h:me.hue,
+  return {t:"s", id:me.id, n:me.name, x:Math.round(me.x), y:Math.round(me.y), d:me.dir, m:me.moving?1:0,
+    of:[me.outfit.top, me.outfit.bot, me.outfit.skin, me.outfit.hair], hp:me.hits|0,
     sit: me.sit?1:0,
     fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
     fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null};
 }
 function helloMsg(){
-  return {t:"hello", id:me.id, n:me.name, h:me.hue, sit: me.sit?1:0,
+  return {t:"hello", id:me.id, n:me.name,
+    of:[me.outfit.top, me.outfit.bot, me.outfit.skin, me.outfit.hair], hp:me.hits|0,
+    sit: me.sit?1:0,
     fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
     fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null};
 }
@@ -1928,7 +2441,9 @@ function handle(m){
       helloSeen.add(m.id);
       addLog({kind:"notice", ts:Date.now(), text:(cleanName(m.n) || "친구") + " 님이 들어왔어요"});
     }
-    publish({t:"hi", id:me.id, n:me.name, h:me.hue, sit: me.sit?1:0,
+    publish({t:"hi", id:me.id, n:me.name,
+      of:[me.outfit.top, me.outfit.bot, me.outfit.skin, me.outfit.hair], hp:me.hits|0,
+      sit: me.sit?1:0,
       fd: me.desk  ? [Math.round(me.desk.x),  Math.round(me.desk.y)]  : null,
       fc: me.chair ? [Math.round(me.chair.x), Math.round(me.chair.y)] : null});
     if(me.faceImg) setTimeout(()=>sendFace(true), 350);
@@ -1937,7 +2452,7 @@ function handle(m){
   if(m.t === "hi"){
     const fresh = !peers.has(m.id);
     if(fresh) peers.set(m.id, newPeer(m));
-    if(m.h != null) applyHueToPeer(m.id, m.h);
+    if(m.of != null) applyOutfitToPeer(m.id, m.of);
     applyFurniture(m.id, m.fd, m.fc);
     const pp = peers.get(m.id);
     if(pp && m.sit != null) pp.sit = m.sit?1:0;
@@ -1969,15 +2484,22 @@ function handle(m){
     p.tx = m.x; p.ty = m.y; p.name = m.n || p.name;
     p.dir = m.d || 1; p.seen = performance.now();
     p.sit = m.sit?1:0;
-    if(m.h != null) p.hue = clamp(m.h|0, 0, HUES.length-1);
+    if(m.of != null) applyOutfitToPeer(m.id, m.of);
+    if(m.hp != null) p.hits = clamp(m.hp|0, 0, 99);
     applyFurniture(m.id, m.fd, m.fc);
     if(!p.init){ p.x = m.x; p.y = m.y; p.init = true; }
   }
+  if(m.t === "hurt"){
+    const p = peers.get(m.id);
+    if(p){ p.hits = clamp(m.c|0, 0, 99); p.hitAt = performance.now(); }
+    return;
+  }
+  if(m.t === "hit"){ handleHit(m); return; }
 }
 
-function applyHueToPeer(id, h){
+function applyOutfitToPeer(id, of){
   const p = peers.get(id); if(!p) return;
-  if(h != null && isFinite(h)) p.hue = clamp(h|0, 0, HUES.length-1);
+  p.outfit = fitOutfit(of);
 }
 
 function newPeer(m){
@@ -1986,8 +2508,8 @@ function newPeer(m){
     tx: m.x ?? WORLD.w/2, ty: m.y ?? WORLD.h/2,
     name: cleanName(m.n) || "친구",
     dir:1, moving:false, seen: performance.now(),
-    hue: (m.h != null && isFinite(m.h)) ? clamp(m.h|0,0,HUES.length-1)
-         : ((m.id ? m.id.charCodeAt(0) : 1) % SPRITES.length || 1),
+    outfit: fitOutfit(m.of),
+    hits: 0, punchAt: 0, hitAt: 0,
     desk: Array.isArray(m.fd) && m.fd.length===2 ? {x:m.fd[0], y:m.fd[1]} : null,
     chair: Array.isArray(m.fc) && m.fc.length===2 ? {x:m.fc[0], y:m.fc[1]} : null,
     sit: m.sit ? 1 : 0,
@@ -1996,11 +2518,280 @@ function newPeer(m){
 }
 
 /* =========================================================
+   v6 — 정권찌르기 · 피격 · 10방 알람
+   ========================================================= */
+const PUNCH_CD = 350;        // 쿨타임(ms)
+const PUNCH_REACH = 110;     // 사거리(px)
+const HITS_FOR_ALARM = 10;
+
+const impacts = [];          // {x,y,t0,dir,big}
+let alarmCount = 0, lastAlarm = null;
+
+function spawnImpact(x, y, dir, big){
+  impacts.push({x, y, t0: performance.now(), dir: dir >= 0 ? 1 : -1, big: !!big});
+  while(impacts.length > 24) impacts.shift();
+}
+function drawImpacts(t){
+  for(let i=impacts.length-1;i>=0;i--){
+    const e = impacts[i];
+    const p = (t - e.t0)/440;
+    if(p >= 1){ impacts.splice(i,1); continue; }
+    const a = e.dir > 0 ? 0 : Math.PI;
+    const R = e.big ? 1 : 0.72;
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    ctx.globalCompositeOperation = "lighter";
+    for(let k=0;k<3;k++){
+      const q = clamp(p - k*0.09, 0, 1);
+      if(q <= 0) continue;
+      ctx.strokeStyle = "rgba(255," + Math.round(214-k*34) + ",132," + (0.9*(1-q)).toFixed(3) + ")";
+      ctx.lineWidth = (6-k*1.2)*(1-q*0.65);
+      ctx.beginPath(); ctx.arc(0, 0, (12 + q*58*R), a-0.7, a+0.7); ctx.stroke();
+    }
+    const sp = Math.min(1, p*2.2);
+    if(sp < 1){
+      ctx.globalAlpha = 1-sp;
+      ctx.fillStyle = "#ffd98a";
+      ctx.beginPath();
+      const rr = (10 + sp*26)*R;
+      for(let k=0;k<10;k++){
+        const ang = -Math.PI/2 + k*Math.PI/5 + a*0.2;
+        const rad = (k%2) ? rr*0.44 : rr;
+        ctx.lineTo(Math.cos(ang)*rad, Math.sin(ang)*rad - 2);
+      }
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.9)";
+      ctx.beginPath(); ctx.arc(0, -2, (4 + sp*8)*R, 0, 7); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/* ---------- 소리 · 진동 ---------- */
+let AC = null;
+function audioCtx(){
+  if(!AC){
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if(Ctor){ try{ AC = new Ctor(); }catch(_){ AC = null; } }
+  }
+  if(AC && AC.state === "suspended"){ try{ AC.resume(); }catch(_){} }
+  return AC;
+}
+function beep(freq, at, dur, type, vol){
+  const ac = audioCtx(); if(!ac) return;
+  try{
+    const o = ac.createOscillator(), g = ac.createGain();
+    const t0 = ac.currentTime + at;
+    o.type = type || "square"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.16, t0+0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+    o.connect(g); g.connect(ac.destination);
+    o.start(t0); o.stop(t0+dur+0.02);
+  }catch(_){}
+}
+function punchSound(){ beep(230, 0, 0.09, "triangle", 0.10); beep(120, 0.012, 0.12, "sine", 0.10); }
+function alarmSound(){ beep(880, 0, 0.18); beep(700, 0.22, 0.18); beep(520, 0.44, 0.26); }
+function buzz(pattern){ try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(_){} }
+
+/* ---------- 브라우저 알림 ---------- */
+let notifyAsked = false, notifyMuted = false;
+function notifyState(){
+  const sup = ("Notification" in window);
+  return {supported: sup, permission: sup ? Notification.permission : "unsupported", muted: notifyMuted};
+}
+function syncBell(){
+  const pip = document.getElementById("bellPip");
+  const btn = document.getElementById("btnBell");
+  const st = notifyState();
+  const on = st.supported && st.permission === "granted" && !notifyMuted;
+  if(pip) pip.classList.toggle("on", on);
+  if(btn) btn.classList.toggle("on", on);
+}
+function askNotify(userAsked){
+  if(!("Notification" in window)){
+    if(userAsked) toast("이 브라우저는 알림을 지원하지 않아요");
+    return Promise.resolve(false);
+  }
+  if(Notification.permission === "granted"){
+    notifyMuted = false; syncBell();
+    if(userAsked) toast("🔔 알림 켜짐 · 창을 내려놔도 10방 알람이 와요");
+    return Promise.resolve(true);
+  }
+  if(Notification.permission === "denied"){
+    if(userAsked) toast("브라우저 설정에서 알림을 허용해 주세요");
+    syncBell(); return Promise.resolve(false);
+  }
+  try{
+    return Notification.requestPermission().then(p=>{
+      syncBell();
+      if(p === "granted"){
+        if(userAsked) toast("🔔 알림 켜짐 · 창을 내려놔도 10방 알람이 와요");
+        return true;
+      }
+      if(userAsked) toast("알림이 꺼져 있어요 · 주소창 옆 자물쇠에서 허용");
+      return false;
+    }).catch(()=>{ syncBell(); return false; });
+  }catch(_){ syncBell(); return Promise.resolve(false); }
+}
+function toggleBell(){
+  const st = notifyState();
+  if(!st.supported){ toast("이 브라우저는 알림을 지원하지 않아요"); return; }
+  if(st.permission === "granted"){
+    notifyMuted = !notifyMuted; syncBell();
+    toast(notifyMuted ? "🔕 알람 알림을 잠시 껐어요" : "🔔 알람 알림을 켰어요");
+    return;
+  }
+  askNotify(true);
+}
+
+/* ---------- 경고 배너 · 알람 ---------- */
+function showAlarmBanner(text){
+  const b = document.getElementById("alarmBanner");
+  const tx = document.getElementById("alarmText");
+  if(!b || !tx) return;
+  tx.textContent = text;
+  b.classList.add("show");
+  clearTimeout(b._h);
+  b._h = setTimeout(()=>b.classList.remove("show"), 6500);
+}
+function fireAlarm(fromName){
+  const who = cleanName(fromName) || "누군가";
+  const at = Date.now();
+  alarmCount++;
+  lastAlarm = {at, from: who, count: alarmCount, notified: false, permission: notifyState().permission};
+
+  showAlarmBanner(who + "님에게 정권찌르기 10방을 맞았어요!");
+  buzz([180,80,180,80,300]);
+  alarmSound();
+
+  const st = notifyState();
+  if(st.supported && st.permission === "granted" && !notifyMuted){
+    try{
+      const nf = new Notification("👊 뮤즈랜드 긴급 알람!", {
+        body: who + "님에게 정권찌르기 10방을 맞았어요!",
+        icon: "avatar.jpg", tag: "museland-alarm-10", renotify: true
+      });
+      nf.onclick = ()=>{ try{ window.focus(); }catch(_){} nf.close(); };
+      lastAlarm.notified = true;
+    }catch(e){
+      lastAlarm.notified = false;
+      lastAlarm.err = String((e && e.message) || e);
+    }
+  }
+  addLog({kind:"notice", ts:at, text:"💥 정권 10방! " + who + "님에게 맞고 알람이 울렸어요"});
+}
+
+/* ---------- 맞은 쪽 처리 ---------- */
+function handleHit(m){
+  const tNow = performance.now();
+  const from = peers.get(m.id);
+  if(from) from.punchAt = tNow;
+  let hx = (typeof m.x === "number") ? m.x : null;
+  let hy = (typeof m.y === "number") ? m.y : null;
+  if(hx === null && from){ hx = from.x; hy = from.y; }
+  // 내가 맞은 게 아니면 보는 사람 입장에서 떨어진 자리에 타격점
+  if(hx !== null && m.to !== me.id) spawnImpact(hx + (m.d||1)*46, hy - CHAR_H*0.55, m.d||1, true);
+  if(m.to !== me.id) return;
+
+  me.hits = (me.hits|0) + 1;
+  me.hitAt = tNow;
+  const fromName = cleanName(m.n) || "누군가";
+  if(hx !== null){
+    const away = (me.x >= hx) ? 1 : -1;
+    me.x = clamp(me.x + away*7, 40, WORLD.w-40);
+    me.y = clamp(me.y + ((me.y >= (hy||me.y)) ? 2 : -2), 60, WORLD.h-30);
+  }
+  spawnImpact(me.x, me.y - CHAR_H*0.55, m.d||1, true);
+  updateHitBadge(true);
+  addLog({kind:"notice", ts:Date.now(), text: fromName + " 님의 정권! (" + me.hits + "/10)"});
+  publish({t:"hurt", id:me.id, n:me.name, c:me.hits, hf:m.id});
+  if(me.hits >= HITS_FOR_ALARM){
+    fireAlarm(fromName);
+    me.hits = 0;
+    updateHitBadge(false);
+  }
+  publishState();
+}
+function sendHit(toId){
+  publish({t:"hit", id:me.id, n:me.name, to:toId,
+    x:Math.round(me.x), y:Math.round(me.y), d:me.dir});
+}
+
+const punchBtn = document.getElementById("punchBtn");
+const hitBadge = document.getElementById("hitBadge");
+function updateHitBadge(pulse){
+  if(!hitBadge) return;
+  const h = me.hits|0;
+  hitBadge.classList.toggle("show", h > 0);
+  hitBadge.textContent = "💥 " + h + "/10";
+  if(pulse && h > 0){
+    hitBadge.classList.remove("pulse");
+    void hitBadge.offsetWidth;
+    hitBadge.classList.add("pulse");
+  }
+}
+function doPunch(){
+  if(!me.joined) return;
+  const tNow = performance.now();
+  if(tNow - (me.lastPunch||0) < PUNCH_CD) return;
+  me.lastPunch = tNow;
+  me.punchAt = tNow;
+  if(!notifyAsked){ notifyAsked = true; askNotify(false); }
+  punchSound();
+  buzz(14);
+
+  const dir = me.dir >= 0 ? 1 : -1;
+  let best = null, bd = 1e9;
+  for(const [id,p] of peers){
+    if(performance.now() - p.seen > 8000) continue;
+    const dx = (p.x - me.x)*dir;
+    if(dx < 8 || dx > PUNCH_REACH) continue;
+    if(Math.abs(p.y - me.y) > 46) continue;
+    const d = Math.hypot(p.x-me.x, p.y-me.y);
+    if(d < bd){ bd = d; best = {id, p}; }
+  }
+  spawnImpact(me.x + dir*54, me.y - CHAR_H*0.55, dir, true);
+
+  if(punchBtn){
+    punchBtn.classList.add("fire", "cool");
+    setTimeout(()=>punchBtn.classList.remove("fire"), 170);
+    clearTimeout(punchBtn._h);
+    punchBtn._h = setTimeout(()=>punchBtn.classList.remove("cool"), PUNCH_CD);
+  }
+
+  if(best){
+    sendHit(best.id);
+    best.p.hitAt = tNow;
+    toast("👊 " + best.p.name + "님 명중!");
+    addLog({kind:"notice", ts:Date.now(), text:"👊 내가 " + best.p.name + "님에게 정권을 날렸어요"});
+  } else {
+    // NPC도 맞는다 (연출)
+    const tt = performance.now();
+    let npc = null;
+    for(const n of NPCS){
+      const nx = n.cx + Math.sin(tt*n.sx + n.ph)*n.ax;
+      const ny = n.cy + Math.cos(tt*n.sy + n.ph*1.7)*n.ay;
+      const dx = (nx - me.x)*dir;
+      if(dx < 8 || dx > PUNCH_REACH) continue;
+      if(Math.abs(ny - me.y) > 52) continue;
+      npc = {n, nx, ny}; break;
+    }
+    if(npc){
+      spawnImpact(npc.nx, npc.ny - CHAR_H*0.55, dir, true);
+      toast("👊 " + npc.n.name + " 명중!");
+    }
+  }
+  hideHint();
+}
+
+/* =========================================================
    입력
    ========================================================= */
 window.addEventListener("keydown", e=>{
   if(e.target && e.target.tagName === "INPUT") return;
   keys[e.key] = true;
+  if((e.key === " " || e.key === "j" || e.key === "J") && !e.repeat) doPunch();
   if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].includes(e.key)) e.preventDefault();
 });
 window.addEventListener("keyup", e=>{ keys[e.key] = false; });
@@ -2014,7 +2805,7 @@ function toWorld(clientX, clientY){
   };
 }
 stage.addEventListener("pointerdown", e=>{
-  if(e.target.closest(".hud, .panel, #hint, #sitBtn, #chatPanel")) return;
+  if(e.target.closest(".hud, .panel, #hint, #sitBtn, #chatPanel, #punchBtn, #hitBadge, #alarmBanner")) return;
   closePanels();
   const w = toWorld(e.clientX, e.clientY);
 
@@ -2176,30 +2967,50 @@ document.getElementById("itemChair").addEventListener("click", ()=> placeFurnitu
 document.getElementById("itemDesk").addEventListener("click", ()=> placeFurniture("desk"));
 document.getElementById("itemAll").addEventListener("click", ()=> placeFurniture("all"));
 sitBtn.addEventListener("click", toggleSit);
+if(punchBtn) punchBtn.addEventListener("click", (e)=>{ e.preventDefault(); doPunch(); });
+const bellBtn = document.getElementById("btnBell");
+if(bellBtn) bellBtn.addEventListener("click", toggleBell);
 window.addEventListener("keydown", e=>{ if(e.key === "Escape") closePanels(); });
 
-function buildChips(el){
-  if(!el) return;
-  el.innerHTML = "";
-  HUES.forEach((h,i)=>{
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (i === me.hue ? " sel" : "");
-    b.style.background = h.css;
-    b.dataset.hue = String(i);
-    b.title = h.name;
-    b.setAttribute("aria-label", h.name + " 털 색");
-    b.addEventListener("click", ()=> setHue(i));
-    el.appendChild(b);
+/* ---------- 옷 색(상의·하의·피부·머리) 칩 ---------- */
+function buildOutfitChips(){
+  OUTFIT_KINDS.forEach(k=>{
+    [k.panel, k.join].forEach(id=>{
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.innerHTML = "";
+      k.list.forEach((c,i)=>{
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (me.outfit[k.key] === i ? " sel" : "");
+        b.style.background = c.css;
+        b.dataset.kind = k.key;
+        b.dataset.idx = String(i);
+        b.title = c.name;
+        b.setAttribute("aria-label", k.label + " " + c.name);
+        b.addEventListener("click", ()=> setOutfit(k.key, i));
+        el.appendChild(b);
+      });
+    });
+  });
+  syncOutfitUI();
+}
+function syncOutfitUI(){
+  OUTFIT_KINDS.forEach(k=>{
+    document.querySelectorAll(".chip[data-kind='" + k.key + "']").forEach(c=>{
+      c.classList.toggle("sel", Number(c.dataset.idx) === me.outfit[k.key]);
+    });
+    document.querySelectorAll("." + k.cls).forEach(el=>{
+      el.textContent = k.list[me.outfit[k.key]].name;
+    });
   });
 }
-function setHue(i){
-  me.hue = clamp(i|0, 0, HUES.length-1);
-  try{ localStorage.setItem("ml_hue", String(me.hue)); }catch(_){}
-  document.querySelectorAll(".chip").forEach(c=> c.classList.toggle("sel", Number(c.dataset.hue) === me.hue));
-  document.querySelectorAll(".huename").forEach(el=> el.textContent = HUES[me.hue].name);
-  const hero = document.querySelector(".card img.hero");
-  if(hero){ hero.src = SPRITE_FILES[me.hue]; hero.alt = "뮤즈랜드 " + HUES[me.hue].name + " 캐릭터"; }
+function setOutfit(kind, i){
+  const k = OUTFIT_KINDS.find(x=>x.key === kind);
+  if(!k) return;
+  me.outfit[kind] = clamp(i|0, 0, k.list.length-1);
+  try{ localStorage.setItem("ml_outfit", JSON.stringify(me.outfit)); }catch(_){}
+  syncOutfitUI();
   publishState();
 }
 
@@ -2223,16 +3034,14 @@ faceFile.addEventListener("change", ()=>{
   });
 });
 
-/* 이전에 고른 색·얼굴 복원 */
-buildChips(document.getElementById("joinChips"));
-buildChips(document.getElementById("styleChips"));
-document.querySelectorAll(".huename").forEach(el=> el.textContent = HUES[me.hue].name);
+/* 이전에 고른 옷·얼굴 복원 */
+buildOutfitChips();
 (function restoreFace(){
   try{
     const f = localStorage.getItem("ml_face");
     if(f && f.indexOf("data:image/") === 0) setMyFace(f);
   }catch(_){}
-  syncFurnitureUI(); syncHud();
+  syncFurnitureUI(); syncHud(); syncBell(); updateHitBadge(false);
 })();
 
 /* 입장 */
@@ -2261,7 +3070,8 @@ document.getElementById("enter").addEventListener("click", ()=>{
   document.getElementById("join").style.display = "none";
   me.joined = true;
   connect();
-  syncHud(); syncSitUI();
+  syncHud(); syncSitUI(); syncBell(); updateHitBadge(false);
+  if(punchBtn) punchBtn.classList.add("show");
   setTimeout(hideHint, 6000);
 });
 document.getElementById("nick").addEventListener("keydown", e=>{
@@ -2273,6 +3083,8 @@ function setRoom(name){
   ROOM_NOW = String(name || "").trim().slice(0,20);
   TOPIC = roomTopicFor(ROOM_NOW);
   peers.clear(); faces.clear(); bubbles.clear();
+  me.hits = 0; me.punchAt = 0; me.hitAt = 0;
+  updateHitBadge(false);
 }
 (function initRoomUI(){
   const box = document.getElementById("roomName");
@@ -2296,6 +3108,39 @@ function setRoom(name){
   });
 })();
 
+/* ---------- 입장 화면 미리보기 ---------- */
+const joinPrev = document.getElementById("joinPreview");
+let jpCtx = joinPrev ? joinPrev.getContext("2d") : null;
+const JP_W = 142, JP_H = 166;
+function sizeJoinPreview(){
+  if(!joinPrev || !jpCtx) return;
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  joinPrev.width = Math.round(JP_W*dpr);
+  joinPrev.height = Math.round(JP_H*dpr);
+  joinPrev.style.width = JP_W + "px";
+  joinPrev.style.height = JP_H + "px";
+  jpCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+function drawJoinPreview(t){
+  if(!jpCtx) return;
+  jpCtx.clearRect(0, 0, JP_W, JP_H);
+  const bg = jpCtx.createRadialGradient(JP_W/2, JP_H*0.92, 3, JP_W/2, JP_H*0.92, 56);
+  bg.addColorStop(0, "rgba(217,164,98,.30)");
+  bg.addColorStop(1, "rgba(217,164,98,0)");
+  jpCtx.fillStyle = bg;
+  jpCtx.beginPath(); jpCtx.ellipse(JP_W/2, JP_H*0.92, 56, 15, 0, 0, 7); jpCtx.fill();
+  const prev = ctx;
+  ctx = jpCtx;
+  try{
+    drawLego(JP_W/2, JP_H*0.92, {
+      t, dir:1, moving:false, sit:0,
+      outfit: me.outfit, face: myFace, scale:1.15, seed:0
+    });
+  } finally { ctx = prev; }
+}
+sizeJoinPreview();
+window.addEventListener("resize", sizeJoinPreview);
+
 /* 시작 */
 const savedNick = localStorage.getItem("ml_nick");
 if(savedNick) document.getElementById("nick").value = savedNick;
@@ -2311,19 +3156,29 @@ window.addEventListener("beforeunload", ()=>{
 window.MUSELAND = {
   state(){ return {
     connected, latency, room: ROOM_NOW, topic: TOPIC,
-    me:{name:me.name,x:Math.round(me.x),y:Math.round(me.y),hue:me.hue, sit:me.sit,
+    me:{id:me.id, name:me.name,x:Math.round(me.x),y:Math.round(me.y),outfit:me.outfit, sit:me.sit, hits:me.hits|0,
         seat:me._seat ? {x:me._seat.x, y:me._seat.y, bench:!!me._seat.bench} : null,
         face:!!me.faceImg, faceLen:(me.faceImg||"").length,
         desk:me.desk, chair:me.chair},
     peers:[...peers.entries()].map(([id,p])=>({id, name:p.name, x:Math.round(p.x), y:Math.round(p.y), sit:p.sit||0,
-        hue:p.hue, face:faces.has(id), desk:p.desk||null, chair:p.chair||null,
+        outfit:p.outfit, hits:p.hits||0, face:faces.has(id), desk:p.desk||null, chair:p.chair||null,
         age:Math.round(performance.now()-p.seen)}))
   };},
   say(m){ chatInput.value = m; sendChat(); },
-  move(x,y){ me.x = x; me.y = y; },
+  move(x,y){ me.x = x; me.y = y; camera.x = x; camera.y = y; },
   broker(){ return BROKERS[brokerIdx % BROKERS.length]; },
-  sprites(){ return SPRITES.map(s=>({src:s.src, ready:s.ready, w:s.naturalWidth, h:s.naturalHeight})); },
-  hue(i){ setHue(i); },
+  outfit(kind, i){ if(kind && i !== undefined) setOutfit(kind, i); return me.outfit; },
+  punch(){ doPunch(); return me.hits|0; },
+  hits(){ return me.hits|0; },
+  hitBadge(){ return {shown: hitBadge.classList.contains("show"), text: hitBadge.textContent}; },
+  punchBtn(){ return {shown: punchBtn.classList.contains("show"), cool: punchBtn.classList.contains("cool")}; },
+  alarm(){ return {count: alarmCount, last: lastAlarm, banner: document.getElementById("alarmBanner").classList.contains("show"),
+    bannerText: document.getElementById("alarmText").textContent}; },
+  notify(){ return notifyState(); },
+  bell(){ toggleBell(); return notifyState(); },
+  punchAt(x, y){ me.x = x; me.y = y; doPunch(); },
+  effects(){ return impacts.length; },
+  zoom(z){ if(z) ZOOM = clamp(z, .3, 2.4); return ZOOM; },
   place(kind){ placeFurniture(kind); },
   placeSet(){ placeSet(); },
   sit(){ toggleSit(); },
@@ -2340,7 +3195,17 @@ window.MUSELAND = {
   msg(m){ handle(m); },
   clearFurniture(){ placeFurniture("all"); },
   setFaceUrl(u){ setMyFace(u); sendFace(true); },
-  face(){ return me.faceImg; }
+  face(){ return me.faceImg; },
+  faceRec(){ return {has: !!myFace, ready: !!(myFace && myFace.ready), url: !!(myFace && myFace.url),
+    imgW: myFace && myFace.img ? myFace.img.naturalWidth : 0,
+    warp: !!(myFace && FACE_WARP.get(myFace.img)),
+    state: myFace && myFace.img ? myFace.img.complete : null}; },
+  warpTest(){
+    try{
+      const c = warpedFace(myFace && myFace.img);
+      return c ? {ok:true, w:c.width, h:c.height} : {ok:false, why:"null"};
+    }catch(e){ return {ok:false, err: String(e && e.stack || e)}; }
+  },
 };
 })();
 </script>
