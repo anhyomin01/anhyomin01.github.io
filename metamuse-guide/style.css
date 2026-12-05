@@ -761,8 +761,8 @@ td b { font-weight: 700; }
 .flow-card h3 { font-size: 19px; letter-spacing: -0.03em; line-height: 1.35; }
 .flow-card > p { font-size: 14.5px; color: var(--text-sub); margin: 0; }
 .flow-list { list-style: none; padding: 0; margin: 2px 0 0; display: grid; gap: 7px; font-size: 13.8px; color: #3d4a64; line-height: 1.55; }
-.flow-list li { display: flex; gap: 7px; margin: 0; }
-.flow-list li::before { content: "·"; color: var(--blue); font-weight: 800; flex: none; }
+.flow-list li { position: relative; display: block; margin: 0; padding-left: 12px; }
+.flow-list li::before { content: "·"; position: absolute; left: 0; top: 0; color: var(--blue); font-weight: 800; }
 .flow-key {
   margin-top: auto; background: #f4f7ff; border: 1px solid #dce7ff; border-radius: 12px;
   padding: 12px 14px; font-size: 13.2px; color: #23375c; line-height: 1.62;
