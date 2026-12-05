@@ -731,6 +731,53 @@ td b { font-weight: 700; }
 .src-list { font-size: 13px; color: var(--text-sub); padding-left: 1.1em; }
 .src-list li { margin: 6px 0; }
 
+/* ---------- Home: 10초 요약 · 3단계 카드 ---------- */
+
+.quick-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; counter-reset: q; }
+.quick-list li {
+  position: relative; margin: 0; padding: 0 0 0 34px; counter-increment: q;
+}
+.quick-list li::before {
+  content: counter(q);
+  position: absolute; left: 0; top: 1px;
+  width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+  background: rgba(91, 140, 255, .22); border: 1px solid rgba(91, 140, 255, .45);
+  color: #dfe8ff; font-size: 12px; font-weight: 800; font-family: var(--mono);
+}
+.quick-list b { display: block; color: #fff; font-size: 14px; line-height: 1.4; letter-spacing: -0.02em; }
+.quick-list span { display: block; color: #a9b8d8; font-size: 12.5px; line-height: 1.55; margin-top: 2px; }
+
+.flow-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+  padding: 26px 22px 22px; box-shadow: var(--shadow-sm); height: 100%;
+}
+.flow-num {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--blue), #6f8dff); color: #fff;
+  font-size: 16px; font-weight: 800; font-family: var(--mono);
+  box-shadow: 0 6px 16px rgba(47, 107, 255, .28);
+}
+.flow-card h3 { font-size: 19px; letter-spacing: -0.03em; line-height: 1.35; }
+.flow-card > p { font-size: 14.5px; color: var(--text-sub); margin: 0; }
+.flow-list { list-style: none; padding: 0; margin: 2px 0 0; display: grid; gap: 7px; font-size: 13.8px; color: #3d4a64; line-height: 1.55; }
+.flow-list li { display: flex; gap: 7px; margin: 0; }
+.flow-list li::before { content: "·"; color: var(--blue); font-weight: 800; flex: none; }
+.flow-key {
+  margin-top: auto; background: #f4f7ff; border: 1px solid #dce7ff; border-radius: 12px;
+  padding: 12px 14px; font-size: 13.2px; color: #23375c; line-height: 1.62;
+}
+.flow-key b { color: #12224a; }
+.flow-link { font-size: 13.5px; font-weight: 700; color: var(--blue); margin-top: 2px; }
+.flow-link:hover { text-decoration: none; }
+
+.mini-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mini-compare div { background: #f7f9fd; border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; }
+.mini-compare b { display: block; font-size: 12.8px; letter-spacing: -0.02em; color: var(--text); }
+.mini-compare span { display: block; font-size: 11.8px; color: var(--text-weak); line-height: 1.5; margin-top: 3px; }
+
+.code-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1020px) {
@@ -769,6 +816,11 @@ td b { font-weight: 700; }
   .footer-grid { grid-template-columns: 1fr; gap: 26px; padding: 40px 20px 26px; }
   .result-grid { grid-template-columns: 1fr 1fr; }
   .step { padding: 14px 15px; gap: 11px; }
+  .flow-card { padding: 22px 18px 20px; }
+  .flow-card h3 { font-size: 18px; }
+  .mini-compare { grid-template-columns: 1fr; }
+  .quick-list li { padding-left: 31px; }
+  .quick-list b { font-size: 13.5px; }
   .code-chip { font-size: 17px; padding: 9px 13px; }
   .breadcrumb { padding-top: 14px; }
 }
