@@ -289,6 +289,110 @@
     .st-done { color: var(--mint); }
     .st-wait { color: var(--muted); }
 
+    /* Contest Status */
+    .cs-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin: 2px 0 6px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cs-chips::-webkit-scrollbar { display: none; }
+    .cs-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fbfaf6;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4c5462;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .cs-chip b {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: #eef1f5;
+      color: #5a6270;
+    }
+    .cs-chip.on { background: #3a4250; border-color: transparent; color: #fff; }
+    .cs-chip.on b { background: rgba(255,255,255,0.22); color: #fff; }
+    .cs-chip.on[data-status="lost"] { background: #67707f; }
+    .cs-chip.on[data-status="sms"] { background: var(--amber); }
+    .cs-chip.on[data-status="wait"] { background: var(--sky-deep); }
+    .cs-chip.on[data-status="win"] { background: var(--mint); }
+
+    .cs-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #8a929f;
+      margin: 11px 0 1px;
+      letter-spacing: -0.1px;
+    }
+    .cs-group:first-child { margin-top: 4px; }
+    .cs-group::after { content: ""; flex: 1; height: 1px; background: #f2efe8; }
+
+    .cs-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f5f2ec;
+    }
+    .cs-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .cs-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; }
+    .cs-dot.win { background: var(--mint); }
+    .cs-dot.lost { background: #9aa3b2; }
+    .cs-dot.sms { background: var(--amber); }
+    .cs-dot.wait { background: var(--sky); }
+    .cs-body { flex: 1; min-width: 0; }
+    .cs-name { font-size: 12.5px; font-weight: 700; letter-spacing: -0.2px; }
+    .cs-meta { font-size: 10.8px; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+    .cs-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .cs-pill.win { background: var(--mint-soft); color: var(--mint); }
+    .cs-pill.lost { background: #eff1f5; color: #67707f; }
+    .cs-pill.sms { background: var(--amber-soft); color: var(--amber); }
+    .cs-pill.wait { background: var(--sky-soft); color: var(--sky-deep); }
+
+    .cs-empty {
+      text-align: center;
+      padding: 20px 8px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .cs-empty .cs-empty-emoji { font-size: 22px; display: block; margin-bottom: 6px; }
+    .cs-foot {
+      margin-top: 11px;
+      background: #fbfaf6;
+      border: 1px solid #f0ece2;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 10.8px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .cs-foot b { color: #4c5462; font-weight: 700; }
+
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0;
@@ -341,14 +445,14 @@
     </div>
     <div class="live-pill">
       <span class="live-dot"></span>
-      <span>LIVE · 12.01</span>
+      <span>LIVE · 12.07</span>
     </div>
   </header>
 
   <section class="hero-card">
     <div class="speech-bubble">
       <div class="speech-who"><span class="mini-h">ㅎ</span> 하삼이</div>
-      <div class="speech-text">5번 블로그 <strong>임시저장 15건</strong> 대기 중! 오늘 10:30 공모전도 체크할게요.</div>
+      <div class="speech-text">12/7 공모전 발표 확인 완료! 미당첨 2건, <strong>문자 확인 7건</strong>이 남았어요.</div>
     </div>
     <div class="office-img-wrap" style="margin-top:8px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.7); box-shadow:0 4px 14px rgba(45,38,25,0.08);">
       <img src="./hero_desk_sm.jpg?v=8" alt="티니핑 하삼이 비서실" style="width:100%; height:290px; object-fit:cover; object-position:center 25%; display:block;" />
@@ -370,8 +474,8 @@
       <div class="stat-label">스레드</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num">10건+</div>
-      <div class="stat-label">공모전 대기</div>
+      <div class="stat-num">19건</div>
+      <div class="stat-label">발표 대기</div>
     </div>
   </section>
 
@@ -422,20 +526,37 @@
       <button class="ch-btn btn-lav"><span>상세 보기</span><span>→</span></button>
     </article>
 
-    <article class="channel-card contest" onclick="openDetail('contest')">
+    <article class="channel-card contest" onclick="jumpContest()">
       <div>
         <div class="ch-head">
           <div class="ch-name">🏆 공모전 · 경품</div>
-          <span class="ch-badge badge-amber">발표 대기</span>
+          <span class="ch-badge badge-amber">문자확인 7</span>
         </div>
         <div class="ch-body">
-          <div class="ch-item"><span>12/4 발표</span><span>신월곡·도서관</span></div>
-          <div class="ch-item"><span>12/7 발표</span><span>한전·저상버스</span></div>
-          <div class="ch-item"><span>일일 탐색</span><span>매일 10:30</span></div>
+          <div class="ch-item"><span>당첨</span><span>0건</span></div>
+          <div class="ch-item"><span>미당첨</span><span>2건</span></div>
+          <div class="ch-item"><span>발표 대기</span><span>19건</span></div>
         </div>
       </div>
-      <button class="ch-btn btn-amber"><span>상세 보기</span><span>→</span></button>
+      <button class="ch-btn btn-amber"><span>현황 보기</span><span>→</span></button>
     </article>
+  </section>
+
+  <!-- Contest · Survey Result Status -->
+  <section class="section-card" id="contestSection" style="margin-bottom:14px;">
+    <div class="section-title">
+      <span>🏆 공모전 · 설문 당첨 현황</span>
+      <span class="section-sub">12.07 14:15 기준</span>
+    </div>
+    <div class="cs-chips" id="csChips">
+      <button class="cs-chip on" data-status="all" onclick="filterContest('all', this)">전체 <b data-count="all">0</b></button>
+      <button class="cs-chip" data-status="win" onclick="filterContest('win', this)">당첨 <b data-count="win">0</b></button>
+      <button class="cs-chip" data-status="lost" onclick="filterContest('lost', this)">미당첨 <b data-count="lost">0</b></button>
+      <button class="cs-chip" data-status="sms" onclick="filterContest('sms', this)">문자확인 <b data-count="sms">0</b></button>
+      <button class="cs-chip" data-status="wait" onclick="filterContest('wait', this)">발표대기 <b data-count="wait">0</b></button>
+    </div>
+    <div id="csList"></div>
+    <div class="cs-foot">공개된 당첨자 명단과 휴대폰 끝자리 <b>7017</b>을 직접 대조했어요. 문자 확인 대상은 <b>010-6373-70**</b>로 오는 안내를 보면 되고, Gmail(<b>anhyomin01</b>) 당첨 메일은 현재 0건입니다. 발표 일정은 주최 측 사정으로 밀릴 수 있어요.</div>
   </section>
 
   <!-- Today's Routine -->
@@ -450,7 +571,11 @@
     </div>
     <div class="timeline-row">
       <div class="tl-left"><span class="tl-time">10:30</span><span>🎁 일일 공모전 · 상금 체크</span></div>
-      <span class="tl-status st-wait">예정</span>
+      <span class="tl-status st-done">완료</span>
+    </div>
+    <div class="timeline-row">
+      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 2건 미당첨</span></div>
+      <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
       <div class="tl-left"><span class="tl-time">18:00</span><span>🛍️ 쇼핑커넥트 히트 상품 추천</span></div>
@@ -505,16 +630,6 @@
           ["유튜브 5번 (사기전 1분컷)", "채널 세팅 중"],
           ["네이버 클립 1번", "채널 세팅 중"]
         ]
-      },
-      contest: {
-        title: "🏆 응모 완료 · 발표 예정",
-        items: [
-          ["신월곡1구역 네이밍", "12/4(금) 14:00 발표"],
-          ["국립중앙도서관 만족도", "12/4(금) 발표"],
-          ["한전 전력퀴즈 · 저상버스", "12/7(월) 발표"],
-          ["만족도조사 대행 13건", "12/7~18 순차 발표"],
-          ["식품진흥원 영문명칭 (KFIA)", "12월 말 발표"]
-        ]
       }
     };
 
@@ -529,6 +644,79 @@
     function closeModal() {
       document.getElementById("modalBackdrop").classList.remove("open");
     }
+
+    /* ── 공모전 · 설문 당첨 현황 (2026-12-07 14:15 기준) ── */
+    const CONTESTS = [
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "국립중앙도서관 2026 SNS 만족도 조사", m: "12/4 발표 · 당첨자 100명 명단 · 끝자리 7017 없음", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "산림청 I LOVE WOOD 대국민 설문", m: "12/7 발표 · 100명 명단(끝 2자리 마스킹) · 010-6373-70** 없음", p: "미당첨" },
+
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "서울광역청년센터 정보퐁퐁 만족도", m: "오늘 12/7 발송 · 커피 쿠폰 700명", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대한민국 구석구석 만족도", m: "오늘 12/7 발송 · GS25 3천원 2,500명 + 2만원 40명", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국전력 전력퀴즈 (11월분)", m: "공개 공지 없이 당첨자 개별 문자 · 투썸 아메리카노 100명", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대구도시개발공사 청아람 만족도", m: "기프티콘 100명 · 개별 발송", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국한의학연구원 SNS 만족도", m: "12월 중 개별 문자 · 공식 SNS 공지", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국건설기술연구원(KICT) 만족도", m: "추첨 후 개별 안내", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "용산 자치이음 페스타 우승팀 맞히기", m: "12/11까지 개별 발송 · 커피 5천원 100명", p: "문자확인" },
+
+      { s: "wait", g: "12/9 (수) · 재확인", t: "신월곡1구역 네이밍 공모", m: "심사 12/9 종료 후 발표 · 링크온:47 / 스카이온:47", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "저상 좌석버스 네이밍·아이콘", m: "12/7 발표일 미게시 · 선정자 개별 안내 · '편안타요'", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "제주관광빅데이터 2차 만족도", m: "공지 게시판 게시 여부 확인", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "세종시교육청 홍보 만족도", m: "기프티콘 113명", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "식약처 튼튼먹거리 매장 설문", m: "기프티콘 600명", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "경기관광공사 플랫폼 만족도", m: "여기어때 5만원 50명 · 컴포즈 500명", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "강릉시 대표홈페이지 만족도", m: "모바일 커피 1만원 30명", p: "12/9" },
+      { s: "wait", g: "12/9 (수) · 재확인", t: "지역문화진흥원 누리집·뉴스레터 만족도", m: "커피 기프티콘 500명 · 문자 안내", p: "12/9" },
+
+      { s: "wait", g: "12/11 (금)", t: "서산시 SNS 만족도 설문", m: "네이버페이 1만원", p: "12/11" },
+      { s: "wait", g: "12/11 (금)", t: "행정안전부 대표 홈페이지 만족도", m: "모바일 커피 1만원 200명", p: "12/11" },
+      { s: "wait", g: "12/11 (금)", t: "강원문화재단 설문조사", m: "모바일 커피 100명", p: "12/11" },
+
+      { s: "wait", g: "12/15 (화)", t: "한국관광 콘텐츠랩 만족도", m: "메가커피·네이버페이 1만원 1,300명", p: "12/15" },
+
+      { s: "wait", g: "12/16 (수)", t: "한전KPS 정보보안·개인정보 표어", m: "표어 3편 응모", p: "12/16" },
+      { s: "wait", g: "12/16 (수)", t: "질병관리청 건강 궁금증 톡", m: "모바일 커피 2만원 50명", p: "12/16" },
+
+      { s: "wait", g: "12/17 (목)", t: "김근태기념도서관 시민 공감 문장", m: "한 문장 + 300자 공모", p: "12/17" },
+      { s: "wait", g: "12/17 (목)", t: "인천항만공사 설문", m: "기프티콘 200명 · 문자·메일 발송", p: "12/17" },
+
+      { s: "wait", g: "12/18 (금)", t: "경기도뉴스포털 만족도", m: "네이버페이 5천원 400명", p: "12/18" },
+
+      { s: "wait", g: "12/24 (목)", t: "제60회 단종문화제 슬로건", m: "대상 100만원 등 총 200만원", p: "12/24" },
+      { s: "wait", g: "12/24 (목)", t: "서울 중구청 순신의 동작 이벤트", m: "투썸 아메리카노 500명", p: "12/24" }
+    ];
+
+    function renderContests(status) {
+      const list = document.getElementById("csList");
+      const items = CONTESTS.filter(c => status === "all" || c.s === status);
+      if (!items.length) {
+        list.innerHTML = '<div class="cs-empty"><span class="cs-empty-emoji">🎉</span>아직 당첨은 없어요.<br>문자 확인 7건에서 첫 소식이 올 수 있어요.</div>';
+        return;
+      }
+      let html = "", lastG = null;
+      items.forEach(c => {
+        if (c.g !== lastG) { html += `<div class="cs-group">${c.g}</div>`; lastG = c.g; }
+        html += `<div class="cs-row"><span class="cs-dot ${c.s}"></span><div class="cs-body"><div class="cs-name">${c.t}</div><div class="cs-meta">${c.m}</div></div><span class="cs-pill ${c.s}">${c.p}</span></div>`;
+      });
+      list.innerHTML = html;
+    }
+
+    function filterContest(status, btn) {
+      document.querySelectorAll(".cs-chip").forEach(el => el.classList.toggle("on", el === btn));
+      renderContests(status);
+    }
+
+    function jumpContest() {
+      document.getElementById("contestSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    (function initContests() {
+      const counts = { all: CONTESTS.length, win: 0, lost: 0, sms: 0, wait: 0 };
+      CONTESTS.forEach(c => { counts[c.s] = (counts[c.s] || 0) + 1; });
+      document.querySelectorAll("[data-count]").forEach(el => {
+        el.textContent = counts[el.getAttribute("data-count")] || 0;
+      });
+      renderContests("all");
+    })();
   </script>
 </body>
 </html>
