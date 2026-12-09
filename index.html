@@ -441,14 +441,14 @@
     </div>
     <div class="live-pill">
       <span class="live-dot"></span>
-      <span>LIVE · 12.07</span>
+      <span>LIVE · 12.09</span>
     </div>
   </header>
 
   <section class="hero-card">
     <div class="speech-bubble">
       <div class="speech-who"><span class="mini-h">ㅎ</span> 하삼이</div>
-      <div class="speech-text">12/7 공모전 발표 확인 완료! 미당첨 2건, <strong>문자 확인 7건</strong>이 남았어요.</div>
+      <div class="speech-text">12/9 공모전·설문 발표 확인 완료! 오늘 4건은 미당첨이고, <strong>문자 확인 9건</strong>이 남았어요.</div>
     </div>
     <div class="office-img-wrap" style="margin-top:8px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.7); box-shadow:0 4px 14px rgba(45,38,25,0.08);">
       <img src="./hero_desk_sm.jpg?v=8" alt="티니핑 하삼이 비서실" style="width:100%; height:290px; object-fit:cover; object-position:center 25%; display:block;" />
@@ -470,7 +470,7 @@
       <div class="stat-label">스레드</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num">19건</div>
+      <div class="stat-num">13건</div>
       <div class="stat-label">발표 대기</div>
     </div>
   </section>
@@ -526,12 +526,12 @@
       <div>
         <div class="ch-head">
           <div class="ch-name">🏆 공모전 · 경품</div>
-          <span class="ch-badge badge-amber">문자확인 7</span>
+          <span class="ch-badge badge-amber">문자확인 9</span>
         </div>
         <div class="ch-body">
           <div class="ch-item"><span>당첨</span><span>0건</span></div>
-          <div class="ch-item"><span>미당첨</span><span>2건</span></div>
-          <div class="ch-item"><span>발표 대기</span><span>19건</span></div>
+          <div class="ch-item"><span>미당첨</span><span>6건</span></div>
+          <div class="ch-item"><span>발표 대기</span><span>13건</span></div>
         </div>
       </div>
       <button class="ch-btn btn-amber"><span>현황 보기</span><span>→</span></button>
@@ -542,7 +542,7 @@
   <section class="section-card" id="contestSection" style="margin-bottom:14px;">
     <div class="section-title">
       <span>🏆 공모전 · 설문 당첨 현황</span>
-      <span class="section-sub">12.07 14:15 기준</span>
+      <span class="section-sub">12.09 14:10 기준</span>
     </div>
     <div class="cs-chips" id="csChips">
       <button class="cs-chip on" data-status="all" onclick="filterContest('all', this)">전체 <b data-count="all">0</b></button>
@@ -570,7 +570,7 @@
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 2건 미당첨</span></div>
+      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 4건 미당첨</span></div>
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
@@ -641,31 +641,30 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    /* ── 공모전 · 설문 당첨 현황 (2026-12-07 14:15 기준) ── */
+    /* ── 공모전 · 설문 당첨 현황 (2026-12-09 14:10 기준) ── */
     const CONTESTS = [
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "국립중앙도서관 2026 SNS 만족도 조사", m: "12/4 발표 · 당첨자 100명 명단 · 끝자리 7017 없음", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "산림청 I LOVE WOOD 대국민 설문", m: "12/7 발표 · 100명 명단(끝 2자리 마스킹) · 끝자리 7017 없음", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "저상 좌석버스 네이밍·아이콘", m: "12/8 발표 · 6명 명단(끝자리 7017 없음) · '편안타요'", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "식약처 튼튼먹거리 매장 설문", m: "12/9 발표 · 600명 명단(sourjelly.pick 없음)", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "경기관광공사 플랫폼 만족도", m: "12/9 발표 · 550명 명단(끝자리 7017 없음)", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "강릉시 대표홈페이지 만족도", m: "12/9 발표 · 당첨자 명단(끝자리 7017 없음)", p: "미당첨" },
 
-      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "서울광역청년센터 정보퐁퐁 만족도", m: "오늘 12/7 발송 · 커피 쿠폰 700명", p: "문자확인" },
-      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대한민국 구석구석 만족도", m: "오늘 12/7 발송 · GS25 3천원 2,500명 + 2만원 40명", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "서울광역청년센터 정보퐁퐁 만족도", m: "12/7 발송 · 커피 쿠폰 700명", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대한민국 구석구석 만족도", m: "12/7 발송 · GS25 3천원 2,500명 + 2만원 40명", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국전력 전력퀴즈 (11월분)", m: "공개 공지 없이 당첨자 개별 문자 · 투썸 아메리카노 100명", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대구도시개발공사 청아람 만족도", m: "기프티콘 100명 · 개별 발송", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국한의학연구원 SNS 만족도", m: "12월 중 개별 문자 · 공식 SNS 공지", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국건설기술연구원(KICT) 만족도", m: "추첨 후 개별 안내", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "용산 자치이음 페스타 우승팀 맞히기", m: "12/11까지 개별 발송 · 커피 5천원 100명", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "지역문화진흥원 누리집·뉴스레터 만족도", m: "12/9 발표 · 커피 기프티콘 500명 · 개별 문자 안내", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "제주관광빅데이터 2차 만족도", m: "공지 게시판 별도 발표 없음 · 개별 안내 확인", p: "문자확인" },
 
-      { s: "wait", g: "12/9 (수) · 재확인", t: "신월곡1구역 네이밍 공모", m: "심사 12/9 종료 후 발표 · 링크온:47 / 스카이온:47", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "저상 좌석버스 네이밍·아이콘", m: "12/7 발표일 미게시 · 선정자 개별 안내 · '편안타요'", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "제주관광빅데이터 2차 만족도", m: "공지 게시판 게시 여부 확인", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "세종시교육청 홍보 만족도", m: "기프티콘 113명", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "식약처 튼튼먹거리 매장 설문", m: "기프티콘 600명", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "경기관광공사 플랫폼 만족도", m: "여기어때 5만원 50명 · 컴포즈 500명", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "강릉시 대표홈페이지 만족도", m: "모바일 커피 1만원 30명", p: "12/9" },
-      { s: "wait", g: "12/9 (수) · 재확인", t: "지역문화진흥원 누리집·뉴스레터 만족도", m: "커피 기프티콘 500명 · 문자 안내", p: "12/9" },
-
-      { s: "wait", g: "12/11 (금)", t: "서산시 SNS 만족도 설문", m: "네이버페이 1만원", p: "12/11" },
-      { s: "wait", g: "12/11 (금)", t: "행정안전부 대표 홈페이지 만족도", m: "모바일 커피 1만원 200명", p: "12/11" },
-      { s: "wait", g: "12/11 (금)", t: "강원문화재단 설문조사", m: "모바일 커피 100명", p: "12/11" },
+      { s: "wait", g: "12/11 (금) · 발표·재확인", t: "신월곡1구역 네이밍 공모", m: "12/9 기준 미게시 · 심사 종료 후 발표 예정 · 링크온:47 / 스카이온:47", p: "12/11" },
+      { s: "wait", g: "12/11 (금) · 발표·재확인", t: "세종시교육청 홍보 만족도", m: "12/9 기준 미게시 · 기프티콘 113명", p: "12/11" },
+      { s: "wait", g: "12/11 (금) · 발표·재확인", t: "서산시 SNS 만족도 설문", m: "네이버페이 1만원", p: "12/11" },
+      { s: "wait", g: "12/11 (금) · 발표·재확인", t: "행정안전부 대표 홈페이지 만족도", m: "모바일 커피 1만원 200명", p: "12/11" },
+      { s: "wait", g: "12/11 (금) · 발표·재확인", t: "강원문화재단 설문조사", m: "모바일 커피 100명", p: "12/11" },
 
       { s: "wait", g: "12/15 (화)", t: "한국관광 콘텐츠랩 만족도", m: "메가커피·네이버페이 1만원 1,300명", p: "12/15" },
 
@@ -685,7 +684,7 @@
       const list = document.getElementById("csList");
       const items = CONTESTS.filter(c => status === "all" || c.s === status);
       if (!items.length) {
-        list.innerHTML = '<div class="cs-empty"><span class="cs-empty-emoji">🎉</span>아직 당첨은 없어요.<br>문자 확인 7건에서 첫 소식이 올 수 있어요.</div>';
+        list.innerHTML = '<div class="cs-empty"><span class="cs-empty-emoji">🎉</span>아직 당첨은 없어요.<br>문자 확인 9건에서 첫 소식이 올 수 있어요.</div>';
         return;
       }
       let html = "", lastG = null;
