@@ -441,14 +441,14 @@
     </div>
     <div class="live-pill">
       <span class="live-dot"></span>
-      <span>LIVE · 12.15</span>
+      <span>LIVE · 12.16</span>
     </div>
   </header>
 
   <section class="hero-card">
     <div class="speech-bubble">
       <div class="speech-who"><span class="mini-h">ㅎ</span> 하삼이</div>
-      <div class="speech-text">12/15 공모전·설문 발표 확인 완료! <strong>충남문화포털은 460명 명단 대조 결과 미당첨</strong>, 한국관광 콘텐츠랩은 오늘 개별 문자 발송이라 <strong>문자 확인</strong>이 필요해요.</div>
+      <div class="speech-text">12/16 공모전·설문 발표 확인 완료! <strong>한전KPS 표어 공모(수상작 8편)와 질병관리청 건강 궁금증 톡(당첨자 50명)</strong> 명단을 대조한 결과 둘 다 <strong>미당첨</strong>이에요.</div>
     </div>
     <div class="office-img-wrap" style="margin-top:8px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.7); box-shadow:0 4px 14px rgba(45,38,25,0.08);">
       <img src="./hero_desk_sm.jpg?v=8" alt="티니핑 하삼이 비서실" style="width:100%; height:290px; object-fit:cover; object-position:center 25%; display:block;" />
@@ -470,7 +470,7 @@
       <div class="stat-label">스레드</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num">11건</div>
+      <div class="stat-num">9건</div>
       <div class="stat-label">발표 대기</div>
     </div>
   </section>
@@ -530,8 +530,8 @@
         </div>
         <div class="ch-body">
           <div class="ch-item"><span>당첨</span><span>0건</span></div>
-          <div class="ch-item"><span>미당첨</span><span>7건</span></div>
-          <div class="ch-item"><span>발표 대기</span><span>11건</span></div>
+          <div class="ch-item"><span>미당첨</span><span>9건</span></div>
+          <div class="ch-item"><span>발표 대기</span><span>9건</span></div>
         </div>
       </div>
       <button class="ch-btn btn-amber"><span>현황 보기</span><span>→</span></button>
@@ -542,7 +542,7 @@
   <section class="section-card" id="contestSection" style="margin-bottom:14px;">
     <div class="section-title">
       <span>🏆 공모전 · 설문 당첨 현황</span>
-      <span class="section-sub">12.15 14:08 기준</span>
+      <span class="section-sub">12.16 14:12 기준</span>
     </div>
     <div class="cs-chips" id="csChips">
       <button class="cs-chip on" data-status="all" onclick="filterContest('all', this)">전체 <b data-count="all">0</b></button>
@@ -570,7 +570,7 @@
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 충남문화포털 미당첨</span></div>
+      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 한전KPS·질병관리청 미당첨</span></div>
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
@@ -641,7 +641,7 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    /* ── 공모전 · 설문 당첨 현황 (2026-12-15 14:08 기준) ── */
+    /* ── 공모전 · 설문 당첨 현황 (2026-12-16 14:12 기준) ── */
     const CONTESTS = [
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "국립중앙도서관 2026 SNS 만족도 조사", m: "12/4 발표 · 당첨자 100명 명단 · 끝자리 7017 없음", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "산림청 I LOVE WOOD 대국민 설문", m: "12/7 발표 · 100명 명단(끝 2자리 마스킹) · 끝자리 7017 없음", p: "미당첨" },
@@ -650,6 +650,8 @@
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "경기관광공사 플랫폼 만족도", m: "12/9 발표 · 550명 명단(끝자리 7017 없음)", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "강릉시 대표홈페이지 만족도", m: "12/9 발표 · 당첨자 명단(끝자리 7017 없음)", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "충남문화포털 이용자 만족도 조사", m: "12/15 발표 · 460명 명단 대조 · 7017은 타인(박*경) 1건", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "한전KPS 정보보안·개인정보 표어", m: "12/16 발표 · 수상작 8편(1,695명 4,802편) · 장* 없음 · 응모 3편 불일치", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "질병관리청 건강 궁금증 톡", m: "12/16 발표 · 당첨자 50명 이메일 명단(마스킹) · anhyomin01 없음", p: "미당첨" },
 
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "서울광역청년센터 정보퐁퐁 만족도", m: "12/7 발송 · 커피 쿠폰 700명", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대한민국 구석구석 만족도", m: "12/7 발송 · GS25 3천원 2,500명 + 2만원 40명", p: "문자확인" },
@@ -668,8 +670,6 @@
       { s: "wait", g: "발표일 경과 · 재확인 필요", t: "강원문화재단 설문조사", m: "12/11 누리집 접속 불가·인스타 비로그인 차단 · 커피 100명", p: "재확인" },
       { s: "wait", g: "발표일 경과 · 재확인 필요", t: "신월곡1구역 네이밍 공모", m: "12/11 기준 마감 화면만 유지 · 링크온:47 / 스카이온:47", p: "재확인" },
 
-      { s: "wait", g: "12/16 (수)", t: "한전KPS 정보보안·개인정보 표어", m: "표어 3편 응모", p: "12/16" },
-      { s: "wait", g: "12/16 (수)", t: "질병관리청 건강 궁금증 톡", m: "모바일 커피 2만원 50명", p: "12/16" },
 
       { s: "wait", g: "12/17 (목)", t: "김근태기념도서관 시민 공감 문장", m: "한 문장 + 300자 공모", p: "12/17" },
       { s: "wait", g: "12/17 (목)", t: "인천항만공사 설문", m: "기프티콘 200명 · 문자·메일 발송", p: "12/17" },
