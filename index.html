@@ -441,14 +441,14 @@
     </div>
     <div class="live-pill">
       <span class="live-dot"></span>
-      <span>LIVE · 12.16</span>
+      <span>LIVE · 12.17</span>
     </div>
   </header>
 
   <section class="hero-card">
     <div class="speech-bubble">
       <div class="speech-who"><span class="mini-h">ㅎ</span> 하삼이</div>
-      <div class="speech-text">12/16 공모전·설문 발표 확인 완료! <strong>한전KPS 표어 공모(수상작 8편)와 질병관리청 건강 궁금증 톡(당첨자 50명)</strong> 명단을 대조한 결과 둘 다 <strong>미당첨</strong>이에요.</div>
+      <div class="speech-text">12/17 발표 확인 완료! <strong>김근태기념도서관 '시민 공감 문장'</strong>은 수상자 30명 명단에 끝자리 <strong>7017</strong>이 없어 <strong>미당첨</strong>, <strong>인천항만공사 설문</strong>은 오늘 기프티콘 200명에게 <strong>일괄 문자 발송</strong> 예정이라 문자함만 보면 돼요.</div>
     </div>
     <div class="office-img-wrap" style="margin-top:8px; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.7); box-shadow:0 4px 14px rgba(45,38,25,0.08);">
       <img src="./hero_desk_sm.jpg?v=8" alt="티니핑 하삼이 비서실" style="width:100%; height:290px; object-fit:cover; object-position:center 25%; display:block;" />
@@ -470,7 +470,7 @@
       <div class="stat-label">스레드</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num">9건</div>
+      <div class="stat-num">7건</div>
       <div class="stat-label">발표 대기</div>
     </div>
   </section>
@@ -526,12 +526,12 @@
       <div>
         <div class="ch-head">
           <div class="ch-name">🏆 공모전 · 경품</div>
-          <span class="ch-badge badge-amber">문자확인 11</span>
+          <span class="ch-badge badge-amber">문자확인 12</span>
         </div>
         <div class="ch-body">
           <div class="ch-item"><span>당첨</span><span>0건</span></div>
-          <div class="ch-item"><span>미당첨</span><span>9건</span></div>
-          <div class="ch-item"><span>발표 대기</span><span>9건</span></div>
+          <div class="ch-item"><span>미당첨</span><span>10건</span></div>
+          <div class="ch-item"><span>발표 대기</span><span>7건</span></div>
         </div>
       </div>
       <button class="ch-btn btn-amber"><span>현황 보기</span><span>→</span></button>
@@ -542,7 +542,7 @@
   <section class="section-card" id="contestSection" style="margin-bottom:14px;">
     <div class="section-title">
       <span>🏆 공모전 · 설문 당첨 현황</span>
-      <span class="section-sub">12.16 14:12 기준</span>
+      <span class="section-sub">12.17 14:40 기준</span>
     </div>
     <div class="cs-chips" id="csChips">
       <button class="cs-chip on" data-status="all" onclick="filterContest('all', this)">전체 <b data-count="all">0</b></button>
@@ -570,7 +570,7 @@
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 한전KPS·질병관리청 미당첨</span></div>
+      <div class="tl-left"><span class="tl-time">14:30</span><span>🏆 공모전 발표 확인 · 김근태도서관 미당첨 · 인천항만 문자 대기</span></div>
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
@@ -641,7 +641,7 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    /* ── 공모전 · 설문 당첨 현황 (2026-12-16 14:12 기준) ── */
+    /* ── 공모전 · 설문 당첨 현황 (2026-12-17 14:40 기준) ── */
     const CONTESTS = [
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "국립중앙도서관 2026 SNS 만족도 조사", m: "12/4 발표 · 당첨자 100명 명단 · 끝자리 7017 없음", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "산림청 I LOVE WOOD 대국민 설문", m: "12/7 발표 · 100명 명단(끝 2자리 마스킹) · 끝자리 7017 없음", p: "미당첨" },
@@ -652,6 +652,7 @@
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "충남문화포털 이용자 만족도 조사", m: "12/15 발표 · 460명 명단 대조 · 7017은 타인(박*경) 1건", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "한전KPS 정보보안·개인정보 표어", m: "12/16 발표 · 수상작 8편(1,695명 4,802편) · 장* 없음 · 응모 3편 불일치", p: "미당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "질병관리청 건강 궁금증 톡", m: "12/16 발표 · 당첨자 50명 이메일 명단(마스킹) · anhyomin01 없음", p: "미당첨" },
+      { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "김근태기념도서관 시민 공감 문장", m: "12/17 14:00 발표 · 수상자 30명 명단(끝자리 7017 없음) · '장' 성 없음", p: "미당첨" },
 
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "서울광역청년센터 정보퐁퐁 만족도", m: "12/7 발송 · 커피 쿠폰 700명", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "대한민국 구석구석 만족도", m: "12/7 발송 · GS25 3천원 2,500명 + 2만원 40명", p: "문자확인" },
@@ -664,6 +665,7 @@
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "제주관광빅데이터 2차 만족도", m: "공지 게시판 별도 발표 없음 · 개별 안내 확인", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "세종시교육청 홍보 만족도", m: "12/9 인스타·개별 문자 발표 · 기프티콘 113명", p: "문자확인" },
       { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "한국관광 콘텐츠랩 만족도", m: "12/15 개별 문자 발송 · 메가커피 1,270명·네이버페이 30명 · Gmail 0건", p: "문자확인" },
+      { s: "sms", g: "공개 명단 없음 · 개별 문자 발송", t: "인천항만공사 웹서비스 만족도", m: "12/17 일괄 문자 발송 · 커피 기프티콘 200명 · 공개 명단 없음", p: "문자확인" },
 
       { s: "wait", g: "발표일 경과 · 재확인 필요", t: "서산시 SNS 만족도 설문", m: "12/11 14시 기준 공식 블로그 미게시 · 네이버페이 1만원 100명", p: "재확인" },
       { s: "wait", g: "발표일 경과 · 재확인 필요", t: "행정안전부 대표 홈페이지 만족도", m: "12/11 14시 기준 알립니다·블로그 미게시 · 커피 1만원 200명", p: "재확인" },
@@ -671,8 +673,6 @@
       { s: "wait", g: "발표일 경과 · 재확인 필요", t: "신월곡1구역 네이밍 공모", m: "12/11 기준 마감 화면만 유지 · 링크온:47 / 스카이온:47", p: "재확인" },
 
 
-      { s: "wait", g: "12/17 (목)", t: "김근태기념도서관 시민 공감 문장", m: "한 문장 + 300자 공모", p: "12/17" },
-      { s: "wait", g: "12/17 (목)", t: "인천항만공사 설문", m: "기프티콘 200명 · 문자·메일 발송", p: "12/17" },
 
       { s: "wait", g: "12/18 (금)", t: "경기도뉴스포털 만족도", m: "네이버페이 5천원 400명", p: "12/18" },
 
@@ -684,7 +684,7 @@
       const list = document.getElementById("csList");
       const items = CONTESTS.filter(c => status === "all" || c.s === status);
       if (!items.length) {
-        list.innerHTML = '<div class="cs-empty"><span class="cs-empty-emoji">🎉</span>아직 당첨은 없어요.<br>문자 확인 11건에서 첫 소식이 올 수 있어요.</div>';
+        list.innerHTML = '<div class="cs-empty"><span class="cs-empty-emoji">🎉</span>아직 당첨은 없어요.<br>문자 확인 12건에서 첫 소식이 올 수 있어요.</div>';
         return;
       }
       let html = "", lastG = null;
