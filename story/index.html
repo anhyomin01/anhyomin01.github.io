@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pip the Little Dino's Bedtime Sounds · Free sample</title>
-<meta name="description" content="A tap-and-listen bedtime picture book for ages 2–5. Tap the picture to hear the sound and the story, in English or Korean. Free 3-page sample of the 9-page book.">
+<meta name="description" content="A tap-and-listen bedtime picture book for ages 2–5. Tap the picture to hear the story and the sound, and tap the hidden spots in every scene. In English or Korean. Free 3-page sample of the 9-page book.">
 <meta name="theme-color" content="#0f1a2b">
 <meta property="og:title" content="Pip the Little Dino's Bedtime Sounds — a tap-and-listen bedtime book">
-<meta property="og:description" content="Tap the picture, hear the sound, hear the story. English + Korean narration. Free sample.">
+<meta property="og:description" content="Tap the picture, find the hidden sounds, hear the story. English + Korean narration. Free sample.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://anhyomin01.github.io/story/assets/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%A6%95%3C/text%3E%3C/svg%3E">
@@ -40,32 +40,62 @@
   .book{position:relative;background:var(--cream);border-radius:26px;padding:8px 8px 0;box-shadow:var(--shadow);border:1px solid #efe3cf}
   .stage{position:relative;border-radius:19px;overflow:hidden;background:#0d1726;aspect-ratio:4/3;isolation:isolate}
   @media (min-width:720px){ .stage{aspect-ratio:16/9} }
-  .pageimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);
+  .pageimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:none;
     animation:pageIn .62s cubic-bezier(.2,.75,.25,1) both}
-  @keyframes pageIn{from{opacity:0;transform:scale(1.06) translateY(6px)}to{opacity:1;transform:scale(1.02) translateY(0)}}
+  @keyframes pageIn{from{opacity:0;transform:scale(1.05) translateY(6px)}to{opacity:1;transform:none}}
   .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,28,.22) 0%,rgba(8,16,28,0) 34%,rgba(8,16,28,.12) 72%,rgba(8,16,28,.46) 100%);pointer-events:none}
-  .tapzone{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tapzone{position:absolute;inset:0;z-index:1;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tapzone:focus-visible{outline:3px solid #ffd479;outline-offset:-6px}
-  .soundword{position:absolute;left:14px;bottom:14px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(17px,3.6vw,22px);
+  .soundword{position:absolute;left:14px;bottom:14px;z-index:3;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(17px,3.6vw,22px);
     color:#20303f;background:rgba(255,252,244,.94);padding:9px 16px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(10,20,30,.28);
     display:inline-flex;align-items:center;gap:9px;animation:bob 2.6s ease-in-out infinite}
   .soundword .spk{font-size:1.05em;line-height:1}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  .tap-hint{position:absolute;right:12px;bottom:12px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.02em;
-    background:rgba(14,24,38,.42);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;pointer-events:none;
-    display:flex;align-items:center;gap:7px}
-  .tap-hint .pulse{width:8px;height:8px;border-radius:50%;background:#ffd479;animation:pulse 1.6s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,212,121,.7)}70%{box-shadow:0 0 0 9px rgba(255,212,121,0)}100%{box-shadow:0 0 0 0 rgba(255,212,121,0)}}
-  .coverTitle{position:absolute;inset:0 0 auto;padding:min(6vw,34px) min(6vw,34px) 0;pointer-events:none;text-align:left}
+  .tap-hint{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 10px;padding:9px 10px 0;
+    color:#6b6157;pointer-events:none;line-height:1.35;text-align:center}
+  .tap-hint .hint-main{font-size:clamp(11.5px,2.5vw,13px);font-weight:800;color:#544a3c;letter-spacing:.01em}
+  .tap-hint .hint-sub{font-size:clamp(10px,2.1vw,11.5px);font-weight:600;color:#7d7262;opacity:.9}
+  .tap-hint .star{color:#e0a93a;margin-right:4px}
+  .tap-hint.off{display:none}
+  /* hidden picture sounds (hotspots) */
+  .hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;cursor:pointer;
+    border-radius:50%;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;overflow:visible}
+  .hotspot:focus-visible{outline:3px solid #ffd479;outline-offset:2px}
+  .hotspot .glint{pointer-events:none;line-height:1;font-size:clamp(13px,2.4vw,19px);color:#fff7d6;
+    text-shadow:0 0 8px rgba(255,222,140,.95),0 0 18px rgba(255,222,140,.65);opacity:0;transform:scale(.6);
+    animation:glint 4.2s ease-in-out infinite}
+  @keyframes glint{0%,68%,100%{opacity:0;transform:scale(.55) rotate(0deg)}
+    76%{opacity:.95;transform:scale(1.18) rotate(22deg)}84%{opacity:.35;transform:scale(.9) rotate(-10deg)}92%{opacity:.7;transform:scale(1.05) rotate(6deg)}}
+  .hotspot .ring{position:absolute;inset:8%;border-radius:50%;border:2px solid rgba(255,240,190,0);pointer-events:none;opacity:0}
+  .hotspot.pop .ring{animation:ringOut .85s ease-out both}
+  @keyframes ringOut{0%{transform:scale(.3);border-color:rgba(255,240,190,.95);opacity:1}100%{transform:scale(1.3);border-color:rgba(255,240,190,0);opacity:0}}
+  .hotspot .glow{position:absolute;inset:-10%;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,rgba(255,232,160,.55) 0%,rgba(255,232,160,0) 68%)}
+  .hotspot.pop .glow{animation:glowPop .8s ease-out both}
+  @keyframes glowPop{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.05)}100%{opacity:0;transform:scale(1.35)}}
+  .hotspot.pop .glint{animation:popStar .85s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes popStar{0%{transform:scale(.7) rotate(0);opacity:.5}35%{transform:scale(2.1) rotate(28deg);opacity:1}
+    70%{transform:scale(1.15) rotate(-8deg);opacity:1}100%{transform:scale(1.35) rotate(0);opacity:.85}}
+  .hotspot .spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+    background:#ffe9a8;box-shadow:0 0 8px #ffd479;pointer-events:none;opacity:0}
+  .hotspot.pop .spark{animation:sparkFly .8s ease-out both}
+  @keyframes sparkFly{0%{opacity:1;transform:translate(0,0) scale(1)}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+  .hotspot .cap{position:absolute;top:calc(100% + 2px);left:50%;transform:translate(-50%,5px);white-space:nowrap;
+    background:rgba(255,252,244,.96);color:#2f2a26;font-weight:800;font-size:clamp(12px,2.2vw,14px);
+    padding:6px 12px 7px;border-radius:999px;box-shadow:0 6px 16px rgba(10,20,30,.3);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .hotspot.pop .cap{opacity:1;transform:translate(-50%,0)}
+  .coverTitle{position:absolute;inset:0 0 auto;padding:min(6vw,34px) min(6vw,34px) 0;pointer-events:none;text-align:left;z-index:1}
   .coverTitle h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#31363a;
     font-size:clamp(26px,5.6vw,50px);line-height:1.06;letter-spacing:-.01em;max-width:12em;text-shadow:0 2px 18px rgba(255,255,255,.65)}
   .coverTitle p{margin:10px 0 0;font-size:clamp(12px,2.4vw,15px);font-weight:700;color:#5d655f;letter-spacing:.04em;text-transform:uppercase}
   /* text + controls */
   .textbar{padding:16px 12px 14px}
-  .storytext{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,3.1vw,25px);line-height:1.5;color:#332d27;
+  .storytext{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(17.5px,2.8vw,23px);line-height:1.55;color:#332d27;
     min-height:2.9em;animation:textIn .5s ease both}
   @keyframes textIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-  .ko .storytext{font-family:"Apple SD Gothic Neo","Malgun Gothic",ui-rounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+  .ko .storytext{font-family:"Apple SD Gothic Neo","Malgun Gothic",ui-rounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.7}
   .bar{display:flex;align-items:center;gap:9px;margin-top:14px;flex-wrap:wrap}
   .navbtn{border:1px solid #e2d6c2;background:#fff;color:#3a332c;font:inherit;font-weight:800;font-size:15px;
     width:46px;height:46px;border-radius:14px;cursor:pointer;display:grid;place-items:center;line-height:1;flex:0 0 auto;
@@ -125,6 +155,7 @@
 
   <main class="book" id="book">
     <div class="stage" id="stage"></div>
+    <div class="tap-hint" id="tapHint" aria-live="polite"></div>
     <div class="textbar">
       <p class="storytext" id="storytext"></p>
       <div class="bar">
@@ -149,7 +180,6 @@ const PAGES = [
  {
   "img": "assets/img/p1_cover.webp",
   "sfx": "assets/audio/sfx/chime.mp3",
-  "audio": null,
   "audio_en": "assets/audio/en/p1.mp3",
   "audio_ko": "assets/audio/ko/p1.mp3",
   "word": {
@@ -157,16 +187,59 @@ const PAGES = [
    "ko": "딸랑!"
   },
   "text": {
-   "en": "Pip the Little Dino's Bedtime Sounds — a story to tap, listen and yawn to.",
-   "ko": "꼬마 공룡 핍의 잠자리 소리 — 톡톡 누르고 듣는 잠자리 그림책."
+   "en": "Pip the Little Dino's Bedtime Sounds — a story to tap, listen and yawn to. The stars are twinkling, the moon is glowing, and the whole house is hushed and still. Snuggle under your blanket, little one. Let's find out which bedtime sounds are waiting for Pip tonight.",
+   "ko": "꼬마 공룡 핍의 잠자리 소리, 톡톡 누르고 듣는 그림책. 별들은 반짝반짝, 달님은 은은히 빛나고, 온 집 안은 조용해요. 담요 속에 폭 안기고 귀를 기울여 볼까요? 오늘 밤 핍 곁에 어떤 소리가 찾아올까요?"
   },
   "alt": "Pip the little mint-green dinosaur sits in bed holding a knitted star, a crescent moon in the round window",
+  "hotspots": [
+   {
+    "id": "p1_h1",
+    "x": 45.0,
+    "y": 56.0,
+    "r": 6.5,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": "assets/audio/hot/en/p1_h1.mp3",
+     "ko": "assets/audio/hot/ko/p1_h1.mp3"
+    }
+   },
+   {
+    "id": "p1_h2",
+    "x": 62.5,
+    "y": 44.0,
+    "r": 5.5,
+    "label": {
+     "en": "Twinkle, twinkle!",
+     "ko": "반짝반짝!"
+    },
+    "sfx": "assets/audio/sfx/twinkle.mp3",
+    "say": null
+   },
+   {
+    "id": "p1_h3",
+    "x": 48.5,
+    "y": 71.5,
+    "r": 5.5,
+    "label": {
+     "en": "Star",
+     "ko": "별 인형"
+    },
+    "sfx": null,
+    "say": {
+     "en": "assets/audio/hot/en/p1_h3.mp3",
+     "ko": "assets/audio/hot/ko/p1_h3.mp3"
+    }
+   }
+  ],
   "free": true
  },
  {
   "img": "assets/img/p2_awake.webp",
   "sfx": "assets/audio/sfx/creak.mp3",
-  "audio": null,
   "audio_en": "assets/audio/en/p2.mp3",
   "audio_ko": "assets/audio/ko/p2.mp3",
   "word": {
@@ -174,16 +247,56 @@ const PAGES = [
    "ko": "끼익"
   },
   "text": {
-   "en": "Pip is not sleepy. Not one bit. His eyes are wide open… blink, blink.",
-   "ko": "핍은 하나도 졸리지 않아요. 눈이 동그랗게 떠 있어요. 깜빡, 깜빡."
+   "en": "Pip is not sleepy. Not one bit! His eyes are wide open… blink, blink. He wiggles his toes under the quilt and listens to the quiet house. “I wonder what sounds the night will bring,” whispers Pip. Tonight might be a little bedtime adventure.",
+   "ko": "핍은 하나도 졸리지 않아요. 눈이 동그랗게 떠 있어요. 깜빡, 깜빡! 이불 속에서 발가락을 꼼지락거리며 조용한 집에 귀를 기울여요. “오늘 밤엔 어떤 소리가 들려올까?” 핍이 속삭여요. 오늘 밤이 기대돼요."
   },
   "alt": "Pip lies in bed with his eyes wide open, a lamp glowing beside him",
+  "hotspots": [
+   {
+    "id": "p2_h1",
+    "x": 31.0,
+    "y": 43.0,
+    "r": 6.5,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": "assets/audio/hot/en/p2_h1.mp3",
+     "ko": "assets/audio/hot/ko/p2_h1.mp3"
+    }
+   },
+   {
+    "id": "p2_h2",
+    "x": 51.0,
+    "y": 32.0,
+    "r": 5.5,
+    "label": {
+     "en": "Click! Let there be light.",
+     "ko": "딸깍! 불이 켜졌어요."
+    },
+    "sfx": "assets/audio/sfx/click.mp3",
+    "say": null
+   },
+   {
+    "id": "p2_h3",
+    "x": 75,
+    "y": 28,
+    "r": 5.5,
+    "label": {
+     "en": "Twinkle, twinkle!",
+     "ko": "반짝반짝!"
+    },
+    "sfx": "assets/audio/sfx/twinkle.mp3",
+    "say": null
+   }
+  ],
   "free": true
  },
  {
   "img": "assets/img/p3_whoosh.webp",
   "sfx": "assets/audio/sfx/whoosh.mp3",
-  "audio": null,
   "audio_en": "assets/audio/en/p3.mp3",
   "audio_ko": "assets/audio/ko/p3.mp3",
   "word": {
@@ -191,16 +304,56 @@ const PAGES = [
    "ko": "휘익"
   },
   "text": {
-   "en": "Shhh… what was that? Whoosh goes the wind, and the curtain dances.",
-   "ko": "쉿, 저게 무슨 소리지? 윙, 바람이 불어요. 커튼이 살랑살랑 춤을 춰요."
+   "en": "Shhh… what was that? Whoosh goes the wind, and the curtain dances — left, right, left, like a soft white wave. Pip kneels up in bed and peeks at the window, where the moon is smiling between the clouds. “Hello, wind,” whispers Pip. “Are you singing me a lullaby?”",
+   "ko": "쉿, 저게 무슨 소리지? 윙, 바람이 불어요. 커튼이 하얀 파도처럼 살랑살랑 춤을 춰요. 핍은 무릎을 세우고 창가를 내다봐요. 구름 사이로 달님이 방긋 웃고 있네요. “안녕, 바람아. 자장가를 불러 주는 거야?”"
   },
   "alt": "Pip kneels up in bed listening as the curtain dances in the wind",
+  "hotspots": [
+   {
+    "id": "p3_h1",
+    "x": 65.0,
+    "y": 32.0,
+    "r": 7.0,
+    "label": {
+     "en": "Whoosh!",
+     "ko": "휘익!"
+    },
+    "sfx": "assets/audio/sfx/whoosh.mp3",
+    "say": null
+   },
+   {
+    "id": "p3_h2",
+    "x": 80,
+    "y": 26,
+    "r": 5.0,
+    "label": {
+     "en": "Twinkle, twinkle!",
+     "ko": "반짝반짝!"
+    },
+    "sfx": "assets/audio/sfx/twinkle.mp3",
+    "say": null
+   },
+   {
+    "id": "p3_h3",
+    "x": 35.0,
+    "y": 35.0,
+    "r": 6.5,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": "assets/audio/hot/en/p3_h3.mp3",
+     "ko": "assets/audio/hot/ko/p3_h3.mp3"
+    }
+   }
+  ],
   "free": true
  },
  {
   "img": "assets/img/p4_owl.webp",
   "sfx": "assets/audio/sfx/owl.mp3",
-  "audio": null,
   "audio_en": null,
   "audio_ko": null,
   "word": {
@@ -208,16 +361,56 @@ const PAGES = [
    "ko": "부엉!"
   },
   "text": {
-   "en": "Hoo! Hoo! says Owl at the window. Hello, Owl. Hoo, hoo!",
-   "ko": "부엉, 부엉! 창가의 부엉이가 인사해요. 안녕, 부엉아. 부엉, 부엉!"
+   "en": "Hoo! Hoo! says Owl at the window. Hello, Owl. Hoo, hoo! His golden eyes blink in the moonlight, and he fluffs up his feathers. “Good evening, Pip,” hoots Owl softly. “The night is clear and the stars are wide awake.” Pip waves his little claw and giggles.",
+   "ko": "부엉, 부엉! 창가의 부엉이가 인사해요. 안녕, 부엉아! 부엉, 부엉! 눈이 달빛 아래 반짝이고, 깃털이 폭신하게 부풀어요. “좋은 저녁이야, 핍. 밤은 맑고, 별들도 깨어 있단다.” 핍은 발톱을 흔들며 웃어요."
   },
   "alt": "A round brown owl sits on the window sill hooting at Pip",
+  "hotspots": [
+   {
+    "id": "p4_h1",
+    "x": 74.0,
+    "y": 47.0,
+    "r": 6.0,
+    "label": {
+     "en": "Hoo! Hoo!",
+     "ko": "부엉! 부엉!"
+    },
+    "sfx": "assets/audio/sfx/owl.mp3",
+    "say": null
+   },
+   {
+    "id": "p4_h2",
+    "x": 79,
+    "y": 20,
+    "r": 5.0,
+    "label": {
+     "en": "Twinkle, twinkle!",
+     "ko": "반짝반짝!"
+    },
+    "sfx": "assets/audio/sfx/twinkle.mp3",
+    "say": null
+   },
+   {
+    "id": "p4_h3",
+    "x": 32.0,
+    "y": 43.0,
+    "r": 6.5,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   }
+  ],
   "free": false
  },
  {
   "img": "assets/img/p5_rain.webp",
   "sfx": "assets/audio/sfx/rain.mp3",
-  "audio": null,
   "audio_en": null,
   "audio_ko": null,
   "word": {
@@ -225,16 +418,59 @@ const PAGES = [
    "ko": "톡, 톡"
   },
   "text": {
-   "en": "Tap, tap, tap. Rain taps on the roof — a soft, sleepy song.",
-   "ko": "톡, 톡, 톡. 지붕 위에 비가 내려요. 자장가 같은 소리예요."
+   "en": "Tap, tap, tap. Rain taps on the roof — a soft, sleepy song. Drop by drop it draws little rivers on the glass. Pip listens, a cup of warm milk beside him. The rain whispers shhh, like a cozy hug. “Again,” yawns Pip. “Sing it once more.”",
+   "ko": "톡, 톡, 톡. 지붕 위에 비가 내려요. 자장가 같은 소리예요. 빗방울이 창문을 두드리며 유리 위에 시냇물을 그려요. 핍은 따뜻한 이불 속에서 빗소리를 들어요. “한 번 더 불러 줘.” 핍이 하품하며 말해요."
   },
   "alt": "Rain runs down the round window while Pip listens snug in bed",
+  "hotspots": [
+   {
+    "id": "p5_h1",
+    "x": 74.0,
+    "y": 24.0,
+    "r": 7.0,
+    "label": {
+     "en": "Tap, tap, tap",
+     "ko": "톡, 톡, 톡"
+    },
+    "sfx": "assets/audio/sfx/rain.mp3",
+    "say": null
+   },
+   {
+    "id": "p5_h2",
+    "x": 17.0,
+    "y": 57.0,
+    "r": 5.0,
+    "label": {
+     "en": "Warm milk",
+     "ko": "따뜻한 우유"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   },
+   {
+    "id": "p5_h3",
+    "x": 36.0,
+    "y": 39.0,
+    "r": 6.0,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   }
+  ],
   "free": false
  },
  {
   "img": "assets/img/p6_cat.webp",
   "sfx": "assets/audio/sfx/purr.mp3",
-  "audio": null,
   "audio_en": null,
   "audio_ko": null,
   "word": {
@@ -242,16 +478,56 @@ const PAGES = [
    "ko": "골골"
   },
   "text": {
-   "en": "Purr, purr, purr. Kitty curls up on the quilt, warm and round.",
-   "ko": "골골골. 고양이가 이불 위에 동그랗게 앉았어요. 따뜻해요."
+   "en": "Purr, purr, purr. Kitty curls up on the quilt, warm and round. Her ginger fur rises and falls slowly, and her whiskers twitch. Pip pats her gently, one, two, three. “Sleep tight, Kitty,” he whispers. Outside, the crescent moon peeks through the curtains.",
+   "ko": "골골골. 고양이가 이불 위에 동그랗게 누웠어요. 주황빛 털이 잠결에 오르락내리락, 수염이 씰룩거려요. 핍은 고양이를 살살 쓰다듬어요. “잘 자, 고양아.” 창 밖에선 초승달이 두 친구를 바라봐요."
   },
   "alt": "A ginger cat curls up asleep on the quilt while Pip pats it",
+  "hotspots": [
+   {
+    "id": "p6_h1",
+    "x": 60.0,
+    "y": 62.0,
+    "r": 7.0,
+    "label": {
+     "en": "Purr, purr, purr",
+     "ko": "골골골"
+    },
+    "sfx": "assets/audio/sfx/purr.mp3",
+    "say": null
+   },
+   {
+    "id": "p6_h2",
+    "x": 82,
+    "y": 15,
+    "r": 5.0,
+    "label": {
+     "en": "Twinkle, twinkle!",
+     "ko": "반짝반짝!"
+    },
+    "sfx": "assets/audio/sfx/twinkle.mp3",
+    "say": null
+   },
+   {
+    "id": "p6_h3",
+    "x": 33.0,
+    "y": 41.0,
+    "r": 6.0,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   }
+  ],
   "free": false
  },
  {
   "img": "assets/img/p7_cricket.webp",
   "sfx": "assets/audio/sfx/cricket.mp3",
-  "audio": null,
   "audio_en": null,
   "audio_ko": null,
   "word": {
@@ -259,16 +535,56 @@ const PAGES = [
    "ko": "귀뚤"
   },
   "text": {
-   "en": "Chirp, chirp! Little Cricket sings by the lamp. Tick, tock, says the clock.",
-   "ko": "귀뚤귀뚤! 귀뚜라미가 램프 옆에서 노래해요. 째깍째깍, 시계도 노래해요."
+   "en": "Chirp, chirp! Little Cricket sings by the lamp. Tick, tock, says the clock. The cricket's tiny song floats up with the golden notes, clear as a silver bell. He plays his tiny violin, and the clock keeps the beat. Pip snuggles deeper under the blanket. The bedroom is full of music tonight.",
+   "ko": "귀뚤귀뚤! 귀뚜라미가 램프 옆에서 노래해요. 째깍째깍, 시계도 박자를 맞춰요. 작은 노랫소리가 노란 음표를 타고 둥실둥실 올라가요. 은방울처럼 맑고 고운 소리예요. 핍은 이불 속으로 더 깊이 들어가요."
   },
   "alt": "A tiny green cricket sings beside the ticking clock and the lamp",
+  "hotspots": [
+   {
+    "id": "p7_h1",
+    "x": 79,
+    "y": 47,
+    "r": 5.5,
+    "label": {
+     "en": "Chirp, chirp!",
+     "ko": "귀뚤귀뚤!"
+    },
+    "sfx": "assets/audio/sfx/cricket.mp3",
+    "say": null
+   },
+   {
+    "id": "p7_h2",
+    "x": 72.0,
+    "y": 58.0,
+    "r": 5.5,
+    "label": {
+     "en": "Tick, tock",
+     "ko": "째깍째깍"
+    },
+    "sfx": "assets/audio/sfx/tick.mp3",
+    "say": null
+   },
+   {
+    "id": "p7_h3",
+    "x": 29.0,
+    "y": 42.0,
+    "r": 6.5,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   }
+  ],
   "free": false
  },
  {
   "img": "assets/img/p8_mama.webp",
   "sfx": "assets/audio/sfx/thump.mp3",
-  "audio": null,
   "audio_en": null,
   "audio_ko": null,
   "word": {
@@ -276,16 +592,59 @@ const PAGES = [
    "ko": "두근"
   },
   "text": {
-   "en": "Mama comes close. Thump, thump, goes her heart. “I love you, Pip,” she whispers.",
-   "ko": "엄마가 다가와 안아 줘요. 두근, 두근, 엄마 심장 소리. “사랑해, 핍아.”"
+   "en": "Mama comes close and wraps her arms around Pip. Thump, thump, goes her heart, slow and steady, like a lullaby drum. “I love you, Pip,” she whispers. “I love you to the moon and back.” Pip hugs her tight and breathes in the warm smell of Mama. Safe and loved, he closes his eyes.",
+   "ko": "엄마가 다가와 핍을 꼭 안아 줘요. 두근, 두근, 엄마 심장 소리가 나직하게 들려요. 자장가 북소리 같아요. “사랑해, 핍아. 저 달까지 갔다가 돌아올 만큼 사랑해.” 핍은 엄마 냄새를 폭 쉬며 스르르 눈을 감아요."
   },
   "alt": "Mama dinosaur kneels by the bed and hugs Pip close",
+  "hotspots": [
+   {
+    "id": "p8_h1",
+    "x": 45.5,
+    "y": 46.0,
+    "r": 6.0,
+    "label": {
+     "en": "Pip",
+     "ko": "핍"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   },
+   {
+    "id": "p8_h2",
+    "x": 44.5,
+    "y": 25.0,
+    "r": 6.5,
+    "label": {
+     "en": "Mama",
+     "ko": "엄마"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   },
+   {
+    "id": "p8_h3",
+    "x": 57.5,
+    "y": 50.0,
+    "r": 4.8,
+    "label": {
+     "en": "Lullaby",
+     "ko": "자장가"
+    },
+    "sfx": "assets/audio/sfx/lullaby.mp3",
+    "say": null
+   }
+  ],
   "free": false
  },
  {
   "img": "assets/img/p9_goodnight.webp",
   "sfx": "assets/audio/sfx/chime.mp3",
-  "audio": null,
   "audio_en": null,
   "audio_ko": null,
   "word": {
@@ -293,10 +652,51 @@ const PAGES = [
    "ko": "쉿"
   },
   "text": {
-   "en": "Pip's eyes grow heavy. Snug and safe, he falls asleep. Goodnight, Pip. Shhh…",
-   "ko": "핍의 눈꺼풀이 스르르 내려와요. 포근하고 안전하게, 스르르 잠이 들어요. 잘 자, 핍아. 쉿."
+   "en": "Pip's eyes grow heavy. His little yawn turns into a big one, and his star toy cuddles close to his cheek. Snug and safe, he falls asleep. The cat dreams softly at his feet, and the moon keeps watch outside the window. Goodnight, Pip. Goodnight, little one. Shhh…",
+   "ko": "핍의 눈꺼풀이 스르르 내려와요. 하품이 점점 커지고, 별 인형이 볼에 파묻혀요. 포근하고 안전하게 잠이 들어요. 고양이는 발치에서 꿈을 꾸고, 달님은 창밖에서 밤을 지켜요. 잘 자, 핍아. 쉿…"
   },
   "alt": "Pip is fast asleep with his star toy, the cat asleep at his feet",
+  "hotspots": [
+   {
+    "id": "p9_h1",
+    "x": 34.0,
+    "y": 66.0,
+    "r": 5.5,
+    "label": {
+     "en": "Star",
+     "ko": "별 인형"
+    },
+    "sfx": null,
+    "say": {
+     "en": null,
+     "ko": null
+    }
+   },
+   {
+    "id": "p9_h2",
+    "x": 80,
+    "y": 12,
+    "r": 5.0,
+    "label": {
+     "en": "Twinkle, twinkle!",
+     "ko": "반짝반짝!"
+    },
+    "sfx": "assets/audio/sfx/twinkle.mp3",
+    "say": null
+   },
+   {
+    "id": "p9_h3",
+    "x": 69.0,
+    "y": 71.0,
+    "r": 6.5,
+    "label": {
+     "en": "Purr, purr…",
+     "ko": "골골…"
+    },
+    "sfx": "assets/audio/sfx/purr.mp3",
+    "say": null
+   }
+  ],
   "free": false
  }
 ];
@@ -310,6 +710,7 @@ let i = 0;
 let lang = "en";
 let playing = false;
 let audioOK = false;
+let lastHot = null;
 const stage = document.getElementById("stage");
 const storytext = document.getElementById("storytext");
 const dots = document.getElementById("dots");
@@ -322,12 +723,19 @@ const sfxAudio = new Audio();
 sfxAudio.preload = "auto";
 const narrAudio = new Audio();
 narrAudio.preload = "auto";
+const hotAudio = new Audio();
+hotAudio.preload = "auto";
 sfxAudio.volume = 0.55;
 narrAudio.volume = 1;
+hotAudio.volume = 1;
 
 const T = {
-  en: {read:"Read to me", again:"Read again", tap:"Tap the picture to hear it", locked:"Locked page"},
-  ko: {read:"읽어 주기", again:"다시 듣기", tap:"그림을 톡 누르면 소리가 나요", locked:"잠긴 페이지"}
+  en: {read:"Read to me", again:"Read again", tap:"Tap the picture to hear it", locked:"Locked page",
+       explore:"Tap the picture to explore sounds!", exploreSub:"그림 속 숨은 소리를 눌러보세요!",
+       hot:"Tap for a sound: "},
+  ko: {read:"읽어 주기", again:"다시 듣기", tap:"그림을 톡 누르면 소리가 나요", locked:"잠긴 페이지",
+       explore:"그림 속 숨은 소리를 눌러보세요!", exploreSub:"Tap the picture to explore sounds",
+       hot:"숨은 소리 듣기: "}
 };
 
 /* ---------- helpers ---------- */
@@ -338,7 +746,8 @@ function toast(msg){
   clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove("on"), 2600);
 }
 function stopAudio(){
-  try{ narrAudio.pause(); sfxAudio.pause(); }catch(e){}
+  try{ narrAudio.pause(); sfxAudio.pause(); hotAudio.pause(); }catch(e){}
+  clearTimeout(playPage._t);
   playing = false; readB.classList.remove("playing");
   readLbl.textContent = T[lang].read;
   readB.querySelector(".ic").innerHTML = "&#9654;";
@@ -352,6 +761,7 @@ function playPage(page, withSfx=true){
   if(!src) return;
   try{
     if(withSfx && page.sfx){
+      sfxAudio.volume = 0.55;
       sfxAudio.src = page.sfx;
       sfxAudio.currentTime = 0;
       const p = sfxAudio.play();
@@ -381,6 +791,74 @@ readB.addEventListener("click", ()=>{
   playPage(p, false);
 });
 
+/* ---------- hidden picture sounds (hotspots) ---------- */
+function playHotspot(h, el){
+  stopAudio();
+  try{ hotAudio.pause(); hotAudio.currentTime = 0; }catch(e){}
+  document.querySelectorAll(".hotspot.pop").forEach(x=>{ if(x!==el) x.classList.remove("pop"); });
+  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  clearTimeout(el._pt); el._pt = setTimeout(()=>el.classList.remove("pop"), 1500);
+  if(h.sfx){
+    try{
+      sfxAudio.volume = 0.78;
+      sfxAudio.src = h.sfx; sfxAudio.currentTime = 0;
+      const p = sfxAudio.play(); if(p && p.catch) p.catch(()=>{});
+    }catch(e){}
+    lastHot = {id:h.id, kind:"sfx", src:h.sfx};
+  } else if(h.say && h.say[lang]){
+    try{
+      hotAudio.src = h.say[lang]; hotAudio.currentTime = 0;
+      const p = hotAudio.play(); if(p && p.catch) p.catch(()=>{});
+    }catch(e){}
+    lastHot = {id:h.id, kind:"say", src:h.say[lang]};
+  }
+  window.__lastHot = lastHot;
+}
+
+function makeHotspot(h){
+  const el = document.createElement("button");
+  el.type = "button"; el.className = "hotspot"; el.id = "hot_" + h.id;
+  el.dataset.x = h.x; el.dataset.y = h.y; el.dataset.r = h.r;
+  el.setAttribute("aria-label", T[lang].hot + h.label[lang]);
+  const ring = document.createElement("span"); ring.className = "ring"; el.appendChild(ring);
+  const glow = document.createElement("span"); glow.className = "glow"; el.appendChild(glow);
+  const g = document.createElement("span"); g.className = "glint"; g.textContent = "✦"; el.appendChild(g);
+  const angs = [-150, -95, -35, 25, 85, 145];
+  angs.forEach((a, k)=>{
+    const s = document.createElement("span"); s.className = "spark";
+    const dist = 24 + (k % 3) * 8;
+    s.style.setProperty("--dx", (Math.cos(a * Math.PI / 180) * dist).toFixed(1) + "px");
+    s.style.setProperty("--dy", (Math.sin(a * Math.PI / 180) * dist).toFixed(1) + "px");
+    s.style.animationDelay = (k * 0.025) + "s";
+    el.appendChild(s);
+  });
+  const cap = document.createElement("span"); cap.className = "cap"; cap.textContent = h.label[lang]; el.appendChild(cap);
+  const order = PAGES[i].hotspots.findIndex(x=>x.id === h.id);
+  g.style.animationDelay = (0.5 + order * 1.35) + "s";
+  el.addEventListener("click", (ev)=>{ ev.stopPropagation(); playHotspot(h, el); });
+  return el;
+}
+
+/* map image-space % (x,y,r of the illustration) onto the object-fit:cover stage */
+function layoutHotspots(){
+  const imgEl = stage.querySelector(".pageimg");
+  if(!imgEl || !imgEl.naturalWidth) return;
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const iw = imgEl.naturalWidth, ih = imgEl.naturalHeight;
+  const s = Math.max(sw / iw, sh / ih);
+  const dw = iw * s, dh = ih * s;
+  const ox = (sw - dw) / 2, oy = (sh - dh) / 2;
+  stage.querySelectorAll(".hotspot").forEach(el=>{
+    const hx = parseFloat(el.dataset.x) / 100, hy = parseFloat(el.dataset.y) / 100, hr = parseFloat(el.dataset.r) / 100;
+    const size = Math.max(44, Math.round(hr * 2 * dw));
+    el.style.width = size + "px"; el.style.height = size + "px";
+    el.style.left = Math.round(ox + hx * dw) + "px";
+    el.style.top = Math.round(oy + hy * dh) + "px";
+  });
+}
+let rsT = 0;
+window.addEventListener("resize", ()=>{ clearTimeout(rsT); rsT = setTimeout(layoutHotspots, 80); });
+
 /* ---------- render ---------- */
 function render(){
   const p = PAGES[i];
@@ -393,6 +871,7 @@ function render(){
   img.src = p.img;
   img.alt = p.alt || "";
   img.setAttribute("draggable","false");
+  img.addEventListener("load", layoutHotspots);
   stage.appendChild(img);
 
   const shade = document.createElement("div");
@@ -413,19 +892,21 @@ function render(){
   tap.addEventListener("click", ()=>playPage(p, true));
   stage.appendChild(tap);
 
+  (p.hotspots || []).forEach(h=> stage.appendChild(makeHotspot(h)));
+
   if(p.word){
     const w = document.createElement("button");
     w.type = "button"; w.className = "soundword";
     w.innerHTML = '<span class="spk">&#128266;</span><span>' + (lang === "en" ? p.word.en : p.word.ko) + '</span>';
     w.setAttribute("aria-label", (lang==="en"?"Play the sound: ":"소리 듣기: ") + (lang === "en" ? p.word.en : p.word.ko));
-    w.addEventListener("click", (ev)=>{ ev.stopPropagation(); stopAudio(); try{ sfxAudio.src = p.sfx; sfxAudio.currentTime=0; const pr=sfxAudio.play(); if(pr&&pr.catch)pr.catch(()=>{}); }catch(e){} });
+    w.addEventListener("click", (ev)=>{ ev.stopPropagation(); stopAudio(); sfxAudio.volume = 0.55; try{ sfxAudio.src = p.sfx; sfxAudio.currentTime=0; const pr=sfxAudio.play(); if(pr&&pr.catch)pr.catch(()=>{}); }catch(e){} });
     stage.appendChild(w);
   }
 
-  const hint = document.createElement("div");
-  hint.className = "tap-hint";
-  hint.innerHTML = '<span class="pulse"></span>' + T[lang].tap;
-  if(i <= 1) stage.appendChild(hint);
+  const hint = document.getElementById("tapHint");
+  hint.classList.remove("off");
+  hint.innerHTML = '<span class="hint-main"><span class="star">&#10022;</span>' + T[lang].explore + '</span>'
+    + '<span class="hint-sub">' + T[lang].exploreSub + '</span>';
 
   storytext.textContent = lang === "en" ? p.text.en : p.text.ko;
   storytext.style.animation = "none"; void storytext.offsetWidth; storytext.style.animation = "";
@@ -434,11 +915,13 @@ function render(){
   nextB.disabled = i >= PAGES.length - 1;
   readB.style.display = "";
   [...dots.children].forEach((d,k)=>{ d.setAttribute("aria-current", k === i ? "true" : "false"); });
+  layoutHotspots();
 }
 
 function renderLocked(){
   stage.innerHTML = "";
   stage.style.aspectRatio = "auto";
+  document.getElementById("tapHint").classList.add("off");
   const box = document.createElement("div");
   box.className = "lock";
   box.innerHTML =
@@ -450,7 +933,8 @@ function renderLocked(){
           ? "Pip still has five sounds to find before he sleeps — an owl, the rain, a purring cat, a singing cricket and one warm hug."
           : "핍이 잠들기 전에 만날 소리가 다섯 개 더 있어요. 부엉이, 빗소리, 골골대는 고양이, 노래하는 귀뚜라미, 그리고 따뜻한 안아 주기.") + '</p>'
     +   '<ul class="incl">'
-    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "All 9 pages, sound on every page" : "9장 전체, 모든 장면에 소리") + '</span></li>'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "All 9 pages with a longer, warmer story on every page" : "9장 전체, 페이지마다 더 길고 따뜻해진 이야기") + '</span></li>'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "27 hidden picture sounds to tap and explore (3 on every page)" : "그림 속 숨은 소리 27개, 콕콕 눌러 보세요 (장마다 3개)") + '</span></li>'
     +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "English and Korean narration, one tap to switch" : "영어·한국어 내레이션, 한 번에 전환") + '</span></li>'
     +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "Offline book file — works with no internet" : "인터넷 없이 여는 오프라인 파일") + '</span></li>'
     +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "Printable picture book (A4 / US Letter)" : "인쇄용 그림책 PDF (A4 / Letter)") + '</span></li>'
@@ -468,8 +952,8 @@ function renderLocked(){
   const subject = encodeURIComponent("Pip the Little Dino's Bedtime Sounds — full book ($9)");
   buy.href = GUMROAD || ("mailto:" + MAIL + "?subject=" + subject + "&body=" + encodeURIComponent("Hi Hasam Studio, I would like the full book. Please send the download link."));
   storytext.textContent = lang === "en"
-    ? "Pages 4–9 of the book, with a sound on every page, are in the full edition."
-    : "4~9장은 전체판에서 소리와 함께 만날 수 있어요.";
+    ? "Pages 4–9 of the book, with a longer story and hidden sounds on every page, are in the full edition."
+    : "4~9장은 전체판에서 더 긴 이야기와 숨은 소리와 함께 만날 수 있어요.";
   prevB.disabled = false;
   nextB.disabled = i >= PAGES.length - 1;
   readB.style.display = "none";
@@ -490,7 +974,7 @@ nextB.addEventListener("click", ()=>go(i+1));
 document.addEventListener("keydown", (e)=>{
   if(e.key === "ArrowRight"){ go(i+1); }
   if(e.key === "ArrowLeft"){ go(i-1); }
-  if(e.key === " "){ e.preventDefault(); const p=PAGES[i]; if(isFree(i)) playPage(p,true); }
+  if(e.key === " " && !(e.target && e.target.closest && e.target.closest("button"))){ e.preventDefault(); const p=PAGES[i]; if(isFree(i)) playPage(p,true); }
 });
 let tx = 0, ty = 0;
 stage.addEventListener("touchstart", (e)=>{ tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, {passive:true});
@@ -531,7 +1015,6 @@ PAGES.forEach((p,k)=>{
   const h = parseInt((location.hash||"").replace("#p",""),10);
   if(h >= 1 && h <= PAGES.length) i = h-1;
   setLang(lang);
-  // warm the first image so the first tap is instant on slow phones
   const pre = new Image(); pre.src = PAGES[0].img;
 })();
 </script>
