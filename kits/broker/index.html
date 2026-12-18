@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 중개보수 계산기 (무료 체험판)</title>
+<style>
+  :root{
+    --navy:#1f3864; --blue:#2f5597; --line:#d7dce6; --bg:#f5f7fb;
+    --ink:#1a1f2b; --sub:#5b6577; --warn:#b3261e; --ok:#1e7b45;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+       line-height:1.5;font-size:15px}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 48px}
+  header{padding:6px 2px 14px}
+  h1{font-size:20px;line-height:1.35;margin:0 0 6px;color:var(--navy)}
+  .sub{font-size:12.5px;color:var(--sub)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;
+        box-shadow:0 1px 2px rgba(20,30,50,.04)}
+  .card h2{font-size:13px;margin:0 0 10px;color:var(--blue);letter-spacing:.2px}
+  .segs{display:flex;gap:6px;flex-wrap:wrap}
+  .segs button{flex:1 1 auto;min-width:104px;padding:10px 8px;border:1px solid var(--line);
+        background:#fbfcfe;border-radius:10px;font-size:13px;color:#333;cursor:pointer}
+  .segs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .field{margin-top:10px}
+  .field label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+  .row{display:flex;gap:8px}
+  .row .field{flex:1;margin-top:0}
+  input[type=number],select{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;
+        font-size:16px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+  input[type=number]{text-align:right}
+  select{font-size:14px}
+  .hint{font-size:11.5px;color:var(--sub);margin-top:6px}
+  .res{background:linear-gradient(180deg,#1f3864,#274a86);color:#fff;border:0}
+  .res h2{color:#cfe0ff}
+  .big{font-size:30px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+  .big small{font-size:13px;font-weight:600;opacity:.85;margin-left:4px}
+  .lines{margin-top:10px;border-top:1px solid rgba(255,255,255,.22);padding-top:10px}
+  .line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
+  .line .k{color:#d5e1f6}
+  .line .v{font-variant-numeric:tabular-nums;font-weight:600}
+  .line.total{border-top:1px dashed rgba(255,255,255,.3);margin-top:6px;padding-top:7px;font-size:14px}
+  .note{font-size:12px;color:var(--sub);margin:8px 0 0}
+  .tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .tag.ok{background:#e6f4ec;color:var(--ok)}
+  .tag.warn{background:#fdecea;color:var(--warn)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:6px 4px;border-bottom:1px solid #eef1f6;text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--sub);font-weight:600;font-size:11.5px}
+  details{margin-top:6px}
+  summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:600}
+  .foot{font-size:11.5px;color:var(--sub);line-height:1.6;padding:4px 4px 0}
+  .hidden{display:none}
+  .kx-back{display:inline-block;margin-top:8px;color:var(--blue);font-size:12.5px;text-decoration:none;border-bottom:1px solid rgba(47,85,151,.4)}
+  .cta{background:var(--navy);color:#fff;border-radius:14px;padding:18px;margin:16px 0 4px}
+  .cta h2{color:#fff;margin:0 0 8px;font-size:16px}
+  .cta ul{margin:8px 0 12px;padding-left:18px;font-size:13.5px}
+  .cta li{margin:4px 0}
+  .cta .price{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .cta .price div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;font-size:12.5px;flex:1 1 30%}
+  .cta .price b{display:block;font-size:15px;margin-bottom:2px}
+  .cta .small{color:#cfd8ea;font-size:12px;margin:6px 0 0}
+  .kx-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .kx-btn{display:inline-block;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1.3}
+  .kx-btn.primary{background:#fff;color:var(--navy)}
+  .kx-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2026 중개보수 계산기 <span style="font-weight:500;font-size:13px;color:#5b6577">무료 체험판</span></h1>
+    <div class="sub">공인중개사법 시행규칙 [별표 1]·[별표 2] (2026.8.28. 시행) 기준 · 부가세 별도 표시</div>
+    <div><a class="kx-back" href="../">← 무료 체험판 허브로</a></div>
+  </header>
+
+  <div class="card">
+    <h2>1. 매물 유형</h2>
+    <div class="segs" id="typeSegs">
+      <button type="button" data-v="주택" aria-pressed="true">주택</button>
+      <button type="button" data-v="오피스텔" aria-pressed="false">오피스텔<br><span style="font-size:11px">85㎡ 이하·시설요건</span></button>
+      <button type="button" data-v="주택 외" aria-pressed="false">상가·토지 등</button>
+    </div>
+    <p class="hint" id="typeHint">아파트·단독주택·다세대 등. 건축물 중 주택 면적이 1/2 이상이면 주택 요율입니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. 거래 유형과 금액</h2>
+    <div class="segs" id="dealSegs">
+      <button type="button" data-v="매매" aria-pressed="true">매매·교환</button>
+      <button type="button" data-v="임대차" aria-pressed="false">임대차(전세·월세)</button>
+    </div>
+    <div id="saleBox" class="field">
+      <label for="price">매매가 (원)</label>
+      <input type="number" id="price" value="580000000" inputmode="numeric" step="1000000">
+      <p class="hint">예: 5억 8천만원 → 580000000</p>
+    </div>
+    <div id="rentBox" class="row hidden">
+      <div class="field">
+        <label for="dep">보증금 (원)</label>
+        <input type="number" id="dep" value="30000000" inputmode="numeric" step="1000000">
+      </div>
+      <div class="field">
+        <label for="rent">월세 (원)</label>
+        <input type="number" id="rent" value="850000" inputmode="numeric" step="100000">
+      </div>
+    </div>
+    <p class="hint" id="rentHint" style="display:none">월세가 있으면 거래금액 = 보증금 + (월세×100), 그 합이 5천만원 미만이면 보증금 + (월세×70)으로 다시 계산합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. 부가세 유형</h2>
+    <select id="vat">
+      <option value="0.1" selected>일반과세자 — 10%</option>
+      <option value="0.04">간이과세자 — 4% (부동산 관련 서비스업)</option>
+      <option value="0.015">간이과세자 — 1.5% (그 밖의 업종)</option>
+      <option value="0">없음 (면세·기타)</option>
+    </select>
+    <p class="hint">법정 상한요율은 부가세를 뺀 공급가액 기준입니다.</p>
+  </div>
+
+  <div class="card res" id="resultCard">
+    <h2>계산 결과 — 한쪽 의뢰인 기준</h2>
+    <div class="big" id="outCap">-<small>원</small></div>
+    <div id="outTag" style="margin-top:6px"></div>
+    <div class="lines">
+      <div class="line"><span class="k">거래금액</span><span class="v" id="outAmount">-</span></div>
+      <div class="line"><span class="k">적용 구간 / 상한요율</span><span class="v" id="outRate">-</span></div>
+      <div class="line"><span class="k">한도액</span><span class="v" id="outLimit">-</span></div>
+      <div class="line"><span class="k">부가세</span><span class="v" id="outVat">-</span></div>
+      <div class="line total"><span class="k">한쪽 청구액 합계</span><span class="v" id="outOne">-</span></div>
+      <div class="line"><span class="k">양측 합계(매도·매수)</span><span class="v" id="outBoth">-</span></div>
+    </div>
+    <p class="note" id="outDetail"></p>
+  </div>
+
+  <div class="card">
+    <h2>2026 상한요율표</h2>
+    <table>
+      <thead><tr><th>주택 매매·교환</th><th>상한요율</th><th>한도액</th></tr></thead>
+      <tbody id="tblSale"></tbody>
+    </table>
+    <table style="margin-top:12px">
+      <thead><tr><th>주택 임대차 등</th><th>상한요율</th><th>한도액</th></tr></thead>
+      <tbody id="tblRent"></tbody>
+    </table>
+    <details>
+      <summary>오피스텔·상가·토지 요율 보기</summary>
+      <table style="margin-top:8px">
+        <tbody>
+          <tr><td>오피스텔(85㎡ 이하·시설요건 충족) 매매</td><td>0.5%</td></tr>
+          <tr><td>오피스텔(같은 요건) 임대차</td><td>0.4%</td></tr>
+          <tr><td>그 밖의 상가·토지·오피스텔(매매·임대차 모두)</td><td>0.9% 이내 협의</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+
+  <div class="cta">
+    <h2>정식 10시트 엑셀 키트 + 예시 2종 + 매뉴얼 PDF</h2>
+    <ul>
+      <li>엑셀 10시트 — 중개보수 계산기·매물대장·계약관리(만기 D-day·갱신 통지)·수령액·월별 정산</li>
+      <li>예시 2종(주거용 13건 / 상업용 8건) + 사용설명서 PDF 11쪽</li>
+      <li>부가세(일반 10%·간이 4%·1.5%·없음)·공동중개 배분·상한 초과 경고</li>
+      <li>수식 25,971개 전수 재계산 검증(오류 0건)</li>
+    </ul>
+    <div class="price">
+      <div><b>20,000원</b>STANDARD · 본편 10시트 + PDF + 체험판</div>
+      <div><b>39,000원</b>DELUXE · + 예시 2종(주거 13건·상업 8건)</div>
+      <div><b>79,000원</b>PREMIUM · + 사무소 설정·기존 계약 입력 대행</div>
+    </div>
+    <p class="small">크몽에서 「공인중개사 중개보수 계산 키트」로 검색하거나 메시지·이메일로 도입 문의를 주세요. 구매 전 이 체험판으로 지금 거래 건의 숫자를 먼저 확인하실 수 있습니다.</p>
+    <div class="kx-btns">
+      <a class="kx-btn primary" href="../">무료 체험판 3종 보기</a>
+      <a class="kx-btn ghost" href="mailto:anhyomin01@gmail.com?subject=%5B%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98%5D%20%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%20%EC%A4%91%EA%B0%9C%EB%B3%B4%EC%88%98%C2%B7%EA%B3%84%EC%95%BD%EA%B4%80%EB%A6%AC%20%ED%82%A4%ED%8A%B8">이메일로 도입 문의</a>
+    </div>
+  </div>
+
+  <p class="foot">
+    · 이 계산기는 법정 <b>상한</b>을 보여 줍니다. 실제 중개보수는 상한 이내에서 의뢰인과 개업공인중개사가 협의해 정합니다.<br>
+    · 주택 요율은 시·도 조례가 정할 수 있어 지역에 따라 다를 수 있습니다(별표 1이 상한). 계약 전 관할 조례와 사무소 게시 요율표를 확인하세요.<br>
+    · 원 미만은 절사했습니다. 부가세율·갱신 규정은 일반 안내이며 세무·법률 자문이 아닙니다.<br>
+    · 자료 기준일 2026-12-18 · 하삼 스튜디오 2호 상품 체험판
+  </p>
+</div>
+
+<script type="application/json" id="rates">
+{
+  "sale": [[0, 50000000, 0.006, 250000], [50000000, 200000000, 0.005, 800000],
+           [200000000, 900000000, 0.004, 0], [900000000, 1200000000, 0.005, 0],
+           [1200000000, 1500000000, 0.006, 0], [1500000000, null, 0.007, 0]],
+  "rent": [[0, 50000000, 0.005, 200000], [50000000, 100000000, 0.004, 300000],
+           [100000000, 600000000, 0.003, 0], [600000000, 1200000000, 0.004, 0],
+           [1200000000, 1500000000, 0.005, 0], [1500000000, null, 0.006, 0]],
+  "office": {"sale": 0.005, "rent": 0.004},
+  "other": 0.009,
+  "label": {
+    "sale0": "5천만원 미만", "sale1": "5천만원~2억원", "sale2": "2억원~9억원",
+    "sale3": "9억원~12억원", "sale4": "12억원~15억원", "sale5": "15억원 이상",
+    "rent0": "5천만원 미만", "rent1": "5천만원~1억원", "rent2": "1억원~6억원",
+    "rent3": "6억원~12억원", "rent4": "12억원~15억원", "rent5": "15억원 이상"
+  }
+}
+</script>
+<script>
+(function () {
+  "use strict";
+  var R = JSON.parse(document.getElementById("rates").textContent);
+  var state = { type: "주택", deal: "매매" };
+
+  function $(id) { return document.getElementById(id); }
+  function won(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function floor(n) { return Math.floor(n + 1e-9); }
+  // 0.005 -> "0.5", 0.009 -> "0.9" 처럼 뒤쪽 0을 떼고 보여 준다
+  function pct(rate) {
+    var s = (rate * 100).toFixed(2);
+    return s.replace(/0+$/, "").replace(/\.$/, "");
+  }
+  // 금액 × 요율을 정수(백만분율)로 계산해 부동소수 오차로 1원이 깎이는 일을 막는다
+  function feeOf(amount, rate) {
+    var micro = Math.round(rate * 1000000);
+    return Math.floor((Math.round(amount) * micro) / 1000000 + 1e-9);
+  }
+
+  function bracket(table, amount) {
+    for (var i = 0; i < table.length; i++) {
+      var lo = table[i][0], hi = table[i][1];
+      if (amount >= lo && (hi === null || amount < hi)) {
+        return { idx: i, rate: table[i][2], limit: table[i][3] };
+      }
+    }
+    var last = table.length - 1;
+    return { idx: last, rate: table[last][2], limit: table[last][3] };
+  }
+
+  // 거래금액: 시행규칙 제20조⑤1
+  function transactionAmount(deal, price, dep, rent) {
+    if (deal === "매매") { return { amount: Math.max(0, price || 0), how: "" }; }
+    dep = Math.max(0, dep || 0);
+    rent = Math.max(0, rent || 0);
+    if (rent > 0) {
+      var first = dep + rent * 100;
+      if (first < 50000000) {
+        var second = dep + rent * 70;
+        return { amount: second, how: "보증금 " + won(dep) + " + 월세 " + won(rent) +
+          "×100 = " + won(first) + "원(5천만원 미만) → 보증금 + 월세×70 = " + won(second) + "원으로 재계산" };
+      }
+      return { amount: first, how: "보증금 " + won(dep) + " + 월세 " + won(rent) + "×100 = " + won(first) + "원" };
+    }
+    return { amount: dep, how: dep > 0 ? "전세 — 보증금이 거래금액" : "" };
+  }
+
+  function calc() {
+    var type = state.type, deal = state.deal;
+    var price = Number($("price").value || 0);
+    var dep = Number($("dep").value || 0);
+    var rent = Number($("rent").value || 0);
+    var vatRate = Number($("vat").value);
+
+    var t = transactionAmount(deal, price, dep, rent);
+    var amount = t.amount;
+    var rate, limit, label;
+
+    if (type === "주택") {
+      var table = deal === "매매" ? R.sale : R.rent;
+      var b = bracket(table, amount);
+      rate = b.rate; limit = b.limit;
+      label = (deal === "매매" ? R.label["sale" + b.idx] : R.label["rent" + b.idx]);
+    } else if (type === "오피스텔") {
+      rate = deal === "매매" ? R.office.sale : R.office.rent;
+      limit = 0; label = "오피스텔(85㎡ 이하·요건 충족)";
+    } else {
+      rate = R.other; limit = 0; label = "주택 외(상가·토지 등) 0.9% 이내";
+    }
+
+    if (amount <= 0) {
+      $("outCap").innerHTML = "-<small>원</small>";
+      $("outTag").innerHTML = "";
+      ["outAmount", "outRate", "outLimit", "outVat", "outOne", "outBoth"].forEach(function (id) {
+        $(id).textContent = "-";
+      });
+      $("outDetail").textContent = "금액을 입력하면 바로 계산됩니다.";
+      return;
+    }
+
+    var raw = feeOf(amount, rate);
+    var cap = limit > 0 ? Math.min(raw, limit) : raw;
+    var vat = feeOf(cap, vatRate);
+    var one = cap + vat;
+    var both = one * 2;
+
+    $("outCap").innerHTML = won(cap) + "<small>원</small>";
+    $("outTag").innerHTML = limit > 0
+      ? '<span class="tag ok">한도액 적용: ' + won(raw) + '원 → ' + won(limit) + '원</span>'
+      : '<span class="tag ok">한도 없음 구간</span>';
+    $("outAmount").textContent = won(amount) + "원";
+    $("outRate").textContent = label + " · " + pct(rate) + "%";
+    $("outLimit").textContent = limit > 0 ? won(limit) + "원" : "없음";
+    $("outVat").textContent = vatRate > 0
+      ? won(vat) + "원 (" + (vatRate * 100) + "%)" : "해당 없음";
+    $("outOne").textContent = won(one) + "원";
+    $("outBoth").textContent = won(both) + "원";
+
+    var detail = t.how ? t.how + " · " : "";
+    detail += "상한 " + won(cap) + "원은 한쪽 의뢰인이 낼 수 있는 최댓값이며, 이 안에서 협의해 정합니다.";
+    $("outDetail").textContent = detail;
+  }
+
+  function segWire(rootId, key, onChange) {
+    var root = $(rootId);
+    root.addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) { return; }
+      Array.prototype.forEach.call(root.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      state[key] = btn.getAttribute("data-v");
+      if (onChange) { onChange(); }
+      calc();
+    });
+  }
+
+  function syncDealBoxes() {
+    var isSale = state.deal === "매매";
+    $("saleBox").classList.toggle("hidden", !isSale);
+    $("rentBox").classList.toggle("hidden", isSale);
+    $("rentHint").style.display = isSale ? "none" : "block";
+    $("rentBox").style.display = isSale ? "none" : "flex";
+  }
+
+  function syncTypeHint() {
+    var t = state.type;
+    $("typeHint").textContent = t === "주택"
+      ? "아파트·단독주택·다세대 등. 건축물 중 주택 면적이 1/2 이상이면 주택 요율입니다."
+      : (t === "오피스텔"
+        ? "전용 85㎡ 이하이면서 전용입식 부엌·전용수세식 화장실·목욕시설을 모두 갖춘 오피스텔만 이 요율입니다. 하나라도 빠지면 상가(0.9%) 요율."
+        : "상가·토지·공장과 요건을 못 갖춘 오피스텔. 매매·임대차 모두 0.9% 이내에서 협의합니다.");
+  }
+
+  // 요율표 채우기
+  function fillTable(tbodyId, table, prefix) {
+    var tb = $(tbodyId);
+    tb.innerHTML = "";
+    table.forEach(function (row, i) {
+      var tr = document.createElement("tr");
+      var name = R.label[prefix + i];
+      tr.innerHTML = "<td>" + name + "</td><td>" + (row[2] * 100).toFixed(1).replace(".0", "") +
+        "%</td><td>" + (row[3] ? won(row[3]) + "원" : "-") + "</td>";
+      tb.appendChild(tr);
+    });
+  }
+
+  segWire("typeSegs", "type", syncTypeHint);
+  segWire("dealSegs", "deal", syncDealBoxes);
+  ["price", "dep", "rent"].forEach(function (id) {
+    $(id).addEventListener("input", calc);
+  });
+  $("vat").addEventListener("change", calc);
+
+  fillTable("tblSale", R.sale, "sale");
+  fillTable("tblRent", R.rent, "rent");
+  syncDealBoxes();
+  syncTypeHint();
+  calc();
+})();
+</script>
+</body>
+</html>

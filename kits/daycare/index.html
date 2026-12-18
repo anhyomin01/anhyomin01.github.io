@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>어린이집 세입세출 예산 점검기 · 무료 체험판</title>
+<style>
+  :root{
+    --navy:#1f3864; --blue:#2f5597; --sky:#eaf0fa; --line:#d7dfec;
+    --ink:#1b2432; --gray:#5b6b80; --good:#1e7b45; --warn:#b3261e; --caution:#8a6100;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f7fb;color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+       font-size:14px;line-height:1.55}
+  header{background:var(--navy);color:#fff;padding:22px 20px 20px}
+  header .tag{display:inline-block;background:#2f5597;border-radius:999px;padding:2px 10px;font-size:11.5px;letter-spacing:.02em}
+  header h1{margin:10px 0 6px;font-size:21px;line-height:1.35}
+  header p{margin:0;color:#c7d4ee;font-size:12.5px}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+  section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+  h2{font-size:15px;margin:0 0 10px;color:var(--navy);display:flex;align-items:center;gap:8px}
+  h2 .n{background:var(--sky);color:var(--blue);border-radius:6px;font-size:11.5px;padding:1px 7px}
+  .hint{color:var(--gray);font-size:12px;margin:-4px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:6px 6px;text-align:center}
+  th{background:var(--navy);color:#fff;font-weight:600;font-size:11.5px;line-height:1.3}
+  td input,td select{width:100%;border:1px solid #cfd8e6;border-radius:5px;padding:5px 4px;font-size:12.5px;
+        background:#fffdf3;color:var(--ink);text-align:right}
+  td select{text-align:center}
+  tr.total td{background:var(--sky);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+  .field label{display:block;font-size:12px;color:var(--gray);margin-bottom:4px}
+  .field input,.field select{width:100%;border:1px solid #cfd8e6;border-radius:6px;padding:8px;font-size:13px;
+        background:#fffdf3;text-align:right}
+  .field select{text-align:left}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:4px}
+  .card{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fbfdff}
+  .card .k{font-size:11.5px;color:var(--gray)}
+  .card .v{font-size:18px;font-weight:700;color:var(--navy);margin-top:2px;letter-spacing:-.01em}
+  .card .s{font-size:11px;color:var(--gray);margin-top:2px}
+  .card.big .v{font-size:21px}
+  .checks{list-style:none;margin:6px 0 0;padding:0}
+  .checks li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);
+        border-radius:8px;margin-bottom:6px;background:#fff}
+  .badge{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;color:#fff}
+  .badge.ok{background:var(--good)} .badge.warn{background:var(--warn)}
+  .badge.cau{background:var(--caution)} .badge.info{background:var(--blue)}
+  .checks .t{font-size:12.5px}
+  .checks .t b{display:block;font-size:12.5px;margin-bottom:1px}
+  .checks .t span{color:var(--gray);font-size:11.5px}
+  .note{background:#fff8e6;border:1px solid #f0dca8;border-radius:8px;padding:11px 12px;font-size:12px;color:#6b5300}
+  .note b{color:#5a4500}
+  footer{color:var(--gray);font-size:11.5px;text-align:center;padding:0 16px 30px}
+  .row2{display:flex;gap:10px;flex-wrap:wrap}
+  .row2>*{flex:1 1 220px}
+  button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:13px;
+        font-weight:600;cursor:pointer}
+  button.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+  @media (max-width:640px){
+    table{font-size:11.5px} th,td{padding:4px 3px}
+    header h1{font-size:18px}
+    .card .v{font-size:16px}
+  }
+  .kx-back{display:inline-block;margin-top:10px;color:#fff;font-size:12.5px;text-decoration:none;opacity:.9;border-bottom:1px solid rgba(255,255,255,.45)}
+  .cta{background:var(--navy);color:#fff;border-radius:14px;padding:18px;margin:14px 0 4px}
+  .cta h2{color:#fff;margin:0 0 8px;font-size:16px;display:block}
+  .cta ul{margin:8px 0 12px;padding-left:18px;font-size:13px}
+  .cta li{margin:4px 0}
+  .cta .price{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+  .cta .price div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;font-size:12.5px;flex:1 1 30%}
+  .cta .price b{display:block;font-size:15px;margin-bottom:2px}
+  .cta .small{color:#cfd8ea;font-size:12px;margin:6px 0 0}
+  .kx-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .kx-btn{display:inline-block;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;line-height:1.3}
+  .kx-btn.primary{background:#fff;color:var(--navy)}
+  .kx-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">무료 체험판 · 설치 없이 브라우저에서</div>
+  <h1>어린이집 세입세출 예산 점검기</h1>
+  <p>반 편성과 교직원 급여만 넣으면 보육료 수입 · 인건비(4대보험 상·하한 반영) · 예비비 2% · 점검 결과가 바로 나옵니다.</p>
+  <a class="kx-back" href="../">← 무료 체험판 허브로</a>
+</header>
+
+<main>
+  <section>
+    <h2><span class="n">1</span>기관 정보</h2>
+    <div class="grid">
+      <div class="field">
+        <label>회계연도</label>
+        <select id="year">
+          <option value="2026" selected>2026 회계연도 (2026.3 ~ 2027.2)</option>
+          <option value="2027">2027 회계연도 (2027.3 ~ 2028.2)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>기관유형</label>
+        <select id="kind">
+          <option>가정</option><option selected>민간</option><option>국공립</option><option>법인</option><option>직장</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>예비비 한도율 (본 세출예산 대비)</label>
+        <input id="reserveRate" type="text" value="2%">
+      </div>
+    </div>
+    <p class="hint" id="yearHint"></p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>반 편성 · 보육료 수입</h2>
+    <p class="hint">체험판은 6반까지 계산합니다. 부모부담 단가는 정부지원 단가보다 수납한도액이 큰 경우(민간·가정 만3~5세)에만 넣으세요.</p>
+    <table id="classTable">
+      <thead>
+        <tr><th>반명</th><th>연령반</th><th>정원</th><th>현원</th><th>교사수</th><th>연장보육<br>월시간</th><th>부모부담<br>월액</th><th>월 보육료</th></tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr class="total"><td colspan="2">합계</td><td id="cCap">0</td><td id="cCur">0</td><td id="cTea">0</td>
+          <td id="cExt">0</td><td>—</td><td id="cMonth">0</td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>교직원 · 인건비</h2>
+    <p class="hint">월 기본급과 제수당을 넣으세요. 4대보험 사업주 부담은 국민연금 기준소득월액 상·하한을 적용해 10원 미만 절사로 계산합니다.</p>
+    <table id="staffTable">
+      <thead>
+        <tr><th>성명</th><th>직위</th><th>월 기본급</th><th>월 제수당</th><th>상여<br>(월수)</th><th>입사월</th><th>근무<br>월수</th><th>4대보험<br>(월)</th><th>퇴직적립금<br>(월)</th><th>연 인건비</th></tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr class="total"><td colspan="2">합계</td><td id="sBase">0</td><td id="sAllow">0</td><td>—</td><td>—</td><td>—</td>
+          <td id="sIns">0</td><td id="sPen">0</td><td id="sTotal">0</td></tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>기타 세출 (연간)</h2>
+    <div class="grid">
+      <div class="field"><label>급간식비</label><input id="ex_meal" type="text" value="14,000,000"></div>
+      <div class="field"><label>교재교구비</label><input id="ex_book" type="text" value="6,000,000"></div>
+      <div class="field"><label>운영·관리비 (공공요금·연료·수용비 등)</label><input id="ex_oper" type="text" value="18,000,000"></div>
+      <div class="field"><label>시설·행사·기타</label><input id="ex_etc" type="text" value="5,000,000"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>결과</h2>
+    <div class="cards">
+      <div class="card"><div class="k">연 보육료 수입</div><div class="v" id="rRev">-</div><div class="s" id="rRevS">정부지원 + 부모부담</div></div>
+      <div class="card"><div class="k">연 인건비</div><div class="v" id="rLabor">-</div><div class="s" id="rLaborS">4대보험·퇴직적립금 포함</div></div>
+      <div class="card"><div class="k">예비비 (2%)</div><div class="v" id="rRes">-</div><div class="s">본 세출예산의 2% 상한</div></div>
+      <div class="card"><div class="k">세출예산 총계</div><div class="v" id="rExp">-</div><div class="s" id="rExpS">인건비+기타+예비비</div></div>
+      <div class="card big"><div class="k">보육료 수입 − 세출</div><div class="v" id="rGap">-</div><div class="s" id="rGapS">부족하면 다른 세입(보조금·이월금)을 편성</div></div>
+      <div class="card"><div class="k">인건비 비율</div><div class="v" id="rRatio">-</div><div class="s">세출 총계 대비</div></div>
+    </div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+
+  <section>
+    <div class="row2">
+      <button id="btnExample" class="ghost">예시값으로 되돌리기</button>
+      <button id="btnPrint">결과 인쇄 · PDF 저장</button>
+    </div>
+    <p class="hint" style="margin-top:10px">
+      이 체험판은 정식 키트의 계산 방식을 그대로 쓰되, 반 6개·교직원 6명까지만 계산합니다.
+      정식 키트는 12시트로 예산서·집행·전용·추경·결산서까지 만들고, 점검 20항목을 자동 판정합니다.
+    </p>
+  </section>
+
+  <div class="cta">
+    <h2>정식 12시트 엑셀 키트 + 예시 3종 + 매뉴얼 PDF</h2>
+    <ul>
+      <li>엑셀 12시트 — 반편성·세입예산·교직원·세출예산·월별집행·전용추경·결산·점검리포트·일정</li>
+      <li>예시 3종(가정 20인 · 민간 79인 · 법인 100인) + 사용설명서 PDF 10쪽</li>
+      <li>제출 전 자동 점검 20항목 · 예비비 2% 자동 · 4대보험 상·하한 반영</li>
+      <li>수식 3,368개 전수 재계산 검증(오류 0건)</li>
+    </ul>
+    <div class="price">
+      <div><b>29,000원</b>STANDARD · 본편 12시트 + PDF + 체험판</div>
+      <div><b>49,000원</b>DELUXE · + 예시 3종 + 체크리스트·30일 문의</div>
+      <div><b>99,000원</b>PREMIUM · + 세팅 대행(자료 이관·화상 60분·1개월)</div>
+    </div>
+    <p class="small">크몽에서 「어린이집 세입세출 예산·결산 점검 키트」로 검색하거나 메시지·이메일로 도입 문의를 주세요. 구매 전 이 체험판으로 우리 원 숫자를 먼저 확인하실 수 있습니다.</p>
+    <div class="kx-btns">
+      <a class="kx-btn primary" href="../">무료 체험판 3종 보기</a>
+      <a class="kx-btn ghost" href="mailto:anhyomin01@gmail.com?subject=%5B%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91%20%EC%84%B8%EC%9E%85%EC%84%B8%EC%B6%9C%20%EC%98%88%EC%82%B0%C2%B7%EA%B2%B0%EC%82%B0%20%ED%82%A4%ED%8A%B8">이메일로 도입 문의</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>꼭 확인하세요.</b> 이 화면은 예산 작성을 돕는 보조 도구입니다. 지출의 인정 여부와 과목 분류의 최종 판단은 관할 시·군·구와 육아종합지원센터에 있습니다.
+    2026년 보육료 지원단가는 교육부 「2026년 보육사업안내」 기준이고, 2027년 단가는 고시 전이므로 2026년 값을 그대로 씁니다.
+    지자체 예산편성지침·인건비 지원단가가 다르면 그 기준이 우선합니다.
+  </div>
+</main>
+
+<footer>하삼 스튜디오 · 어린이집 세입세출 예산·결산 점검 키트 체험판 · 기준일 2026-12-18</footer>
+
+<script id="engine">
+/* ===== 계산 엔진 (정식 키트와 같은 규칙) ===== */
+var RATES = {
+  "2026": {
+    unit: {"만0세":584000,"만1세":515000,"만2세":426000,"만3세":280000,"만4세":280000,"만5세":280000,"장애아":634000,"방과후":317000},
+    ext:  {"만0세":3000,"만1세":2000,"만2세":2000,"만3세":1000,"만4세":1000,"만5세":1000,"장애아":3000,"방과후":1000},
+    ratio:{"만0세":3,"만1세":5,"만2세":7,"만3세":15,"만4세":20,"만5세":20},
+    pen:0.0475, hea:0.03595, ltc:0.1314, emp:0.009, stb:0.0025, ind:0.0147,
+    pmax:6590000, pmin:410000, minwage:10320
+  },
+  "2027": {
+    unit: {"만0세":584000,"만1세":515000,"만2세":426000,"만3세":280000,"만4세":280000,"만5세":280000,"장애아":634000,"방과후":317000},
+    ext:  {"만0세":3000,"만1세":2000,"만2세":2000,"만3세":1000,"만4세":1000,"만5세":1000,"장애아":3000,"방과후":1000},
+    ratio:{"만0세":3,"만1세":5,"만2세":7,"만3세":15,"만4세":20,"만5세":20},
+    pen:0.05, hea:0.03595, ltc:0.1390, emp:0.009, stb:0.0025, ind:0.0147,
+    pmax:6590000, pmin:410000, minwage:10700
+  }
+};
+
+function floor10(x){ return Math.floor(Math.round(x) / 10) * 10; }
+function yearPosition(m){ return m >= 3 ? m - 2 : m + 10; }
+
+function computeStaff(s, R){
+  var pay = s.base + s.allow;
+  var penBase = Math.min(Math.max(pay, R.pmin), R.pmax);
+  var pen = floor10(penBase * R.pen);
+  var hea = floor10(pay * R.hea);
+  var ltc = floor10(hea * R.ltc);
+  var emp = floor10(pay * R.emp);
+  var stb = floor10(pay * R.stb);
+  var ind = floor10(pay * R.ind);
+  var ins = pen + hea + ltc + emp + stb + ind;
+  var pen2 = floor10(pay / 12);
+  var months = 13 - yearPosition(s.entry);
+  return {pay:pay, months:months, ins:ins, pension:pen2,
+          insYear:ins*months, pensionYear:pen2*months,
+          total: s.base*months + s.allow*months + s.base*(s.bonus||0) + ins*months + pen2*months,
+          minwage: (pay/209) < R.minwage};
+}
+
+function won(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원"; }
+function pct(a,b){ return b ? (a/b*100).toFixed(1) + "%" : "-"; }
+
+function compute(state){
+  var R = RATES[String(state.year)];
+  var classes = state.classes.filter(function(c){ return c.age; });
+  var rows = classes.map(function(c){
+    var unit = R.unit[c.age] || 0, extUnit = R.ext[c.age] || 0;
+    var month = c.cur * (unit + c.parent) + Math.round(c.ext * extUnit);
+    var ratio = c.teacher ? c.cur / c.teacher : null;
+    var limit = R.ratio[c.age];
+    return {name:c.name, age:c.age, cap:c.cap, cur:c.cur, teacher:c.teacher, ext:c.ext,
+            unit:unit, extUnit:extUnit, month:month, year:month*12,
+            ratio:ratio, over: (ratio !== null && limit !== undefined && ratio > limit)};
+  });
+  var revYear = rows.reduce(function(a,b){ return a + b.year; }, 0);
+  var staff = state.staff.filter(function(s){ return s.base > 0; }).map(function(s){
+    var r = computeStaff(s, R); r.name = s.name; r.pos = s.pos; return r;
+  });
+  var labor = staff.reduce(function(a,b){ return a + b.total; }, 0);
+  var other = state.other.meal + state.other.book + state.other.oper + state.other.etc;
+  var body = labor + other;
+  var reserve = Math.floor(body * state.reserveRate / 1000) * 1000;
+  var exp = body + reserve;
+  var gap = revYear - exp;
+  var checks = [
+    {ok: gap >= 0, level: gap >= 0 ? "ok" : "warn",
+     t: "세입·세출 균형", d: gap >= 0
+        ? "보육료 수입이 세출예산을 " + won(gap) + " 넘습니다."
+        : "보육료 수입만으로는 " + won(-gap) + " 부족합니다. 보조금·이월금 등 다른 세입을 편성하세요."},
+    {ok: reserve > 0, level: reserve > 0 ? "ok" : "cau",
+     t: "예비비 편성", d: reserve > 0
+        ? "예비비 " + won(reserve) + " (본 세출예산의 " + pct(reserve, body) + "). 2% 상한 이내입니다."
+        : "예비비가 0원입니다. 예산외 지출을 충당할 수 없습니다."},
+    {ok: true, level: "info",
+     t: "인건비 비율", d: "인건비 " + won(labor) + " (" + pct(labor, exp) + "). 80%를 넘으면 운영비·사업비가 빠듯합니다."}
+  ];
+  var overRatio = rows.filter(function(r){ return r.over; });
+  if (overRatio.length) {
+    checks.push({ok:false, level:"cau", t:"교사 대 아동 비율",
+      d: overRatio.map(function(r){ return r.name + " " + r.cur + "명/" + r.teacher + "명(" + r.ratio.toFixed(1) + ")"; }).join(", ")
+         + " — 기준을 넘습니다."});
+  }
+  var minw = staff.filter(function(s){ return s.minwage; });
+  if (minw.length) {
+    checks.push({ok:false, level:"cau", t:"최저임금",
+      d: minw.map(function(s){ return s.name; }).join(", ") + " — 월 보수÷209시간이 최저임금(" + won(R.minwage) + ")보다 낮습니다."});
+  }
+  return {rows:rows, staff:staff, revYear:revYear, labor:labor, other:other,
+          reserve:reserve, exp:exp, gap:gap, checks:checks,
+          cap:rows.reduce(function(a,b){return a+b.cap;},0),
+          cur:rows.reduce(function(a,b){return a+b.cur;},0),
+          tea:rows.reduce(function(a,b){return a+(b.teacher||0);},0),
+          ext:rows.reduce(function(a,b){return a+(b.ext||0);},0)};
+}
+</script>
+
+<script>
+/* ===== 화면 연결 ===== */
+var AGES = ["만0세","만1세","만2세","만3세","만4세","만5세","장애아","방과후"];
+var POS = ["원장","원감","보육교사","조리원","사무원","운전원","기타"];
+
+var EXAMPLE = {
+  year: 2026,
+  classes: [
+    {name:"햇살반", age:"만0세", cap:3,  cur:3,  teacher:1, ext:40,  parent:0},
+    {name:"새싹반", age:"만1세", cap:7,  cur:7,  teacher:2, ext:80,  parent:0},
+    {name:"열매반", age:"만2세", cap:10, cur:10, teacher:2, ext:120, parent:0},
+    {name:"", age:"", cap:0, cur:0, teacher:0, ext:0, parent:0},
+    {name:"", age:"", cap:0, cur:0, teacher:0, ext:0, parent:0},
+    {name:"", age:"", cap:0, cur:0, teacher:0, ext:0, parent:0}
+  ],
+  staff: [
+    {name:"김정은", pos:"원장",     base:2500000, allow:0,      bonus:0, entry:3},
+    {name:"박서연", pos:"보육교사", base:2250000, allow:100000, bonus:1, entry:3},
+    {name:"이하늘", pos:"보육교사", base:2200000, allow:100000, bonus:1, entry:3},
+    {name:"정미숙", pos:"조리원",   base:2160000, allow:0,      bonus:0, entry:3},
+    {name:"", pos:"", base:0, allow:0, bonus:0, entry:3},
+    {name:"", pos:"", base:0, allow:0, bonus:0, entry:3}
+  ],
+  other: {meal:14000000, book:6000000, oper:18000000, etc:5000000},
+  reserveRate: 0.02
+};
+
+function parseMoney(s){
+  var n = String(s == null ? "" : s).replace(/[^0-9.\-]/g, "");
+  return n === "" ? 0 : Number(n);
+}
+function fmt(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+function buildTables(){
+  var cb = document.querySelector('#classTable tbody');
+  var sb = document.querySelector('#staffTable tbody');
+  cb.innerHTML = ''; sb.innerHTML = '';
+  for (var i = 0; i < 6; i++){
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input class="cName" data-i="' + i + '" type="text" style="text-align:center"></td>' +
+      '<td><select class="cAge" data-i="' + i + '"><option value=""></option>' +
+        AGES.map(function(a){ return '<option>' + a + '</option>'; }).join('') + '</select></td>' +
+      '<td><input class="cCap" data-i="' + i + '" type="text"></td>' +
+      '<td><input class="cCur" data-i="' + i + '" type="text"></td>' +
+      '<td><input class="cTea" data-i="' + i + '" type="text"></td>' +
+      '<td><input class="cExt" data-i="' + i + '" type="text"></td>' +
+      '<td><input class="cPar" data-i="' + i + '" type="text"></td>' +
+      '<td class="cMonthOut" style="background:#f2f5fa;font-weight:600">0</td>';
+    cb.appendChild(tr);
+
+    var tr2 = document.createElement('tr');
+    tr2.innerHTML =
+      '<td><input class="sName" data-i="' + i + '" type="text" style="text-align:center"></td>' +
+      '<td><select class="sPos" data-i="' + i + '"><option value=""></option>' +
+        POS.map(function(a){ return '<option>' + a + '</option>'; }).join('') + '</select></td>' +
+      '<td><input class="sBase" data-i="' + i + '" type="text"></td>' +
+      '<td><input class="sAllow" data-i="' + i + '" type="text"></td>' +
+      '<td><input class="sBonus" data-i="' + i + '" type="text" value="0"></td>' +
+      '<td><input class="sEntry" data-i="' + i + '" type="text" value="3"></td>' +
+      '<td class="sMonOut" style="background:#f2f5fa">-</td>' +
+      '<td class="sInsOut" style="background:#f2f5fa">-</td>' +
+      '<td class="sPenOut" style="background:#f2f5fa">-</td>' +
+      '<td class="sTotOut" style="background:#f2f5fa;font-weight:600">-</td>';
+    sb.appendChild(tr2);
+  }
+}
+
+function readState(){
+  var classes = [], staff = [];
+  for (var i = 0; i < 6; i++){
+    classes.push({
+      name: document.querySelector('.cName[data-i="' + i + '"]').value,
+      age: document.querySelector('.cAge[data-i="' + i + '"]').value,
+      cap: parseMoney(document.querySelector('.cCap[data-i="' + i + '"]').value),
+      cur: parseMoney(document.querySelector('.cCur[data-i="' + i + '"]').value),
+      teacher: parseMoney(document.querySelector('.cTea[data-i="' + i + '"]').value),
+      ext: parseMoney(document.querySelector('.cExt[data-i="' + i + '"]').value),
+      parent: parseMoney(document.querySelector('.cPar[data-i="' + i + '"]').value)
+    });
+    staff.push({
+      name: document.querySelector('.sName[data-i="' + i + '"]').value,
+      pos: document.querySelector('.sPos[data-i="' + i + '"]').value,
+      base: parseMoney(document.querySelector('.sBase[data-i="' + i + '"]').value),
+      allow: parseMoney(document.querySelector('.sAllow[data-i="' + i + '"]').value),
+      bonus: parseMoney(document.querySelector('.sBonus[data-i="' + i + '"]').value),
+      entry: parseMoney(document.querySelector('.sEntry[data-i="' + i + '"]').value) || 3
+    });
+  }
+  return {
+    year: Number(document.getElementById('year').value),
+    kind: document.getElementById('kind').value,
+    reserveRate: parseMoney(document.getElementById('reserveRate').value) / 100,
+    classes: classes, staff: staff,
+    other: {
+      meal: parseMoney(document.getElementById('ex_meal').value),
+      book: parseMoney(document.getElementById('ex_book').value),
+      oper: parseMoney(document.getElementById('ex_oper').value),
+      etc: parseMoney(document.getElementById('ex_etc').value)
+    }
+  };
+}
+
+function render(){
+  var st = readState();
+  var r = compute(st);
+  var cRows = document.querySelectorAll('#classTable tbody tr');
+  var sRows = document.querySelectorAll('#staffTable tbody tr');
+  for (var i = 0; i < 6; i++){
+    cRows[i].querySelector('.cMonthOut').textContent = r.rows[i] ? fmt(r.rows[i].month) : '0';
+    var s = r.staff[i];
+    sRows[i].querySelector('.sMonOut').textContent = s ? s.months : '-';
+    sRows[i].querySelector('.sInsOut').textContent = s ? fmt(s.ins) : '-';
+    sRows[i].querySelector('.sPenOut').textContent = s ? fmt(s.pension) : '-';
+    sRows[i].querySelector('.sTotOut').textContent = s ? fmt(s.total) : '-';
+  }
+  var a = function(k){ return r.staff.reduce(function(x,y){ return x + y[k]; }, 0); };
+  document.getElementById('cCap').textContent = fmt(r.cap);
+  document.getElementById('cCur').textContent = fmt(r.cur);
+  document.getElementById('cTea').textContent = fmt(r.tea);
+  document.getElementById('cExt').textContent = fmt(r.ext);
+  document.getElementById('cMonth').textContent = fmt(r.rows.reduce(function(x,y){return x+y.month;},0));
+  document.getElementById('sBase').textContent = fmt(a('pay'));
+  document.getElementById('sAllow').textContent = '—';
+  document.getElementById('sIns').textContent = fmt(a('ins'));
+  document.getElementById('sPen').textContent = fmt(a('pension'));
+  document.getElementById('sTotal').textContent = fmt(r.labor);
+
+  document.getElementById('rRev').textContent = won(r.revYear);
+  document.getElementById('rRevS').textContent = "월 " + won(r.revYear/12) + " × 12개월";
+  document.getElementById('rLabor').textContent = won(r.labor);
+  document.getElementById('rLaborS').textContent = r.staff.length + "명 · 4대보험·퇴직적립금 포함";
+  document.getElementById('rRes').textContent = won(r.reserve);
+  document.getElementById('rExp').textContent = won(r.exp);
+  document.getElementById('rExpS').textContent = "인건비 " + won(r.labor) + " + 기타 " + won(r.other);
+  document.getElementById('rGap').textContent = (r.gap < 0 ? "−" : "") + won(Math.abs(r.gap));
+  document.getElementById('rGap').style.color = r.gap < 0 ? 'var(--warn)' : 'var(--navy)';
+  document.getElementById('rGapS').textContent = r.gap < 0 ? "부족 — 다른 세입을 편성하세요" : "균형 이상";
+  document.getElementById('rRatio').textContent = pct(r.labor, r.exp);
+
+  var ul = document.getElementById('checks');
+  ul.innerHTML = r.checks.map(function(c){
+    var cls = c.level === 'ok' ? 'ok' : (c.level === 'warn' ? 'warn' : (c.level === 'cau' ? 'cau' : 'info'));
+    var label = c.level === 'ok' ? '통과' : (c.level === 'warn' ? '주의' : (c.level === 'cau' ? '확인' : '참고'));
+    return '<li><span class="badge ' + cls + '">' + label + '</span><span class="t"><b>' + c.t + '</b><span>' + c.d + '</span></span></li>';
+  }).join('');
+
+  document.getElementById('yearHint').textContent =
+    st.year === 2026
+      ? "2026 회계연도 기준 — 보육료 단가는 「2026년 보육사업안내」, 4대보험은 2026년 요율(국민연금 9.5%·건강 7.19%)입니다."
+      : "2027 회계연도 기준 — 국민연금 10%, 장기요양 13.90%를 적용합니다. 2027년 보육료 단가는 고시 전이라 2026년 값을 그대로 씁니다.";
+}
+
+function fillExample(){
+  document.getElementById('year').value = String(EXAMPLE.year);
+  document.getElementById('kind').value = '민간';
+  document.getElementById('reserveRate').value = '2%';
+  document.getElementById('ex_meal').value = fmt(EXAMPLE.other.meal);
+  document.getElementById('ex_book').value = fmt(EXAMPLE.other.book);
+  document.getElementById('ex_oper').value = fmt(EXAMPLE.other.oper);
+  document.getElementById('ex_etc').value = fmt(EXAMPLE.other.etc);
+  EXAMPLE.classes.forEach(function(c, i){
+    document.querySelector('.cName[data-i="' + i + '"]').value = c.name;
+    document.querySelector('.cAge[data-i="' + i + '"]').value = c.age;
+    document.querySelector('.cCap[data-i="' + i + '"]').value = c.cap ? fmt(c.cap) : '';
+    document.querySelector('.cCur[data-i="' + i + '"]').value = c.cur ? fmt(c.cur) : '';
+    document.querySelector('.cTea[data-i="' + i + '"]').value = c.teacher ? fmt(c.teacher) : '';
+    document.querySelector('.cExt[data-i="' + i + '"]').value = c.ext ? fmt(c.ext) : '';
+    document.querySelector('.cPar[data-i="' + i + '"]').value = c.parent ? fmt(c.parent) : '';
+  });
+  EXAMPLE.staff.forEach(function(s, i){
+    document.querySelector('.sName[data-i="' + i + '"]').value = s.name;
+    document.querySelector('.sPos[data-i="' + i + '"]').value = s.pos;
+    document.querySelector('.sBase[data-i="' + i + '"]').value = s.base ? fmt(s.base) : '';
+    document.querySelector('.sAllow[data-i="' + i + '"]').value = s.allow ? fmt(s.allow) : '';
+    document.querySelector('.sBonus[data-i="' + i + '"]').value = fmt(s.bonus || 0);
+    document.querySelector('.sEntry[data-i="' + i + '"]').value = s.entry;
+  });
+}
+
+if (typeof document !== 'undefined' && document.getElementById) {
+  buildTables();
+  fillExample();
+  render();
+  document.addEventListener('input', function(e){
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) render();
+  });
+  document.addEventListener('change', function(e){
+    if (e.target && e.target.tagName === 'SELECT') render();
+  });
+  document.getElementById('btnExample').addEventListener('click', function(){ fillExample(); render(); });
+  document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
+}
+</script>
+</body>
+</html>

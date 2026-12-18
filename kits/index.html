@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 체험판 3종 · 업무용 엑셀 키트 | 하삼 스튜디오</title>
+<meta name="description" content="장기요양 급여청구, 공인중개사 중개보수·계약관리, 어린이집 세입세출 예산·결산 — 업무용 엑셀 키트 3종을 설치 없이 브라우저에서 무료 체험판으로 먼저 확인하세요. 크몽 구매·직접 도입 문의 안내.">
+<link rel="canonical" href="https://anhyomin01.github.io/kits/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="하삼 스튜디오">
+<meta property="og:title" content="무료 체험판 3종 · 업무용 엑셀 키트 | 하삼 스튜디오">
+<meta property="og:description" content="장기요양 급여청구 · 공인중개사 중개보수 · 어린이집 예산결산. 설치 없이 브라우저에서 쓰는 무료 체험판 3종과 정식 엑셀 키트 도입 안내.">
+<meta property="og:url" content="https://anhyomin01.github.io/kits/">
+<meta name="theme-color" content="#152b53">
+<style>
+  :root{
+    --navy:#152b53; --navy2:#1f3864; --blue:#2f5597; --sky:#eaf0fa;
+    --line:#d9e2ef; --ink:#16202e; --muted:#5d6c80; --bg:#f4f7fb; --card:#ffffff;
+    --good:#1e7b45; --gold:#9a6f12;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+       font-size:15.5px;line-height:1.6;word-break:keep-all}
+  a{color:inherit}
+  img{max-width:100%;height:auto;display:block}
+  .container{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
+  .brand{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:16px;color:var(--navy);text-decoration:none;letter-spacing:-.01em}
+  .brand span{font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:0}
+  .top nav{display:flex;gap:16px;font-size:13px;font-weight:600;color:#3b4a60}
+  .top nav a{text-decoration:none}
+  .top nav a:hover{color:var(--blue)}
+  @media (max-width:520px){ .brand span{display:none} .top nav{gap:12px;font-size:12.5px} }
+
+  /* hero */
+  .hero{background:linear-gradient(150deg,#13264a 0%,#1f3864 52%,#2f5597 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(620px 300px at 88% -10%,rgba(255,255,255,.16),transparent 70%),
+               radial-gradient(480px 260px at -8% 110%,rgba(255,255,255,.08),transparent 70%)}
+  .hero .container{position:relative;z-index:1;padding-top:46px;padding-bottom:38px}
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#d7e3fb;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:5px 11px;border-radius:999px}
+  .hero h1{margin:16px 0 12px;font-size:38px;line-height:1.22;letter-spacing:-.02em;font-weight:800}
+  .hero h1 em{font-style:normal;color:#ffd977}
+  .hero .lead{margin:0;font-size:16px;color:#dce6f8;max-width:640px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .hero-facts{list-style:none;display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 0;padding:0}
+  .hero-facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;
+    padding:9px 14px;font-size:12.5px;color:#d7e3fb}
+  .hero-facts b{font-size:17px;color:#fff;margin-right:5px;letter-spacing:-.01em}
+  @media (max-width:640px){
+    .hero .container{padding-top:30px;padding-bottom:28px}
+    .hero h1{font-size:28px}
+    .hero .lead{font-size:14.5px}
+  }
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:12px 18px;border-radius:11px;font-size:14.5px;font-weight:700;line-height:1.25;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .08s ease,filter .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--navy2);color:#fff}
+  .btn.primary:hover{filter:brightness(1.12)}
+  .btn.soft{background:var(--sky);color:var(--navy2);border-color:#c6d5ef}
+  .btn.soft:hover{background:#dfe9f9}
+  .btn.light{background:#fff;color:var(--navy)}
+  .btn.outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn.outline:hover{background:rgba(255,255,255,.1)}
+  .btn.dark{background:var(--navy2);color:#fff}
+  .btn.line{background:#fff;color:var(--navy2);border-color:#b9c9e4}
+  .btn.line:hover{background:var(--sky)}
+  .btn.block{width:100%}
+
+  /* trust strip */
+  .trust{background:#fff;border-bottom:1px solid var(--line)}
+  .trust-in{display:flex;gap:8px 22px;flex-wrap:wrap;padding:11px 18px;font-size:12.5px;color:#3d4c62;font-weight:600}
+  .trust-in span::before{content:"✓ ";color:var(--good);font-weight:800}
+
+  /* sections */
+  .section{padding:52px 0 8px}
+  .section.alt{background:#eef3fa;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:44px;padding-bottom:46px}
+  .sec-head{margin-bottom:22px}
+  .eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--blue)}
+  .sec-head h2{margin:6px 0 8px;font-size:27px;line-height:1.3;letter-spacing:-.02em;color:var(--navy)}
+  .sec-head p{margin:0;color:var(--muted);font-size:14.5px;max-width:760px}
+  @media (max-width:640px){ .section{padding-top:36px} .sec-head h2{font-size:22px} }
+
+  /* kit cards */
+  .cards{display:grid;grid-template-columns:1fr;gap:18px}
+  .kit{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+       box-shadow:0 2px 10px rgba(18,35,66,.05);display:flex;flex-direction:column}
+  .kit-media{background:#e9eff9;border-bottom:1px solid var(--line)}
+  .kit-media img{width:100%;aspect-ratio:652/488;object-fit:cover}
+  .kit-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+  .kit-meta{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+  .kit-meta .num{display:inline-flex;align-items:center;justify-content:center;background:var(--navy2);color:#fff;
+    border-radius:7px;font-size:11.5px;padding:2px 8px;letter-spacing:.04em}
+  .kit h3{margin:9px 0 3px;font-size:19.5px;line-height:1.34;letter-spacing:-.02em;color:var(--navy)}
+  .kit-sub{margin:0 0 10px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .kit-desc{margin:0 0 12px;font-size:14px;color:#334155}
+  .trial-box{background:var(--sky);border:1px solid #cfdcf2;border-radius:12px;padding:10px 13px;margin:0 0 12px}
+  .trial-box .trial-label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--blue);margin-bottom:3px}
+  .trial-box p{margin:0;font-size:13px;color:#253752}
+  .kit-list{margin:0 0 14px;padding:0;list-style:none;font-size:13px;color:#334155}
+  .kit-list li{position:relative;padding-left:16px;margin:5px 0}
+  .kit-list li::before{content:"";position:absolute;left:2px;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.75}
+  .kit-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:auto 0 12px;padding-top:12px;border-top:1px dashed #d5deed;font-size:12.5px;color:var(--muted)}
+  .kit-price b{font-size:17px;color:var(--navy);letter-spacing:-.01em}
+  .kit-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .kit-actions .btn{flex:1 1 170px}
+  @media (min-width:900px){
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .kit-body{padding:18px 17px 20px}
+    .kit h3{font-size:17.5px}
+    .kit-actions .btn{flex:1 1 100%}
+  }
+  .kit.recommend{border-color:#b9c9e4}
+
+  /* pricing table */
+  .ptable-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(18,35,66,.05)}
+  table.ptable{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
+  table.ptable th,table.ptable td{padding:13px 14px;border-bottom:1px solid #e8edf5;vertical-align:top;text-align:left}
+  table.ptable thead th{background:var(--navy2);color:#fff;font-size:12.5px;letter-spacing:.03em;font-weight:700;border-bottom:0}
+  table.ptable tbody th{width:172px;color:var(--navy);font-size:13.5px;background:#f7faff}
+  table.ptable td b{display:block;font-size:15.5px;color:var(--navy);margin-bottom:2px;letter-spacing:-.01em}
+  table.ptable td span{display:block;color:var(--muted);font-size:12px;line-height:1.5}
+  table.ptable tbody tr:last-child th,table.ptable tbody tr:last-child td{border-bottom:0}
+  .table-note{margin:10px 2px 0;font-size:12px;color:var(--muted)}
+
+  /* inquiry */
+  .inq-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:860px){ .inq-grid{grid-template-columns:repeat(3,1fr)} }
+  .inq-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+  .inq-card .n{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.08em}
+  .inq-card h3{margin:5px 0 3px;font-size:16px;line-height:1.35;color:var(--navy);letter-spacing:-.01em}
+  .inq-card .sub{margin:0 0 14px;font-size:12px;color:var(--muted)}
+  .inq-card .actions{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .inq-note{margin-top:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);
+    border-radius:10px;padding:12px 14px;font-size:13px;color:#334155}
+  .inq-note a{color:var(--blue);font-weight:700}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:12px;counter-reset:st}
+  @media (min-width:860px){ .steps{grid-template-columns:repeat(4,1fr)} }
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step .sn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:var(--navy2);color:#fff;font-size:12.5px;font-weight:800}
+  .step h3{margin:9px 0 4px;font-size:14.5px;color:var(--navy)}
+  .step p{margin:0;font-size:12.5px;color:#475569}
+
+  /* faq */
+  .faq{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+  .faq details{border-bottom:1px solid #e8edf5;padding:13px 0}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--navy);list-style:none;display:flex;gap:8px;align-items:flex-start}
+  .faq summary::before{content:"Q.";color:var(--blue);font-weight:800;flex:0 0 auto}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq details p{margin:9px 0 2px 24px;font-size:13.5px;color:#3b4a60}
+
+  /* footer */
+  footer.site{margin-top:50px;background:var(--navy);color:#c9d6ec;padding:28px 0 34px;font-size:12.5px}
+  footer.site .container{display:flex;flex-direction:column;gap:8px}
+  footer.site .fbrand{color:#fff;font-weight:800;font-size:15px}
+  footer.site .fnote{color:#9fb2d0;line-height:1.7;max-width:820px}
+  footer.site a{color:#dbe6fa}
+  footer.site .fmeta{color:#8ea3c4;font-size:11.5px}
+  .skip-link{position:absolute;left:-999px}
+  .skip-link:focus{left:12px;top:8px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#kits">무료 체험판 3종으로 바로 가기</a>
+
+<header class="top">
+  <div class="container top-in">
+    <a class="brand" href="./">하삼 스튜디오 <span>실무 엑셀 키트 3종</span></a>
+    <nav aria-label="섹션 이동">
+      <a href="#kits">무료 체험판</a>
+      <a href="#pricing">패키지 가격</a>
+      <a href="#inquiry">도입 문의</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="kicker">B2B 실무 키트 3종 · 무료 체험판 공개</span>
+    <h1>사기 전에, 먼저<br><em>숫자</em>로 확인하세요.</h1>
+    <p class="lead">장기요양 급여청구 · 공인중개사 중개보수 · 어린이집 예산결산.<br>
+      설치도 회원가입도 없이 브라우저에서 바로 써보는 무료 체험판 3종입니다.</p>
+    <div class="hero-cta">
+      <a class="btn light" href="#kits">무료 체험판 3종 보기</a>
+      <a class="btn outline" href="#inquiry">도입 문의</a>
+    </div>
+    <ul class="hero-facts">
+      <li><b>0원</b>체험판 3종</li>
+      <li><b>12·10·12</b>정식 엑셀 시트</li>
+      <li><b>0건</b>수식 검증 오류</li>
+    </ul>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="container trust-in">
+    <span>설치·회원가입 없음</span>
+    <span>입력값은 서버로 전송되지 않음</span>
+    <span>2026년 고시·법령 기준</span>
+    <span>엑셀 2016 이상 · 구글 시트</span>
+  </div>
+</div>
+
+<main>
+  <section id="kits" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">FREE TRIAL</span>
+        <h2>무료 체험판 3종</h2>
+        <p>정식 키트와 같은 기준으로 계산하는 무료 체험판입니다. 지금 하시는 업무 숫자를 먼저 넣어보고,
+          마음에 들면 크몽 구매 또는 직접 도입(세팅 대행)을 문의하세요.</p>
+      </div>
+
+      <div class="cards">
+        <!-- 1호 -->
+        <article class="kit" id="care">
+          <div class="kit-media">
+            <img src="./assets/care.png" width="1304" height="976" loading="lazy"
+                 alt="2026 노인장기요양 급여청구 점검 키트 — 12시트 엑셀, 업종별 예시 3종, 사용설명서 PDF, 체험판">
+          </div>
+          <div class="kit-body">
+            <div class="kit-meta"><span class="num">01</span><span>요양기관 회계</span></div>
+            <h3>2026 장기요양 급여비용 청구 점검 키트</h3>
+            <p class="kit-sub">주간보호 · 방문요양 · 노인요양시설</p>
+            <p class="kit-desc">매달 반복하는 급여비용 청구. 누락·중복·가산·감산을 청구 전에 한 화면에서 점검하는 12시트 엑셀 키트입니다.</p>
+            <div class="trial-box">
+              <span class="trial-label">무료 체험판에서 지금 되는 것</span>
+              <p>등급·이용일수만 넣으면 2026년 월 급여비용, 본인부담, 한도 초과액이 30초 만에 나옵니다.</p>
+            </div>
+            <ul class="kit-list">
+              <li>엑셀 12시트 — 수급자·급여기록·수가표·가산감산·본인부담·청구 전 점검리포트·포털대사·월마감</li>
+              <li>예시 3종(주야간보호 25명 · 방문요양 18명 · 요양원 30명) + 사용설명서 PDF 10쪽</li>
+              <li>2026 보건복지부고시 제2026-189호 반영 · 수식 21,118개 전수 재계산 검증(오류 0건)</li>
+            </ul>
+            <div class="kit-price"><span>크몽 패키지</span><b>20,000원 ~ 99,000원</b></div>
+            <div class="kit-actions">
+              <a class="btn primary" href="./care/">무료 체험판 바로 쓰기</a>
+              <a class="btn soft" href="#inquiry">크몽/직접 도입 문의</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2호 -->
+        <article class="kit" id="broker">
+          <div class="kit-media">
+            <img src="./assets/broker.png" width="1304" height="976" loading="lazy"
+                 alt="2026 공인중개사 중개보수·계약정산 키트 — 10시트 엑셀, 주거·상가 예시 2종, PDF 11쪽, 체험판">
+          </div>
+          <div class="kit-body">
+            <div class="kit-meta"><span class="num">02</span><span>중개사무소 실무</span></div>
+            <h3>공인중개사 중개보수 계산·계약관리 엑셀 키트</h3>
+            <p class="kit-sub">개업공인중개사 · 1~3인 중개사무소</p>
+            <p class="kit-desc">상한요율 확인부터 계약 만기 관리, 월별 수수료 정산까지 — 엑셀 한 파일로 끝내는 실무 키트입니다.</p>
+            <div class="trial-box">
+              <span class="trial-label">무료 체험판에서 지금 되는 것</span>
+              <p>매물 유형과 거래금액을 넣으면 2026 법정 상한요율·한도액·부가세 포함 중개보수가 바로 나옵니다.</p>
+            </div>
+            <ul class="kit-list">
+              <li>엑셀 10시트 — 중개보수 계산기·매물대장·계약관리(만기 D-day·갱신 통지기한)·수령액·월별 정산</li>
+              <li>예시 2종(주거용 13건 · 상업용 8건) + 사용설명서 PDF 11쪽</li>
+              <li>2026 법정 상한요율(2026.8.28. 시행) 반영 · 수식 25,971개 전수 재계산 검증(오류 0건)</li>
+            </ul>
+            <div class="kit-price"><span>크몽 패키지</span><b>20,000원 ~ 79,000원</b></div>
+            <div class="kit-actions">
+              <a class="btn primary" href="./broker/">무료 체험판 바로 쓰기</a>
+              <a class="btn soft" href="#inquiry">크몽/직접 도입 문의</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3호 -->
+        <article class="kit" id="daycare">
+          <div class="kit-media">
+            <img src="./assets/daycare.png" width="1304" height="976" loading="lazy"
+                 alt="어린이집 세입세출 예산·결산 키트 — 엑셀 12시트, 예산 편성부터 결산·점검 20항목까지, 예시 3종">
+          </div>
+          <div class="kit-body">
+            <div class="kit-meta"><span class="num">03</span><span>어린이집 회계</span></div>
+            <h3>어린이집 세입세출 예산·결산 점검 키트</h3>
+            <p class="kit-sub">가정 · 민간 · 국공립 · 법인 어린이집</p>
+            <p class="kit-desc">3월 학사 시작 전 예산서부터 다음 학년도 결산서까지, 한 엑셀 파일에서 이어지는 어린이집 회계 키트입니다.</p>
+            <div class="trial-box">
+              <span class="trial-label">무료 체험판에서 지금 되는 것</span>
+              <p>반 편성과 교직원 급여를 넣으면 보육료 수입·인건비(4대보험 상·하한)·예비비 2%·점검 결과가 나옵니다(반 6개·교직원 6명까지).</p>
+            </div>
+            <ul class="kit-list">
+              <li>엑셀 12시트 — 반편성·세입예산·교직원·세출예산·월별집행·전용추경·결산·점검리포트·일정</li>
+              <li>예시 3종(가정 20인 · 민간 79인 · 법인 100인) + 사용설명서 PDF 10쪽</li>
+              <li>제출 전 자동 점검 20항목 · 예비비 2% 자동 · 수식 3,368개 전수 재계산 검증(오류 0건)</li>
+            </ul>
+            <div class="kit-price"><span>크몽 패키지</span><b>29,000원 ~ 99,000원</b></div>
+            <div class="kit-actions">
+              <a class="btn primary" href="./daycare/">무료 체험판 바로 쓰기</a>
+              <a class="btn soft" href="#inquiry">크몽/직접 도입 문의</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">PACKAGES</span>
+        <h2>패키지 한눈에 보기</h2>
+        <p>모든 패키지는 노란 입력 칸만 채우면 회색 수식 칸이 자동으로 계산됩니다. PREMIUM은 세팅을 대신 해 드리는 옵션입니다.</p>
+      </div>
+      <div class="ptable-wrap">
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th>키트</th>
+              <th>STANDARD</th>
+              <th>DELUXE</th>
+              <th>PREMIUM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>장기요양<br>급여청구</th>
+              <td><b>20,000원</b><span>본편 12시트 엑셀 + 사용설명서 PDF + 체험판 HTML</span></td>
+              <td><b>39,000원</b><span>STANDARD + 예시 3종(25·18·30명) + 빈 양식</span></td>
+              <td><b>99,000원</b><span>DELUXE + 세팅 대행 · 화상 60분 · 1개월 수정 지원</span></td>
+            </tr>
+            <tr>
+              <th>공인중개사<br>중개보수</th>
+              <td><b>20,000원</b><span>본편 10시트 엑셀 + 사용설명서 PDF + 체험판 HTML + 안내문</span></td>
+              <td><b>39,000원</b><span>STANDARD + 예시 2종(주거 13건 · 상업 8건)</span></td>
+              <td><b>79,000원</b><span>DELUXE + 사무소 설정 대행 · 기존 계약 데이터 입력 지원</span></td>
+            </tr>
+            <tr>
+              <th>어린이집<br>예산·결산</th>
+              <td><b>29,000원</b><span>본편 12시트 엑셀 + 사용설명서 PDF 10쪽 + 체험판 HTML + 안내문</span></td>
+              <td><b>49,000원</b><span>STANDARD + 예시 3종(가정 20인 · 민간 79인 · 법인 100인) + 체크리스트·30일 문의</span></td>
+              <td><b>99,000원</b><span>DELUXE + 세팅 대행(기존 자료 이관 · 화상 60분 · 1개월 문의)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">표시 가격은 2026-12-18 기준 크몽 등록가입니다. 디지털 파일 특성상 다운로드 후 환불은 제한되며,
+        파일이 열리지 않거나 계산 오류가 있는 경우 교체 또는 환불로 처리합니다. 세팅 대행은 일정을 협의해 진행합니다.</p>
+    </div>
+  </section>
+
+  <section id="steps" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">HOW IT WORKS</span>
+        <h2>도입은 이렇게 진행됩니다</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="sn">1</span>
+          <h3>무료 체험판으로 먼저 확인</h3>
+          <p>설치·가입 없이 브라우저에서 지금 업무 숫자를 넣어 결과를 봅니다. 입력한 값은 어디에도 저장·전송되지 않습니다.</p>
+        </div>
+        <div class="step">
+          <span class="sn">2</span>
+          <h3>크몽에서 패키지 선택</h3>
+          <p>STANDARD·DELUXE·PREMIUM 중 고르고 결제하면 엑셀 키트와 매뉴얼·예시 파일을 받습니다.</p>
+        </div>
+        <div class="step">
+          <span class="sn">3</span>
+          <h3>노란 칸만 입력</h3>
+          <p>기관·사무소 데이터만 넣으면 회색 수식 칸이 알아서 계산하고, 점검리포트가 빠진 곳을 잡아줍니다.</p>
+        </div>
+        <div class="step">
+          <span class="sn">4</span>
+          <h3>세팅 대행이 필요하면</h3>
+          <p>PREMIUM은 화상 60분 또는 자료 이관으로 초기 세팅을 대신합니다. 이메일로 일정을 잡습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inquiry" class="section alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>크몽 또는 직접 도입 문의</h2>
+        <p>크몽에서 구매하시거나, 기관 맞춤 세팅·대량 도입·견적이 필요하시면 이메일로 문의해 주세요.</p>
+      </div>
+      <div class="inq-grid">
+        <div class="inq-card">
+          <span class="n">01 · 요양기관</span>
+          <h3>장기요양 급여청구 점검 키트</h3>
+          <p class="sub">주간보호 · 방문요양 · 노인요양시설</p>
+          <div class="actions">
+            <a class="btn dark" href="https://kmong.com/search?keyword=%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%20%EA%B8%89%EC%97%AC%EC%B2%AD%EA%B5%AC" target="_blank" rel="noopener">크몽에서 찾기 ↗</a>
+            <a class="btn line" href="mailto:anhyomin01@gmail.com?subject=%5B%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9E%A5%EA%B8%B0%EC%9A%94%EC%96%91%20%EA%B8%89%EC%97%AC%EC%B2%AD%EA%B5%AC%20%EC%A0%90%EA%B2%80%20%ED%82%A4%ED%8A%B8">이메일로 도입 문의</a>
+          </div>
+        </div>
+        <div class="inq-card">
+          <span class="n">02 · 중개사무소</span>
+          <h3>공인중개사 중개보수·계약관리 키트</h3>
+          <p class="sub">개업공인중개사 · 1~3인 중개사무소</p>
+          <div class="actions">
+            <a class="btn dark" href="https://kmong.com/search?keyword=%EC%A4%91%EA%B0%9C%EB%B3%B4%EC%88%98" target="_blank" rel="noopener">크몽에서 찾기 ↗</a>
+            <a class="btn line" href="mailto:anhyomin01@gmail.com?subject=%5B%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98%5D%20%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%20%EC%A4%91%EA%B0%9C%EB%B3%B4%EC%88%98%C2%B7%EA%B3%84%EC%95%BD%EA%B4%80%EB%A6%AC%20%ED%82%A4%ED%8A%B8">이메일로 도입 문의</a>
+          </div>
+        </div>
+        <div class="inq-card">
+          <span class="n">03 · 어린이집</span>
+          <h3>어린이집 세입세출 예산·결산 키트</h3>
+          <p class="sub">가정 · 민간 · 국공립 · 법인 어린이집</p>
+          <div class="actions">
+            <a class="btn dark" href="https://kmong.com/search?keyword=%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91%20%EC%98%88%EC%82%B0%EC%84%9C" target="_blank" rel="noopener">크몽에서 찾기 ↗</a>
+            <a class="btn line" href="mailto:anhyomin01@gmail.com?subject=%5B%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91%20%EC%84%B8%EC%9E%85%EC%84%B8%EC%B6%9C%20%EC%98%88%EC%82%B0%C2%B7%EA%B2%B0%EC%82%B0%20%ED%82%A4%ED%8A%B8">이메일로 도입 문의</a>
+          </div>
+        </div>
+      </div>
+      <div class="inq-note">
+        크몽 서비스는 순차 등록 중입니다. 검색해도 아직 보이지 않으면 이메일(<a href="mailto:anhyomin01@gmail.com">anhyomin01@gmail.com</a>)로 문의해 주세요.
+        메일 제목에 키트 이름을 적어 주시면 확인이 빠릅니다. 확인 후 순서대로 답장드립니다.
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>무료 체험판과 정식 키트는 무엇이 다른가요?</summary>
+          <p>체험판은 핵심 계산만 맛보는 축약판입니다. 장기요양은 1명 기준, 어린이집은 반 6개·교직원 6명까지만 계산합니다.
+            정식 키트는 10~12시트 엑셀로 전체 수급자·반·계약을 한 파일에서 관리하고, 예시 데이터·매뉴얼 PDF·자동 점검리포트·월별 정산까지 포함합니다.</p>
+        </details>
+        <details>
+          <summary>엑셀을 잘 못 다뤄도 쓸 수 있나요?</summary>
+          <p>네. 노란 입력 칸만 채우면 회색 수식 칸이 자동으로 계산됩니다. 각 키트에는 5분 첫 세팅 순서가 들어 있고,
+            PREMIUM 세팅 대행을 선택하시면 화상 60분 동안 함께 초기 세팅을 맞춥니다.</p>
+        </details>
+        <details>
+          <summary>환불은 어떻게 되나요?</summary>
+          <p>디지털 파일 특성상 다운로드 전에는 전액 환불, 다운로드 후에는 크몽 환불 정책을 따릅니다.
+            표시·광고 내용과 다르거나 파일이 열리지 않는 경우 받은 날부터 3개월 이내(또는 안 날부터 30일 이내)에 취소·환불이 가능하고,
+            수식 오류는 수령 후 30일 안에 무상으로 교체해 드립니다.</p>
+        </details>
+        <details>
+          <summary>고시·법령이 바뀌면 어떻게 되나요?</summary>
+          <p>각 키트에는 기준표 시트가 따로 있어 금액만 최신 값으로 바꾸면 계산 전체에 반영됩니다.
+            2027년 개정 값이 고시되면 해당 시트의 숫자만 입력하시면 됩니다.</p>
+        </details>
+        <details>
+          <summary>수급자·계약·교직원 명단 같은 개인정보를 보내야 하나요?</summary>
+          <p>아닙니다. 기본은 고객님 PC에서 직접 입력하는 방식입니다. 세팅 대행을 하더라도 파일을 보내지 않고 화면 공유로 함께 입력할 수 있습니다.
+            무료 체험판은 서버로 아무것도 전송하지 않습니다.</p>
+        </details>
+        <details>
+          <summary>이 키트만으로 청구·신고가 끝나나요?</summary>
+          <p>아닙니다. 각 키트는 청구·예산 작성을 돕는 보조 도구입니다. 최종 청구·심사는 국민건강보험공단 장기요양정보시스템이,
+            어린이집 예산·결산의 인정 여부와 과목 분류는 관할 시·군·구와 육아종합지원센터의 기준을 따릅니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="fbrand">하삼 스튜디오 · 업무용 엑셀 키트 3종</div>
+    <div class="fnote">각 키트는 업무를 돕는 보조 도구이며 법률·세무 자문이 아닙니다. 수가·요율·보육료 단가는 개정될 수 있고,
+      최종 청구·심사·과목 분류는 관계 기관의 기준과 심사 결과를 따릅니다.</div>
+    <div class="fmeta">© 2026 하삼 스튜디오 · 문의 <a href="mailto:anhyomin01@gmail.com">anhyomin01@gmail.com</a> · 기준일 2026-12-18</div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "하삼 스튜디오 업무용 엑셀 키트 3종",
+  "url": "https://anhyomin01.github.io/kits/",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "item": {
+      "@type": "Product", "name": "2026 장기요양 급여비용 청구 점검 키트",
+      "url": "https://anhyomin01.github.io/kits/care/",
+      "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "20000", "highPrice": "99000"}
+    }},
+    {"@type": "ListItem", "position": 2, "item": {
+      "@type": "Product", "name": "공인중개사 중개보수 계산·계약관리 엑셀 키트",
+      "url": "https://anhyomin01.github.io/kits/broker/",
+      "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "20000", "highPrice": "79000"}
+    }},
+    {"@type": "ListItem", "position": 3, "item": {
+      "@type": "Product", "name": "어린이집 세입세출 예산·결산 점검 키트",
+      "url": "https://anhyomin01.github.io/kits/daycare/",
+      "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "29000", "highPrice": "99000"}
+    }}
+  ]
+}
+</script>
+</body>
+</html>
