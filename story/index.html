@@ -51,7 +51,7 @@
     display:inline-flex;align-items:center;gap:9px;animation:bob 2.6s ease-in-out infinite}
   .soundword .spk{font-size:1.05em;line-height:1}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-  .tap-hint{position:absolute;right:12px;top:12px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  .tap-hint{position:absolute;right:12px;bottom:12px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.02em;
     background:rgba(14,24,38,.42);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;pointer-events:none;
     display:flex;align-items:center;gap:7px}
   .tap-hint .pulse{width:8px;height:8px;border-radius:50%;background:#ffd479;animation:pulse 1.6s infinite}
@@ -425,7 +425,7 @@ function render(){
   const hint = document.createElement("div");
   hint.className = "tap-hint";
   hint.innerHTML = '<span class="pulse"></span>' + T[lang].tap;
-  if(i === 0) stage.appendChild(hint);
+  if(i <= 1) stage.appendChild(hint);
 
   storytext.textContent = lang === "en" ? p.text.en : p.text.ko;
   storytext.style.animation = "none"; void storytext.offsetWidth; storytext.style.animation = "";
