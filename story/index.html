@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pip the Little Dino's Bedtime Sounds · Free sample</title>
+<meta name="description" content="A tap-and-listen bedtime picture book for ages 2–5. Tap the picture to hear the sound and the story, in English or Korean. Free 3-page sample of the 9-page book.">
+<meta name="theme-color" content="#0f1a2b">
+<meta property="og:title" content="Pip the Little Dino's Bedtime Sounds — a tap-and-listen bedtime book">
+<meta property="og:description" content="Tap the picture, hear the sound, hear the story. English + Korean narration. Free sample.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://anhyomin01.github.io/story/assets/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%A6%95%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#2f2a26; --ink-soft:#6b6157; --cream:#fdf8ee; --cream-2:#f6eddc;
+    --sage:#9dbfa3; --coral:#ef9a72; --night:#101c2e; --night-2:#1b2c46;
+    --gold:#f0c96b; --shadow:0 18px 44px rgba(26,22,18,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:ui-rounded,"Segoe UI",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(120% 80% at 50% -10%, #eaf1f8 0%, #f5f0e6 45%, #efe6d6 100%);
+    min-height:100dvh; -webkit-text-size-adjust:100%;
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .wrap{width:100%;max-width:1000px;margin:0 auto;padding:10px 12px 22px}
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px 10px}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;font-weight:800;letter-spacing:.02em;font-size:13px;color:#4a4239;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand .full{display:none}
+  @media (min-width:480px){.brand .full{display:inline}}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px rgba(239,154,114,.22)}
+  .lang{display:flex;flex:0 0 auto;background:#fff;border:1px solid #e6dccb;border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(80,60,40,.07)}
+  .lang button{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:#8a7f72;padding:7px 11px;border-radius:999px;cursor:pointer;line-height:1;white-space:nowrap}
+  .lang button[aria-pressed="true"]{background:#2f2a26;color:#fff8ec}
+  /* book */
+  .book{position:relative;background:var(--cream);border-radius:26px;padding:8px 8px 0;box-shadow:var(--shadow);border:1px solid #efe3cf}
+  .stage{position:relative;border-radius:19px;overflow:hidden;background:#0d1726;aspect-ratio:4/3;isolation:isolate}
+  @media (min-width:720px){ .stage{aspect-ratio:16/9} }
+  .pageimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);
+    animation:pageIn .62s cubic-bezier(.2,.75,.25,1) both}
+  @keyframes pageIn{from{opacity:0;transform:scale(1.06) translateY(6px)}to{opacity:1;transform:scale(1.02) translateY(0)}}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,28,.22) 0%,rgba(8,16,28,0) 34%,rgba(8,16,28,.12) 72%,rgba(8,16,28,.46) 100%);pointer-events:none}
+  .tapzone{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tapzone:focus-visible{outline:3px solid #ffd479;outline-offset:-6px}
+  .soundword{position:absolute;left:14px;bottom:14px;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:clamp(17px,3.6vw,22px);
+    color:#20303f;background:rgba(255,252,244,.94);padding:9px 16px 10px;border-radius:999px;box-shadow:0 8px 20px rgba(10,20,30,.28);
+    display:inline-flex;align-items:center;gap:9px;animation:bob 2.6s ease-in-out infinite}
+  .soundword .spk{font-size:1.05em;line-height:1}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .tap-hint{position:absolute;right:12px;top:12px;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    background:rgba(14,24,38,.42);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;pointer-events:none;
+    display:flex;align-items:center;gap:7px}
+  .tap-hint .pulse{width:8px;height:8px;border-radius:50%;background:#ffd479;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,212,121,.7)}70%{box-shadow:0 0 0 9px rgba(255,212,121,0)}100%{box-shadow:0 0 0 0 rgba(255,212,121,0)}}
+  .coverTitle{position:absolute;inset:0 0 auto;padding:min(6vw,34px) min(6vw,34px) 0;pointer-events:none;text-align:left}
+  .coverTitle h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#31363a;
+    font-size:clamp(26px,5.6vw,50px);line-height:1.06;letter-spacing:-.01em;max-width:12em;text-shadow:0 2px 18px rgba(255,255,255,.65)}
+  .coverTitle p{margin:10px 0 0;font-size:clamp(12px,2.4vw,15px);font-weight:700;color:#5d655f;letter-spacing:.04em;text-transform:uppercase}
+  /* text + controls */
+  .textbar{padding:16px 12px 14px}
+  .storytext{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,3.1vw,25px);line-height:1.5;color:#332d27;
+    min-height:2.9em;animation:textIn .5s ease both}
+  @keyframes textIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .ko .storytext{font-family:"Apple SD Gothic Neo","Malgun Gothic",ui-rounded,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+  .bar{display:flex;align-items:center;gap:9px;margin-top:14px;flex-wrap:wrap}
+  .navbtn{border:1px solid #e2d6c2;background:#fff;color:#3a332c;font:inherit;font-weight:800;font-size:15px;
+    width:46px;height:46px;border-radius:14px;cursor:pointer;display:grid;place-items:center;line-height:1;flex:0 0 auto;
+    box-shadow:0 2px 6px rgba(90,70,50,.08)}
+  .navbtn:disabled{opacity:.32;cursor:default}
+  .navbtn:active:not(:disabled){transform:translateY(1px)}
+  .readbtn{border:0;background:#2f2a26;color:#fff8ec;font:inherit;font-weight:800;font-size:14.5px;height:46px;padding:0 17px}
+  .readbtn{display:flex;align-items:center;gap:8px;border-radius:14px;cursor:pointer;box-shadow:0 6px 16px rgba(47,42,38,.2);white-space:nowrap}
+  .readbtn.playing{background:var(--coral);color:#fff}
+  .readbtn .ic{font-size:13px}
+  .dots{display:flex;gap:0;align-items:center;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+  @media (max-width:520px){.dots{order:5;width:100%;justify-content:center;margin:4px 0 0}}
+  .dots button{position:relative;width:22px;height:22px;border:0;background:transparent;padding:0;cursor:pointer;flex:0 0 auto}
+  .dots button::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#dbcab2;transition:.2s}
+  .dots button[aria-current="true"]::before{background:#2f2a26;transform:translate(-50%,-50%) scale(1.3)}
+  .dots button.locked::before{background:transparent;border:1.5px solid #c8b69c;width:6px;height:6px}
+  .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#8b8175;font-size:12px;padding:10px 6px 0;line-height:1.6}
+  .foot a{color:#7d7365;text-decoration:none;border-bottom:1px dotted #b9ae9d}
+  /* paywall */
+  .lock{position:relative;border-radius:19px;overflow:hidden;background:#101c2e;min-height:100%;isolation:isolate}
+  .lockbg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(14px) saturate(.8) brightness(.55);transform:scale(1.12)}
+  .lockin{position:relative;padding:clamp(16px,3.6vw,38px) clamp(16px,3.6vw,38px) clamp(24px,4.6vw,44px);color:#fdf8ee;height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px}
+  .lockin .badge{align-self:flex-start;background:rgba(255,212,121,.16);border:1px solid rgba(255,212,121,.5);color:#ffe4a6;
+    font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+  .lockin h2{margin:0;font-family:Georgia,serif;font-size:clamp(23px,4.4vw,34px);line-height:1.15}
+  .lockin p.lead{margin:0;color:#d9d2c4;font-size:clamp(13.5px,2.6vw,16px);line-height:1.6;max-width:34em}
+  .incl{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:7px;font-size:clamp(13px,2.5vw,15px);color:#efe8da}
+  .incl li{display:grid;grid-template-columns:20px 1fr;gap:8px;line-height:1.45}
+  .incl .tick{color:#8fd3a2;font-weight:900}
+  .price{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+  .price .amt{font-family:Georgia,serif;font-size:clamp(30px,6vw,40px);font-weight:700;color:#fff}
+  .price .per{font-size:12.5px;color:#c9c0b0}
+  .buy{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,#ffd479,#f3b94f);color:#2a1f0c;font:inherit;font-weight:900;font-size:16px;
+    padding:15px 22px;border-radius:15px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.3);align-self:flex-start}
+  .buy:active{transform:translateY(1px)}
+  .tiny{font-size:12px;color:#b6ad9d;line-height:1.6;margin:0}
+  .tiny a{color:#ffe4a6}
+  .preview-note{position:absolute;top:14px;right:14px;background:rgba(255,252,244,.93);color:#2a2a2a;font-size:11.5px;font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;z-index:3}
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#2f2a26;color:#fff8ec;
+    padding:11px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:88vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="en">
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="dot"></span>HASAM STUDIO<span class="full">&nbsp;· PICTURE BOOKS</span></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEn" aria-pressed="true" onclick="setLang('en')">English</button>
+      <button type="button" id="langKo" aria-pressed="false" onclick="setLang('ko')">한국어</button>
+    </div>
+  </div>
+
+  <main class="book" id="book">
+    <div class="stage" id="stage"></div>
+    <div class="textbar">
+      <p class="storytext" id="storytext"></p>
+      <div class="bar">
+        <button type="button" class="navbtn" id="prev" aria-label="Previous page">&#8592;</button>
+        <button type="button" class="readbtn" id="read" aria-label="Read this page aloud"><span class="ic">&#9654;</span><span id="readLbl">Read to me</span></button>
+        <button type="button" class="navbtn" id="next" aria-label="Next page">&#8594;</button>
+        <div class="dots" id="dots" role="tablist" aria-label="Pages"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="foot">
+    <span id="footL">&copy; 2026 Hasam Studio. Original story and illustrations — all rights reserved. For family, classroom and library use.</span>
+    <span><a href="mailto:anhyomin01@gmail.com?subject=Pip%20the%20Little%20Dino%20%C2%B7%20question">anhyomin01@gmail.com</a></span>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- data ---------- */
+const PAGES = [
+ {
+  "img": "assets/img/p1_cover.webp",
+  "sfx": "assets/audio/sfx/chime.mp3",
+  "audio": null,
+  "audio_en": "assets/audio/en/p1.mp3",
+  "audio_ko": "assets/audio/ko/p1.mp3",
+  "word": {
+   "en": "Ding!",
+   "ko": "딸랑!"
+  },
+  "text": {
+   "en": "Pip the Little Dino's Bedtime Sounds — a story to tap, listen and yawn to.",
+   "ko": "꼬마 공룡 핍의 잠자리 소리 — 톡톡 누르고 듣는 잠자리 그림책."
+  },
+  "alt": "Pip the little mint-green dinosaur sits in bed holding a knitted star, a crescent moon in the round window",
+  "free": true
+ },
+ {
+  "img": "assets/img/p2_awake.webp",
+  "sfx": "assets/audio/sfx/creak.mp3",
+  "audio": null,
+  "audio_en": "assets/audio/en/p2.mp3",
+  "audio_ko": "assets/audio/ko/p2.mp3",
+  "word": {
+   "en": "Creak",
+   "ko": "끼익"
+  },
+  "text": {
+   "en": "Pip is not sleepy. Not one bit. His eyes are wide open… blink, blink.",
+   "ko": "핍은 하나도 졸리지 않아요. 눈이 동그랗게 떠 있어요. 깜빡, 깜빡."
+  },
+  "alt": "Pip lies in bed with his eyes wide open, a lamp glowing beside him",
+  "free": true
+ },
+ {
+  "img": "assets/img/p3_whoosh.webp",
+  "sfx": "assets/audio/sfx/whoosh.mp3",
+  "audio": null,
+  "audio_en": "assets/audio/en/p3.mp3",
+  "audio_ko": "assets/audio/ko/p3.mp3",
+  "word": {
+   "en": "Whoosh",
+   "ko": "휘익"
+  },
+  "text": {
+   "en": "Shhh… what was that? Whoosh goes the wind, and the curtain dances.",
+   "ko": "쉿, 저게 무슨 소리지? 윙, 바람이 불어요. 커튼이 살랑살랑 춤을 춰요."
+  },
+  "alt": "Pip kneels up in bed listening as the curtain dances in the wind",
+  "free": true
+ },
+ {
+  "img": "assets/img/p4_owl.webp",
+  "sfx": "assets/audio/sfx/owl.mp3",
+  "audio": null,
+  "audio_en": null,
+  "audio_ko": null,
+  "word": {
+   "en": "Hoo!",
+   "ko": "부엉!"
+  },
+  "text": {
+   "en": "Hoo! Hoo! says Owl at the window. Hello, Owl. Hoo, hoo!",
+   "ko": "부엉, 부엉! 창가의 부엉이가 인사해요. 안녕, 부엉아. 부엉, 부엉!"
+  },
+  "alt": "A round brown owl sits on the window sill hooting at Pip",
+  "free": false
+ },
+ {
+  "img": "assets/img/p5_rain.webp",
+  "sfx": "assets/audio/sfx/rain.mp3",
+  "audio": null,
+  "audio_en": null,
+  "audio_ko": null,
+  "word": {
+   "en": "Tap, tap",
+   "ko": "톡, 톡"
+  },
+  "text": {
+   "en": "Tap, tap, tap. Rain taps on the roof — a soft, sleepy song.",
+   "ko": "톡, 톡, 톡. 지붕 위에 비가 내려요. 자장가 같은 소리예요."
+  },
+  "alt": "Rain runs down the round window while Pip listens snug in bed",
+  "free": false
+ },
+ {
+  "img": "assets/img/p6_cat.webp",
+  "sfx": "assets/audio/sfx/purr.mp3",
+  "audio": null,
+  "audio_en": null,
+  "audio_ko": null,
+  "word": {
+   "en": "Purr",
+   "ko": "골골"
+  },
+  "text": {
+   "en": "Purr, purr, purr. Kitty curls up on the quilt, warm and round.",
+   "ko": "골골골. 고양이가 이불 위에 동그랗게 앉았어요. 따뜻해요."
+  },
+  "alt": "A ginger cat curls up asleep on the quilt while Pip pats it",
+  "free": false
+ },
+ {
+  "img": "assets/img/p7_cricket.webp",
+  "sfx": "assets/audio/sfx/cricket.mp3",
+  "audio": null,
+  "audio_en": null,
+  "audio_ko": null,
+  "word": {
+   "en": "Chirp",
+   "ko": "귀뚤"
+  },
+  "text": {
+   "en": "Chirp, chirp! Little Cricket sings by the lamp. Tick, tock, says the clock.",
+   "ko": "귀뚤귀뚤! 귀뚜라미가 램프 옆에서 노래해요. 째깍째깍, 시계도 노래해요."
+  },
+  "alt": "A tiny green cricket sings beside the ticking clock and the lamp",
+  "free": false
+ },
+ {
+  "img": "assets/img/p8_mama.webp",
+  "sfx": "assets/audio/sfx/thump.mp3",
+  "audio": null,
+  "audio_en": null,
+  "audio_ko": null,
+  "word": {
+   "en": "Thump",
+   "ko": "두근"
+  },
+  "text": {
+   "en": "Mama comes close. Thump, thump, goes her heart. “I love you, Pip,” she whispers.",
+   "ko": "엄마가 다가와 안아 줘요. 두근, 두근, 엄마 심장 소리. “사랑해, 핍아.”"
+  },
+  "alt": "Mama dinosaur kneels by the bed and hugs Pip close",
+  "free": false
+ },
+ {
+  "img": "assets/img/p9_goodnight.webp",
+  "sfx": "assets/audio/sfx/chime.mp3",
+  "audio": null,
+  "audio_en": null,
+  "audio_ko": null,
+  "word": {
+   "en": "Shhh",
+   "ko": "쉿"
+  },
+  "text": {
+   "en": "Pip's eyes grow heavy. Snug and safe, he falls asleep. Goodnight, Pip. Shhh…",
+   "ko": "핍의 눈꺼풀이 스르르 내려와요. 포근하고 안전하게, 스르르 잠이 들어요. 잘 자, 핍아. 쉿."
+  },
+  "alt": "Pip is fast asleep with his star toy, the cat asleep at his feet",
+  "free": false
+ }
+];
+const MODE = "preview";           // "preview" | "full"
+const FREECOUNT = 3;               // pages 1-3 are free in the preview
+const MAIL = "anhyomin01@gmail.com";
+const GUMROAD = "";     // filled in when the Gumroad listing goes live
+
+/* ---------- state ---------- */
+let i = 0;
+let lang = "en";
+let playing = false;
+let audioOK = false;
+const stage = document.getElementById("stage");
+const storytext = document.getElementById("storytext");
+const dots = document.getElementById("dots");
+const prevB = document.getElementById("prev");
+const nextB = document.getElementById("next");
+const readB = document.getElementById("read");
+const readLbl = document.getElementById("readLbl");
+
+const sfxAudio = new Audio();
+sfxAudio.preload = "auto";
+const narrAudio = new Audio();
+narrAudio.preload = "auto";
+sfxAudio.volume = 0.55;
+narrAudio.volume = 1;
+
+const T = {
+  en: {read:"Read to me", again:"Read again", tap:"Tap the picture to hear it", locked:"Locked page"},
+  ko: {read:"읽어 주기", again:"다시 듣기", tap:"그림을 톡 누르면 소리가 나요", locked:"잠긴 페이지"}
+};
+
+/* ---------- helpers ---------- */
+const isFree = (idx) => MODE === "full" || PAGES[idx].free;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(()=>el.classList.remove("on"), 2600);
+}
+function stopAudio(){
+  try{ narrAudio.pause(); sfxAudio.pause(); }catch(e){}
+  playing = false; readB.classList.remove("playing");
+  readLbl.textContent = T[lang].read;
+  readB.querySelector(".ic").innerHTML = "&#9654;";
+}
+
+/* ---------- audio ---------- */
+function audioOf(page){ return lang === "en" ? page.audio_en : page.audio_ko; }
+function playPage(page, withSfx=true){
+  stopAudio();
+  const src = page && audioOf(page);
+  if(!src) return;
+  try{
+    if(withSfx && page.sfx){
+      sfxAudio.src = page.sfx;
+      sfxAudio.currentTime = 0;
+      const p = sfxAudio.play();
+      if(p && p.catch) p.catch(()=>{});
+    }
+    const delay = withSfx && page.sfx ? 520 : 0;
+    clearTimeout(playPage._t);
+    playPage._t = setTimeout(()=>{
+      narrAudio.src = src;
+      narrAudio.currentTime = 0;
+      const p = narrAudio.play();
+      if(p && p.catch) p.catch(()=>{});
+      playing = true;
+      readB.classList.add("playing");
+      readLbl.textContent = T[lang].again;
+      readB.querySelector(".ic").innerHTML = "&#10073;&#10073;";
+    }, delay);
+    audioOK = true;
+  }catch(e){}
+}
+narrAudio.addEventListener("ended", ()=>{ playing=false; readB.classList.remove("playing");
+  readLbl.textContent = T[lang].again; readB.querySelector(".ic").innerHTML = "&#9654;"; });
+readB.addEventListener("click", ()=>{
+  if(playing){ stopAudio(); return; }
+  const p = PAGES[i];
+  if(!isFree(i)){ goLocked(); return; }
+  playPage(p, false);
+});
+
+/* ---------- render ---------- */
+function render(){
+  const p = PAGES[i];
+  stopAudio();
+  if(!isFree(i)){ renderLocked(p); return; }
+  stage.innerHTML = "";
+  stage.style.aspectRatio = "";
+  const img = document.createElement("img");
+  img.className = "pageimg";
+  img.src = p.img;
+  img.alt = p.alt || "";
+  img.setAttribute("draggable","false");
+  stage.appendChild(img);
+
+  const shade = document.createElement("div");
+  shade.className = "shade";
+  stage.appendChild(shade);
+
+  if(i === 0){
+    const ct = document.createElement("div");
+    ct.className = "coverTitle";
+    ct.innerHTML = '<h1>' + (lang === "en" ? "Pip the Little Dino&rsquo;s Bedtime Sounds" : "꼬마 공룡 핍의<br>잠자리 소리") + '</h1>'
+      + '<p>' + (lang === "en" ? "A tap &amp; listen bedtime book &middot; ages 2&ndash;5" : "톡톡 누르고 듣는 잠자리 그림책 &middot; 2~5세") + '</p>';
+    stage.appendChild(ct);
+  }
+
+  const tap = document.createElement("button");
+  tap.type = "button"; tap.className = "tapzone";
+  tap.setAttribute("aria-label", T[lang].tap);
+  tap.addEventListener("click", ()=>playPage(p, true));
+  stage.appendChild(tap);
+
+  if(p.word){
+    const w = document.createElement("button");
+    w.type = "button"; w.className = "soundword";
+    w.innerHTML = '<span class="spk">&#128266;</span><span>' + (lang === "en" ? p.word.en : p.word.ko) + '</span>';
+    w.setAttribute("aria-label", (lang==="en"?"Play the sound: ":"소리 듣기: ") + (lang === "en" ? p.word.en : p.word.ko));
+    w.addEventListener("click", (ev)=>{ ev.stopPropagation(); stopAudio(); try{ sfxAudio.src = p.sfx; sfxAudio.currentTime=0; const pr=sfxAudio.play(); if(pr&&pr.catch)pr.catch(()=>{}); }catch(e){} });
+    stage.appendChild(w);
+  }
+
+  const hint = document.createElement("div");
+  hint.className = "tap-hint";
+  hint.innerHTML = '<span class="pulse"></span>' + T[lang].tap;
+  if(i === 0) stage.appendChild(hint);
+
+  storytext.textContent = lang === "en" ? p.text.en : p.text.ko;
+  storytext.style.animation = "none"; void storytext.offsetWidth; storytext.style.animation = "";
+
+  prevB.disabled = i === 0;
+  nextB.disabled = i >= PAGES.length - 1;
+  readB.style.display = "";
+  [...dots.children].forEach((d,k)=>{ d.setAttribute("aria-current", k === i ? "true" : "false"); });
+}
+
+function renderLocked(){
+  stage.innerHTML = "";
+  stage.style.aspectRatio = "auto";
+  const box = document.createElement("div");
+  box.className = "lock";
+  box.innerHTML =
+    '<div class="lockbg" style="background-image:url(' + PAGES[0].img + ')"></div>'
+    + '<div class="lockin">'
+    +   '<span class="badge">' + (lang === "en" ? "Free sample ends here" : "무료 미리보기는 여기까지") + '</span>'
+    +   '<h2>' + (lang === "en" ? "The story continues&hellip;" : "이야기는 계속돼요&hellip;") + '</h2>'
+    +   '<p class="lead">' + (lang === "en"
+          ? "Pip still has five sounds to find before he sleeps — an owl, the rain, a purring cat, a singing cricket and one warm hug."
+          : "핍이 잠들기 전에 만날 소리가 다섯 개 더 있어요. 부엉이, 빗소리, 골골대는 고양이, 노래하는 귀뚜라미, 그리고 따뜻한 안아 주기.") + '</p>'
+    +   '<ul class="incl">'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "All 9 pages, sound on every page" : "9장 전체, 모든 장면에 소리") + '</span></li>'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "English and Korean narration, one tap to switch" : "영어·한국어 내레이션, 한 번에 전환") + '</span></li>'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "Offline book file — works with no internet" : "인터넷 없이 여는 오프라인 파일") + '</span></li>'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "Printable picture book (A4 / US Letter)" : "인쇄용 그림책 PDF (A4 / Letter)") + '</span></li>'
+    +     '<li><span class="tick">&#10003;</span><span>' + (lang === "en" ? "6 activity worksheets + audio-book MP3s" : "활동지 6장 + 오디오북 MP3") + '</span></li>'
+    +   '</ul>'
+    +   '<div class="price"><span class="amt">$9</span><span class="per">' + (lang === "en" ? "one-time &middot; yours to keep" : "1회 결제 · 평생 소장") + '</span></div>'
+    +   '<a class="buy" id="buy" href="#" ' + (GUMROAD ? 'data-gumroad="' + GUMROAD + '"' : 'data-gumroad=""') + '>'
+    +     (lang === "en" ? "Get the full book" : "전체 책 받기") + ' <span aria-hidden="true">&#8594;</span></a>'
+    +   '<p class="tiny">' + (lang === "en"
+          ? 'Checkout &amp; instant download by email. Questions? <a href="mailto:anhyomin01@gmail.com?subject=Pip%20the%20Little%20Dino">anhyomin01@gmail.com</a>'
+          : '결제 후 이메일로 바로 받아 보세요. 문의: <a href="mailto:anhyomin01@gmail.com?subject=Pip%20the%20Little%20Dino">anhyomin01@gmail.com</a>') + '</p>'
+    + '</div>';
+  stage.appendChild(box);
+  const buy = document.getElementById("buy");
+  const subject = encodeURIComponent("Pip the Little Dino's Bedtime Sounds — full book ($9)");
+  buy.href = GUMROAD || ("mailto:" + MAIL + "?subject=" + subject + "&body=" + encodeURIComponent("Hi Hasam Studio, I would like the full book. Please send the download link."));
+  storytext.textContent = lang === "en"
+    ? "Pages 4–9 of the book, with a sound on every page, are in the full edition."
+    : "4~9장은 전체판에서 소리와 함께 만날 수 있어요.";
+  prevB.disabled = false;
+  nextB.disabled = i >= PAGES.length - 1;
+  readB.style.display = "none";
+  [...dots.children].forEach((d,k)=>{ d.setAttribute("aria-current", k === i ? "true" : "false"); });
+}
+
+function go(n){
+  if(n < 0 || n >= PAGES.length) return;
+  if(!isFree(n)) n = Math.min(FREECOUNT, PAGES.length - 1);
+  i = n; render();
+  try{ history.replaceState(null, "", "#p" + (i+1)); }catch(e){}
+}
+function goLocked(){ go(Math.min(FREECOUNT, PAGES.length-1)); }
+
+/* ---------- nav ---------- */
+prevB.addEventListener("click", ()=>go(i-1));
+nextB.addEventListener("click", ()=>go(i+1));
+document.addEventListener("keydown", (e)=>{
+  if(e.key === "ArrowRight"){ go(i+1); }
+  if(e.key === "ArrowLeft"){ go(i-1); }
+  if(e.key === " "){ e.preventDefault(); const p=PAGES[i]; if(isFree(i)) playPage(p,true); }
+});
+let tx = 0, ty = 0;
+stage.addEventListener("touchstart", (e)=>{ tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, {passive:true});
+stage.addEventListener("touchend", (e)=>{
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if(Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.6) go(i + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+/* ---------- language ---------- */
+function setLang(l){
+  lang = l;
+  document.body.classList.toggle("ko", l === "ko");
+  document.documentElement.lang = l;
+  document.getElementById("langEn").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+  document.getElementById("langKo").setAttribute("aria-pressed", l === "ko" ? "true" : "false");
+  document.getElementById("footL").textContent = (l === "ko")
+    ? "© 2026 하삼 스튜디오 · 이야기와 그림을 모두 직접 만든 오리지널 작품입니다. 가정·교실·도서관에서 사용할 수 있습니다."
+    : "© 2026 Hasam Studio. Original story and illustrations — all rights reserved. For family, classroom and library use.";
+  if(playing) stopAudio();
+  render();
+  try{ localStorage.setItem("pip_lang", l); }catch(e){}
+}
+
+/* ---------- dots ---------- */
+PAGES.forEach((p,k)=>{
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("role","tab");
+  b.setAttribute("aria-label", (k+1) + " / " + PAGES.length + (isFree(k) ? "" : " (locked)"));
+  if(!isFree(k)) b.classList.add("locked");
+  b.addEventListener("click", ()=>go(k));
+  dots.appendChild(b);
+});
+
+/* ---------- init ---------- */
+(function init(){
+  try{ const saved = localStorage.getItem("pip_lang"); if(saved === "ko") lang = "ko"; }catch(e){}
+  const h = parseInt((location.hash||"").replace("#p",""),10);
+  if(h >= 1 && h <= PAGES.length) i = h-1;
+  setLang(lang);
+  // warm the first image so the first tap is instant on slow phones
+  const pre = new Image(); pre.src = PAGES[0].img;
+})();
+</script>
+</body>
+</html>
