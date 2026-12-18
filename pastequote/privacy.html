@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasteQuote — Privacy Policy</title>
+<style>
+  :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#4f46e5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); line-height:1.65; background:#f8fafc; }
+  header { background:linear-gradient(120deg,#4f46e5,#7c3aed); color:#fff; padding:28px 20px; }
+  header .wrap { max-width:760px; margin:0 auto; display:flex; align-items:center; gap:12px; }
+  header img { width:36px; height:36px; border-radius:9px; }
+  header strong { font-size:20px; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 60px; background:#fff; }
+  h1 { font-size:26px; margin:8px 0 4px; }
+  h2 { font-size:18px; margin:30px 0 8px; padding-top:14px; border-top:1px solid var(--line); }
+  p { margin:10px 0; color:#1e293b; }
+  ul { padding-left:22px; }
+  li { margin:4px 0; }
+  code { background:#eef2ff; color:#3730a3; padding:1px 5px; border-radius:5px; font-size:13px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border:1px solid var(--line); vertical-align:top; }
+  th { background:#f1f5f9; }
+  footer { max-width:760px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:13px; background:#fff; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="icon.png" alt=""><strong>PasteQuote — Privacy Policy</strong></div></header>
+<main>
+<h1>PasteQuote Privacy Policy</h1>
+<p><strong>Last updated: December 18, 2026</strong></p>
+<p>PasteQuote ("the extension") is a Chrome browser extension that shows the estimated token count, context-window fit and API input cost of the page or text you are viewing, and copies that content as Markdown. This policy explains, in plain language, what the extension does with your information.</p>
+<h2>The short version</h2>
+<p><strong>PasteQuote does not collect, transmit or sell any data.</strong> Everything the extension reads or calculates stays on your device, inside your browser. PasteQuote runs no servers and makes no network requests.</p>
+<h2>What the extension reads</h2>
+<p>PasteQuote reads page content <strong>only when you ask it to</strong> — when you open the extension popup on a tab, use the right-click item "PasteQuote: clip selection to basket", press the keyboard shortcut for clipping, or (with Pro) press "Scan all open tabs". At that moment it reads:</p>
+<ul><li>the page's title and address,</li><li>the visible text of the page, its main article content, and any text you have selected,</li><li>basic markup needed to convert that text to Markdown (headings, lists, links, images, tables, code blocks).</li></ul>
+<p>This content is processed <strong>in memory on your device</strong> to compute word counts, token estimates, costs and context fit, and to build Markdown. It is not uploaded, logged or shared with anyone. PasteQuote has no analytics, no telemetry, no advertising and no tracking code, and it does not read or modify pages in the background.</p>
+<h2>What the extension stores on your device</h2>
+<p>PasteQuote keeps the following in <code>chrome.storage.local</code>, which belongs to the extension on your own computer:</p>
+<table><thead><tr><th>Item</th><th>Why</th></tr></thead><tbody>
+<tr><td>Settings (selected model, custom model prices, custom templates)</td><td>Remember your choices</td></tr>
+<tr><td>Licence key, plan, expiry, activation time</td><td>Remember that Pro is activated (verified locally)</td></tr>
+<tr><td>Trial start time</td><td>Allow one 7-day Pro trial per browser</td></tr>
+<tr><td>Daily usage counter (date, scan count, URLs scanned today)</td><td>Enforce the free plan's 10 scans per day</td></tr>
+<tr><td>Basket clips and saved bundles (Markdown you clipped)</td><td>Let you copy or reopen them</td></tr>
+<tr><td>Scan history (page title, URL, token count, model, cost, time)</td><td>Show the History tab; exportable as CSV</td></tr>
+</tbody></table>
+<p>This data never leaves your device and is not synced to any account. You can delete it at any time with the extension's "Clear history", "Clear basket" and "Remove key" buttons, or by removing the extension, which deletes all of its local storage.</p>
+<h2>Network access</h2>
+<p>PasteQuote makes <strong>no network requests</strong>. All scripts, price data and token estimation code are included in the extension package (no remote code). The only outbound action is this: if you click a "Get lifetime key" / "Get monthly key" button on the Pro tab, Chrome opens the developer's external checkout page in a new tab. That page is a normal website with its own privacy policy (for example Gumroad, Polar or Lemon Squeezy, which handle payment and email you a licence key). PasteQuote does not send your data to that page; the browser simply opens the link.</p>
+<h2>Permissions and why they are needed</h2>
+<ul><li><strong>Read and change data on all websites (<code>&lt;all_urls&gt;</code>)</strong>: to read the text of whichever page or tab you ask PasteQuote to scan or clip, and for "Scan all open tabs". The extension only accesses a page after you click its icon or a PasteQuote command.</li><li><strong><code>scripting</code></strong>: injects the page reader into the tab you chose, at the moment you ask for it.</li><li><strong><code>storage</code></strong>: keeps the local items listed above.</li><li><strong><code>contextMenus</code></strong>: adds the right-click items "PasteQuote: clip selection to basket" and "PasteQuote: show token count on badge".</li><li><strong>Commands / keyboard shortcuts</strong> (Alt+Shift+Q, Alt+Shift+C): optional shortcuts you can change or clear at <code>chrome://extensions/shortcuts</code>.</li></ul>
+<h2>What PasteQuote does NOT do</h2>
+<ul><li>No accounts, no sign-in, no cookies, no fingerprinting.</li><li>No analytics, crash reporting, telemetry or advertising.</li><li>No reading of logins, passwords, form inputs, cookies, browsing history or messages.</li><li>No selling, renting or sharing of data with third parties.</li><li>No use of data for creditworthiness or lending purposes.</li><li>No collection of personally identifiable information, health, financial or authentication information.</li></ul>
+<h2>Children</h2>
+<p>PasteQuote is a general-purpose productivity tool and is not directed at children. It does not collect personal information from anyone, including children.</p>
+<h2>Changes to this policy</h2>
+<p>If a future version of PasteQuote changes how it handles data (for example, adds an optional online licence check), this page will be updated before that version is released, and the "Last updated" date will change. The current version collects nothing.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: <strong>anhyomin01@gmail.com</strong></p>
+<p>PasteQuote is an independent tool. It is not affiliated with OpenAI, Anthropic, Google, xAI or DeepSeek; model names are used only to identify their published prices.</p>
+</main>
+<footer><p>Contact: <a href="mailto:anhyomin01@gmail.com">anhyomin01@gmail.com</a></p></footer>
+</body>
+</html>

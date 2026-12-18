@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PasteQuote — Token, cost and context preview for any page (Chrome)</title>
+<meta name="description" content="PasteQuote is a Chrome extension that shows the token count, context-window fit and API input cost of any page or selection before you paste it into ChatGPT, Claude or Gemini — then copies it as clean Markdown. 100% local. Free, Pro $7.">
+<meta property="og:title" content="PasteQuote — know what a page costs in tokens before you paste it into AI">
+<meta property="og:description" content="17 models, official list prices, context-fit bar and clean Markdown copy — all computed in your browser. No account, no server.">
+<meta property="og:image" content="screenshot_1280x800.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" href="icon.png">
+<style>
+:root{
+  --ink:#0f172a; --ink2:#1e293b; --muted:#55627a; --line:#e4e9f2;
+  --brand:#4f46e5; --brand2:#7c3aed; --brand-soft:#eef2ff;
+  --bg:#fff; --soft:#f7f9fc; --ok:#0f9d76;
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.3vw,50px);font-weight:800}
+h2{font-size:clamp(23px,3vw,33px);font-weight:750}
+h3{font-size:17px;font-weight:700}
+p{margin:14px 0 0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+@media(max-width:420px){.eyebrow{font-size:10.5px;letter-spacing:.08em}}
+.lead{font-size:16.5px;color:var(--muted);max-width:660px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line);
+}
+header .bar{display:flex;align-items:center;gap:22px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16.5px;color:var(--ink)}
+.brand img{width:28px;height:28px;border-radius:8px}
+nav{margin-left:auto;display:none;gap:24px;font-size:14px}
+nav a{color:var(--ink2)}
+@media(min-width:860px){nav{display:flex}}
+.hbtn{
+  margin-left:auto;background:var(--brand);color:#fff!important;padding:9px 16px;border-radius:9px;
+  font-size:13.5px;font-weight:650;text-decoration:none!important;white-space:nowrap;
+}
+@media(min-width:860px){.hbtn{margin-left:0}}
+.hbtn:hover{background:#4338ca}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(70% 80% at 85% 0%,rgba(124,58,237,.12),transparent 62%),
+    radial-gradient(60% 70% at 0% 10%,rgba(79,70,229,.10),transparent 60%),
+    linear-gradient(180deg,#fbfcff,#fff 70%);
+  border-bottom:1px solid var(--line);
+  padding:60px 0 56px;
+}
+.hero-grid{display:grid;gap:38px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:48px}}
+.hero .lead{margin-top:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 21px;border-radius:11px;
+  font-weight:650;font-size:15px;text-decoration:none!important;border:1px solid transparent;
+}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 8px 22px -10px rgba(79,70,229,.7)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:#cdd6e6;color:var(--ink2);background:#fff}
+.btn-ghost:hover{background:var(--soft)}
+.btn small{font-weight:500;opacity:.85;font-size:12.5px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:13px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.trust b{color:var(--ink2);font-weight:650}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+.shot{border-radius:14px;overflow:hidden;border:1px solid #d9e0ee;box-shadow:0 24px 50px -24px rgba(15,23,42,.4);background:#fff}
+.shot figcaption{padding:10px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:var(--soft)}
+.popup-frame{
+  margin:0 auto;max-width:420px;border-radius:18px;overflow:hidden;background:#5b4ae0;
+  box-shadow:0 30px 60px -28px rgba(49,46,129,.55),0 0 0 1px rgba(79,70,229,.18);
+}
+.popup-frame img{width:100%;height:auto;border-radius:18px}
+.popup-cap{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* strips */
+.stats{border-bottom:1px solid var(--line);background:#fff}
+.stats ul{list-style:none;margin:0;padding:22px 0;display:grid;gap:16px 10px;grid-template-columns:repeat(2,1fr);text-align:center}
+@media(min-width:760px){.stats ul{grid-template-columns:repeat(4,1fr)}}
+.stats b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:12.5px;color:var(--muted)}
+
+/* sections */
+section{padding:64px 0}
+section.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:680px}
+.sec-head p{margin-top:12px}
+.grid{display:grid;gap:16px;margin-top:34px}
+@media(min-width:700px){.grid.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.grid.g4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 20px 22px;background:#fff}
+.card p{font-size:14px;color:var(--muted);margin-top:8px}
+.card .k{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.card h3{margin-top:8px}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--brand-soft);color:#3730a3;vertical-align:middle;letter-spacing:.02em}
+
+/* feature list */
+.flist{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+@media(min-width:820px){.flist{grid-template-columns:1fr 1fr;gap:14px 30px}}
+.flist li{position:relative;padding-left:30px;font-size:14.5px;color:var(--ink2)}
+.flist li:before{
+  content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:5px;
+  background:linear-gradient(120deg,var(--brand),var(--brand2));opacity:.92;
+}
+.flist li b{font-weight:700}
+.flist li span{color:var(--muted)}
+
+/* table */
+.table-wrap{margin-top:30px;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--soft);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+thead th:last-child{color:#3730a3}
+tbody tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+@media(max-width:560px){
+  th,td{padding:10px 9px;font-size:13px}
+  thead th{font-size:10.5px;letter-spacing:.03em}
+}
+.yes{color:var(--ok);font-weight:700}
+.no{color:#b6bfd0}
+
+/* pro banner */
+.pro{
+  margin-top:26px;border:1px solid #dcd6ff;border-radius:16px;padding:24px;
+  background:linear-gradient(120deg,#f5f2ff,#eef2ff 60%,#f7fbff);
+  display:grid;gap:18px;align-items:center;
+}
+@media(min-width:820px){.pro{grid-template-columns:1.35fr auto}}
+.pro h3{font-size:19px}
+.pro p{margin-top:8px;font-size:14px;color:var(--ink2)}
+.price{display:flex;gap:10px;flex-wrap:wrap}
+.tag{background:#fff;border:1px solid #d8d2ff;border-radius:11px;padding:10px 14px;text-align:center;min-width:132px}
+.tag b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.tag span{font-size:11.5px;color:var(--muted)}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px}
+@media(min-width:880px){.steps{grid-template-columns:repeat(4,1fr)}}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;font-size:14px;color:var(--ink2)}
+.steps li:before{
+  content:counter(s);display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-weight:800;font-size:13px;margin-bottom:10px;
+}
+.steps b{display:block;margin-bottom:4px;font-size:14.5px;color:var(--ink)}
+code{background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:5px;font-size:12.8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.note{
+  margin-top:22px;border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:0 10px 10px 0;
+  padding:14px 18px;font-size:13.5px;color:#312e81;
+}
+
+/* models */
+.models{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.models span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink2);background:#fff}
+
+/* gallery */
+.gal{display:grid;gap:20px;margin-top:32px}
+@media(min-width:820px){.gal{grid-template-columns:1fr 1fr;align-items:start}}
+.gal figure{margin:0}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;margin-top:12px}
+summary{cursor:pointer;font-weight:650;font-size:14.5px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--brand);font-weight:800}
+details[open] summary:after{content:"–"}
+details p{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--soft);padding:38px 0 46px;font-size:13px;color:var(--muted)}
+footer .cols{display:grid;gap:20px}
+@media(min-width:760px){footer .cols{grid-template-columns:1.4fr 1fr 1fr}}
+footer h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+footer a{color:var(--ink2)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.copy{margin-top:26px;padding-top:18px;border-top:1px solid #dfe5f0;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="icon.png" alt="PasteQuote">PasteQuote</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pricing">Free vs Pro</a>
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="hbtn" href="extension_v1.zip" download>Download — free</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Chrome extension · Manifest V3 · 100% local</div>
+      <h1>Know what a page costs in tokens — before you paste it into AI.</h1>
+      <p class="lead">PasteQuote reads the page or selection you are looking at, estimates its tokens per model, shows whether it fits the context window and quotes the API input cost at official list price. Then it copies the part you want as clean Markdown.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="extension_v1.zip" download>Download extension <small>v1.0.0 · 49 KB .zip</small></a>
+        <a class="btn btn-ghost" href="#install">Install in 30 seconds</a>
+      </div>
+      <div class="trust">
+        <span><i class="dot"></i><b>No account</b>, no API key, no server</span>
+        <span><i class="dot"></i>Zero network requests</span>
+        <span><i class="dot"></i>Free to use · Pro <b>$7</b> once</span>
+      </div>
+    </div>
+    <div>
+      <figure class="popup-frame" style="margin:0">
+        <img src="popup-scan.png" alt="PasteQuote popup on an article: 887 tokens, fits Claude Sonnet 5.5's 1M context at 0.1%, input cost $0.001774, cheapest model GPT-6 Luna" width="468" height="729">
+      </figure>
+      <p class="popup-cap">Real scan: 887 tokens · $0.001774 input · 0.1% of a 1M window</p>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <ul>
+      <li><b>17</b><span>models priced (Dec 2026)</span></li>
+      <li><b>10</b><span>free page scans per day</span></li>
+      <li><b>0</b><span>network requests</span></li>
+      <li><b>49 KB</b><span>download, no install</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">At a glance</div>
+      <h2>Four numbers before you hit paste</h2>
+      <p class="muted">Everything is computed in your browser from the page you are on. Nothing is uploaded, so you can use it on draft documents, internal wikis and paywalled articles.</p>
+    </div>
+
+    <div class="grid g4">
+      <div class="card">
+        <div class="k">01</div>
+        <h3>Token count</h3>
+        <p>Words, characters and reading time, plus a per-model token estimate. The Claude 4.7+ tokenizer factor (×1.3 against the same text) is applied, so the number matches what Claude actually bills.</p>
+      </div>
+      <div class="card">
+        <div class="k">02</div>
+        <h3>Context fit</h3>
+        <p>A fit bar against the chosen model's window — GPT-6 1.05M (922K max input), Claude 5.5 1M, Gemini 4 1.05M, DeepSeek V4 1M, Grok 4.7 500K — with the room left in tokens.</p>
+      </div>
+      <div class="card">
+        <div class="k">03</div>
+        <h3>Input cost</h3>
+        <p>List price per 1M input tokens, including long-context tiers (OpenAI above 272K, Claude Haiku above 100K). A 900-word article reads as <code>$0.001774</code>, not "a fraction of a cent".</p>
+      </div>
+      <div class="card">
+        <div class="k">04</div>
+        <h3>Cheapest model</h3>
+        <p>One line telling you the cheapest way to process this text at list price — for example GPT-6 Luna at $0.10 / 1M — so you stop paying premium rates for a summary job.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="what">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What you can do</div>
+      <h2>Not just a counter — a paste pipeline</h2>
+      <p class="muted">Reading a number is half of it. PasteQuote gets the right text out of the page, at the size you asked for, in the shape an AI chat likes.</p>
+    </div>
+    <ul class="flist">
+      <li><b>Copy clean Markdown.</b> <span>Headings, lists, tables, absolute links, images and fenced code with language; navigation, ads, sidebars and footers stripped out.</span></li>
+      <li><b>Three ranges.</b> <span>Main content (article extraction), full page, or just the selection — the selection becomes the default when text is highlighted.</span></li>
+      <li><b>Basket for several pages.</b> <span>Clip up to 3 pieces free (unlimited with Pro), then copy them as one prompt with numbered <code>## Source N — title &lt;url&gt;</code> sections and an optional instruction line.</span></li>
+      <li><b>Prompt templates.</b> <span><span class="chip">PRO</span> Summarize, Key points &amp; actions, Critique, Compare sources, Translate, Quiz — six built-in.</span></li>
+      <li><b>Fit to a token budget.</b> <span><span class="chip">PRO</span> Choose 4,000 / 8,000 / 32,000 / 128,000 tokens and copy a trimmed version cut at paragraph boundaries, never mid-sentence.</span></li>
+      <li><b>Scan all open tabs.</b> <span><span class="chip">PRO</span> List every open tab by context cost, so you find the one eating your window before you paste the wrong thing.</span></li>
+      <li><b>History, export, custom models.</b> <span>Last 50 scans kept locally, CSV export, and <span class="chip">PRO</span> your own model prices added to the comparison table.</span></li>
+      <li><b>Right where you read.</b> <span>Toolbar icon, right-click items ("clip selection to basket", "show token count on badge") and shortcuts <code>Alt+Shift+Q</code> / <code>Alt+Shift+C</code>.</span></li>
+    </ul>
+
+    <div class="gal">
+      <figure class="shot">
+        <img src="screenshot_2_1280x800.png" alt="PasteQuote Models tab listing 17 models sorted by input cost for the scanned page" width="1280" height="800">
+        <figcaption>Models tab — all 17 models quoted for the page you scanned, sorted by input cost.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="promo_440x280.png" alt="PasteQuote promo tile: know what a page costs before you paste it into AI" width="440" height="280">
+        <figcaption>The same tool in one line: tokens, input cost and context fit, 100% local.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Free vs Pro</div>
+      <h2>Free is useful. Pro is $7 once.</h2>
+      <p class="muted">No subscription trap to escape: the lifetime Pro key never expires, and keys are verified on your device — so Pro keeps working offline, just like the free plan.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature</th><th class="c">Free</th><th class="c">Pro — $7 once / $2.99 month</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Scan a page or selection: tokens, context fit, input cost, cheapest model</td><td class="c">10 pages / day</td><td class="c yes">Unlimited</td></tr>
+          <tr><td>Copy clean Markdown (main / full / selection)</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+          <tr><td>Model comparison</td><td class="c">17 models</td><td class="c">17 + your own prices</td></tr>
+          <tr><td>Basket clips</td><td class="c">3</td><td class="c yes">Unlimited + saved bundles</td></tr>
+          <tr><td>Prompt templates (6)</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Fit to token budget (4K / 8K / 32K / 128K)</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>Scan all open tabs</td><td class="c no">—</td><td class="c yes">✓</td></tr>
+          <tr><td>History</td><td class="c">5 rows</td><td class="c">50 rows + CSV export</td></tr>
+          <tr><td>7-day full-Pro trial, no card</td><td class="c yes">✓</td><td class="c">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pro">
+      <div>
+        <h3>Get a Pro key</h3>
+        <p>Open the extension's <b>Pro</b> tab and start the 7-day trial to test every Pro feature. To keep it, write to <a href="mailto:anhyomin01@gmail.com?subject=PasteQuote%20Pro%20key">anhyomin01@gmail.com</a> with the plan you want — while the automated checkout page is being connected, keys are issued by email and activate offline on every device you enter them on.</p>
+      </div>
+      <div class="price">
+        <div class="tag"><b>$7</b><span>lifetime</span></div>
+        <div class="tag"><b>$2.99</b><span>per month</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Install</div>
+      <h2>Thirty seconds, no store needed</h2>
+      <p class="muted">The file below is the exact packaged build (Chrome 116+, Manifest V3). Load it once and Chrome keeps it until you remove it. A Chrome Web Store listing will be linked here once it is live.</p>
+    </div>
+
+    <ol class="steps">
+      <li><b>Download the zip</b> <a href="extension_v1.zip" download>extension_v1.zip</a> (49 KB) and unzip it into a folder you will keep — for example <code>Documents/PasteQuote</code>.</li>
+      <li><b>Open <code>chrome://extensions</code></b> in Chrome and switch on <b>Developer mode</b> (top-right corner).</li>
+      <li><b>Click “Load unpacked”</b> and pick the unzipped folder — the one that has <code>manifest.json</code> directly inside it.</li>
+      <li><b>Pin the icon and scan.</b> Open any article and click the PasteQuote icon. <code>Alt+Shift+Q</code> opens it; <code>Alt+Shift+C</code> clips the selection.</li>
+    </ol>
+
+    <div class="note">
+      <b>Why developer mode?</b> Chrome only installs unpacked extensions from a folder, so the zip stays next to it. Chrome may offer to disable developer-mode extensions after a restart — choose <b>Keep</b>, and PasteQuote stays active. Everything runs from the folder you unzipped; nothing is downloaded at runtime.
+    </div>
+
+    <p class="small muted" style="margin-top:16px">
+      Integrity: the zip's SHA-256 is <code>ba496f46074942fb51bbd9ba5be3d93817f957ea4a5a6bc3706a905c243b11a4</code>
+      (<a href="SHA256SUMS.txt" download>SHA256SUMS.txt</a>). Chromium-based browsers such as Edge and Brave accept the same unpacked folder, but Chrome 116+ is the tested target.
+    </p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Privacy</div>
+      <h2>Your pages never leave the browser</h2>
+      <p class="muted">PasteQuote has no servers to send anything to. There is no analytics, no telemetry, no advertising and no account system — the code that reads a page is the same code that does the arithmetic.</p>
+    </div>
+    <ul class="flist">
+      <li><b>Reads only on demand.</b> <span>Page text is touched when you open the popup, press Clip, or run “Scan all open tabs” — never in the background.</span></li>
+      <li><b>No network requests.</b> <span>All scripts, price tables and the token estimator ship inside the package; there is no remote code.</span></li>
+      <li><b>Local storage only.</b> <span>Settings, licence key, basket, history and bundles sit in <code>chrome.storage.local</code>; removing the extension deletes all of it.</span></li>
+      <li><b>Nothing sold, nothing shared.</b> <span>No personal data, browsing history, form inputs or messages are collected, transmitted or sold. Model names are used only to identify published prices.</span></li>
+    </ul>
+    <p><a href="privacy.html">Read the full privacy policy →</a></p>
+  </div>
+</section>
+
+<section class="soft" id="numbers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How the numbers are made</div>
+      <h2>Estimates, stated as estimates</h2>
+      <p class="muted">Being honest about precision is part of the product: a wrong cost table is worse than no cost table.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Token counts</h3>
+        <p>A local heuristic estimator, adjusted per model family — about ±15% against the real tokenizer for English prose, wider for code and unusual scripts. Good for “does this fit, and roughly what will it cost”, not for invoice reconciliation.</p>
+      </div>
+      <div class="card">
+        <h3>Prices</h3>
+        <p>Official list prices per 1M input tokens, verified <b>2026-12-18</b> from the OpenAI, Anthropic, Google, xAI and DeepSeek pricing pages. Output tokens, prompt caching and batch discounts are out of scope. Gemini 3.8 Flash doubles on 1 Jan 2027 ($0.75 → $1.50 per 1M) and PasteQuote switches automatically on that date.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:34px">Models quoted</h3>
+    <div class="models">
+      <span>GPT-6 · GPT-6 Luna</span><span>OpenAI long-context tier</span><span>Claude 5.5 · Claude Sonnet 5.5</span><span>Claude Haiku tier</span><span>Gemini 4</span><span>Gemini 3.8 Flash</span><span>Grok 4.7</span><span>DeepSeek V4</span><span>+ 9 more in the comparison table</span>
+    </div>
+    <p class="small muted" style="margin-top:14px">Context windows come from each provider's model documentation (checked 2026-12-18). Where a model publishes a smaller maximum input than its total window (GPT-6: 922K of 1.05M), the input limit is the one used.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Three things people ask</h2>
+    </div>
+    <details open>
+      <summary>Do I need an API key or an OpenAI account?</summary>
+      <p>No. PasteQuote never calls a model. It only reads the public list prices and does the arithmetic locally, so it works with whatever chat or API client you already use.</p>
+    </details>
+    <details>
+      <summary>Does it send my pages anywhere?</summary>
+      <p>No. The extension makes zero network requests. The only outbound link is this website, opened in a new tab if you click it yourself.</p>
+    </details>
+    <details>
+      <summary>What happens to my free scans if I remove the extension?</summary>
+      <p>The daily counter, history, basket and licence all live in local storage, so removing the extension clears them. Reinstalling starts fresh — the 7-day trial is also per browser, which is the price of not having an account.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="font-size:15px"><img src="icon.png" alt="" style="width:22px;height:22px;border-radius:6px">PasteQuote</div>
+        <p style="margin-top:10px;max-width:330px">Token, cost and context preview for anything you paste into AI. Built by <b>Hasam Studio</b>.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Free vs Pro</a></li>
+          <li><a href="#install">Install guide</a></li>
+          <li><a href="extension_v1.zip" download>Download v1.0.0</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:anhyomin01@gmail.com">anhyomin01@gmail.com</a></li>
+          <li><a href="mailto:anhyomin01@gmail.com?subject=PasteQuote%20Pro%20key">Pro key request</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      © 2026 PasteQuote · Hasam Studio. Independent tool — not affiliated with OpenAI, Anthropic, Google, xAI or DeepSeek; model names are used only to identify their published prices.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
