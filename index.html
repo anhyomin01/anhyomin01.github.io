@@ -470,7 +470,7 @@
       <div class="stat-label">스레드</div>
     </div>
     <div class="stat-box">
-      <div class="stat-num">26건</div>
+      <div class="stat-num">55건</div>
       <div class="stat-label">발표 대기</div>
     </div>
   </section>
@@ -526,12 +526,12 @@
       <div>
         <div class="ch-head">
           <div class="ch-name">🏆 공모전 · 경품</div>
-          <span class="ch-badge badge-amber">문자확인 12</span>
+          <span class="ch-badge badge-amber">문자확인 19</span>
         </div>
         <div class="ch-body">
           <div class="ch-item"><span>당첨</span><span>1건</span></div>
           <div class="ch-item"><span>미당첨</span><span>12건</span></div>
-          <div class="ch-item"><span>발표 대기</span><span>26건</span></div>
+          <div class="ch-item"><span>발표 대기</span><span>55건</span></div>
         </div>
       </div>
       <button class="ch-btn btn-amber"><span>현황 보기</span><span>→</span></button>
@@ -542,7 +542,7 @@
   <section class="section-card" id="contestSection" style="margin-bottom:14px;">
     <div class="section-title">
       <span>🏆 공모전 · 설문 당첨 현황</span>
-      <span class="section-sub">12.18 14:32 기준</span>
+      <span class="section-sub">12.20 14:05 기준</span>
     </div>
     <div class="cs-chips" id="csChips">
       <button class="cs-chip on" data-status="all" onclick="filterContest('all', this)">전체 <b data-count="all">0</b></button>
@@ -570,7 +570,7 @@
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
-      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 신월곡1구역 입선 당첨 · 경기도뉴스포털·식품안전정보원 미당첨 · KIET 공지 대기</span></div>
+      <div class="tl-left"><span class="tl-time">14:00</span><span>🏆 공모전 발표 확인 · 새만금 홈페이지 만족도 발표 대기(12/23 예정 · 오늘 23:30 마감)</span></div>
       <span class="tl-status st-done">완료</span>
     </div>
     <div class="timeline-row">
@@ -641,7 +641,7 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
-    /* ── 공모전 · 설문 당첨 현황 (2026-12-20 11:55 기준) ── */
+    /* ── 공모전 · 설문 당첨 현황 (2026-12-20 14:05 기준) ── */
     const CONTESTS = [
       { s: "win", g: "당첨 확정 · 주최 측 개별 연락", t: "신월곡1구역 상업시설·공동주택 네이밍 공모", m: "입선(20명) · 제출 명칭 링크온 :47 / 스카이온 :47 · 롯데백화점 상품권 10만원권", p: "당첨" },
       { s: "lost", g: "발표 완료 · 공개 명단 대조", t: "국립중앙도서관 2026 SNS 만족도 조사", m: "12/4 발표 · 당첨자 100명 명단 · 끝자리 7017 없음", p: "미당첨" },
@@ -704,7 +704,7 @@
       { s: "sms", g: "공개 명단 없음 · 개별 연락", t: "광업 슬로건 공모전 (한국광해광업공단)", m: "커피쿠폰 25만원 상당 8명 · 슬로건 '안전하게 캐는 핵심광물, 대한민국 자원안보의 뿌리'", p: "문자확인" },
       { s: "wait", g: "12/18 접수 · 2027년 초", t: "복권기금 아이디어 공모전", m: "최우수 100만·우수 50만×3·장려 10만×6 · '청년 1인가구 전월세 주거안전 지킴이'", p: "2027 초" },
       { s: "wait", g: "12/18 접수 · 2027-03", t: "사랑의열매 배분사업 아이디어 공모전", m: "대상 200만·최우수 100만×2·우수 50만×4 · '손으로 듣는 육아' 수어 육아 코디네이터", p: "3월" },
-      { s: "wait", g: "12/18 접수 · 2026-12-20 (일)", t: "새만금개발공사 홈페이지 만족도 조사", m: "이디야 아이스 아메리카노 60명", p: "12/20" },
+      { s: "wait", g: "12/18 접수 · 발표 12/23 (수)", t: "새만금개발공사 홈페이지 만족도 조사", m: "12/20 14시 기준 공지·메일 미게시 · 설문 오늘 23:30 마감 · 당첨 발표 12/23(수) · 이디야 아메리카노 60명", p: "12/23" },
       { s: "wait", g: "12/18 접수 · 2026-12-21 (월)", t: "경기도농수산진흥원 10대 사업 수요조사", m: "메가커피 아메리카노 50명", p: "12/21" },
       { s: "wait", g: "12/18 접수 · 2026-12-27 (일)", t: "한국수산자원공단 콘텐츠 만족도 조사", m: "커피 쿠폰 30명", p: "12/27" },
       { s: "wait", g: "12/18 접수 · 2027-01 (셋째 주)", t: "정부24 개선의견 이벤트", m: "네이버페이 1만원 400명 · 12/30 마감 · 개별 안내", p: "1월" },
